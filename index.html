@@ -3,6 +3,7 @@
 <head>
     <!-- Metadatos básicos -->
     <meta charset="UTF-8">
+    <meta name="color-scheme" content="dark light">
 
     <meta
         name="viewport"
@@ -118,6 +119,19 @@
         name="twitter:image:alt"
         content="Portafolio profesional GIS de Angel Williams Avila Arauco"
     >
+
+
+    <!-- Debe ejecutarse antes de pintar; comparte clave y valores con js/ui/tema.js. -->
+    <script>
+    (() => {
+        let saved = null;
+        try { saved = localStorage.getItem("geoavila-theme"); } catch {}
+        const isLight = saved === "light" || saved === "dark"
+            ? saved === "light"
+            : window.matchMedia("(prefers-color-scheme: light)").matches;
+        document.documentElement.classList.toggle("light-theme", isLight);
+    })();
+    </script>
 
 
     <!-- Fuentes -->

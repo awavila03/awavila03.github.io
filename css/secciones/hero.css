@@ -181,7 +181,7 @@
 }
 
 .button:focus-visible {
-    outline: 2px solid var(--color-primary);
+    outline: 2px solid var(--color-focus);
     outline-offset: 3px;
 }
 
@@ -191,7 +191,7 @@
 }
 
 .button-primary:hover {
-    background-color: var(--color-primary-dark);
+    background-color: var(--color-primary-hover);
 }
 
 .button-secondary {
@@ -204,9 +204,9 @@
 }
 
 .button-secondary:hover {
-    color: var(--color-primary);
+    color: var(--color-accent);
     background-color: var(--color-surface);
-    border-color: var(--color-primary);
+    border-color: var(--color-accent);
 }
 
 
@@ -245,9 +245,9 @@
 
 .hero-socials a:hover,
 .hero-socials a:focus-visible {
-    color: var(--color-primary);
+    color: var(--color-accent);
     background-color: var(--color-surface);
-    border-color: var(--color-primary);
+    border-color: var(--color-accent);
     transform: translateY(-2px);
 }
 

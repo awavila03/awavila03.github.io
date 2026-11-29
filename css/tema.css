@@ -10,6 +10,11 @@
     --color-primary: #1CB698;
     --color-primary-dark: #148A73;
     --color-on-primary: #071512;
+    --color-accent: #1CB698;
+    --color-focus: #1CB698;
+    --color-primary-hover: #48CDB0;
+    --color-error: #FF8A80;
+    --color-input-border: rgba(255, 255, 255, 0.4);
 
     /* Fondos y superficies */
     --color-background: #101817;
@@ -56,6 +61,12 @@
 
 :root.light-theme {
     color-scheme: light;
+
+    --color-accent: #0F745F;
+    --color-focus: #0F745F;
+    --color-primary-hover: #48CDB0;
+    --color-error: #B42318;
+    --color-input-border: rgba(26, 29, 28, 0.55);
 
     /* Fondos y superficies */
     --color-background: #EDF2F0;

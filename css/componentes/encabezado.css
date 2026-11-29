@@ -72,7 +72,7 @@
 .theme-toggle:focus-visible,
 .menu-toggle:focus-visible,
 .navigation-link:focus-visible {
-    outline: 2px solid var(--color-primary);
+    outline: 2px solid var(--color-focus);
     outline-offset: 3px;
 }
 
@@ -164,7 +164,7 @@
 
 .navigation-link:hover,
 .navigation-link:focus-visible {
-    color: var(--color-primary);
+    color: var(--color-accent);
     background-color: var(--color-surface-alt);
 }
 
@@ -223,8 +223,8 @@
     }
 
 .theme-toggle:hover {
-        color: var(--color-primary);
-        border-color: var(--color-primary);
+        color: var(--color-accent);
+        border-color: var(--color-accent);
     }
 
 }

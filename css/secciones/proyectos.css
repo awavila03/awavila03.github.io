@@ -107,7 +107,7 @@
 }
 
 .project-number {
-    color: var(--color-primary);
+    color: var(--color-accent);
     font-family: var(--font-title);
     font-size: 1.15rem;
 }
@@ -141,7 +141,7 @@
     width: fit-content;
     margin-top: auto;
     padding: 1rem 0 0;
-    color: var(--color-primary);
+    color: var(--color-accent);
     background: none;
     border: none;
     font: inherit;
@@ -159,7 +159,7 @@
 }
 
 .project-link:focus-visible {
-    outline: 2px solid var(--color-primary);
+    outline: 2px solid var(--color-focus);
     outline-offset: 4px;
     border-radius: 2px;
 }
@@ -193,12 +193,12 @@
 .projects-button:hover:not(:disabled) {
     color: var(--color-on-primary);
     background-color: var(--color-primary);
-    border-color: var(--color-primary);
+    border-color: var(--color-accent);
     transform: translateY(-2px);
 }
 
 .projects-button:focus-visible {
-    outline: 2px solid var(--color-primary);
+    outline: 2px solid var(--color-focus);
     outline-offset: 3px;
 }
 
@@ -224,7 +224,7 @@
     background-color: var(--color-text-muted);
     border: none;
     border-radius: 999px;
-    opacity: 0.45;
+    opacity: 1;
     transition:
         width var(--transition),
         opacity var(--transition),
@@ -232,11 +232,11 @@
 }
 
 .projects-dot:hover {
-    opacity: 0.8;
+    background-color: var(--color-text);
 }
 
 .projects-dot:focus-visible {
-    outline: 2px solid var(--color-primary);
+    outline: 2px solid var(--color-focus);
     outline-offset: 3px;
 }
 

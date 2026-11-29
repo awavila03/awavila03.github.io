@@ -87,7 +87,7 @@
     font: inherit;
     line-height: 1.5;
 
-    border: 1px solid var(--color-border);
+    border: 1px solid var(--color-input-border);
     border-radius: 0.75rem;
     outline: none;
 
@@ -110,14 +110,14 @@
 
 .contact-field input:hover,
 .contact-field textarea:hover {
-    border-color: var(--color-primary);
+    border-color: var(--color-accent);
 }
 
 .contact-field input:focus,
 .contact-field textarea:focus {
-    border-color: var(--color-primary);
+    border-color: var(--color-accent);
     box-shadow: 0 0 0 0.2rem
-        color-mix(in srgb, var(--color-primary) 18%, transparent);
+        color-mix(in srgb, var(--color-focus) 18%, transparent);
 }
 
 /* ==================================================
@@ -134,13 +134,13 @@
     min-height: 3rem;
     padding: 0.8rem 1.25rem;
 
-    color: var(--color-surface);
+    color: var(--color-on-primary);
     background-color: var(--color-primary);
 
     font: inherit;
     font-weight: 700;
 
-    border: 1px solid var(--color-primary);
+    border: 1px solid var(--color-accent);
     border-radius: 999px;
     cursor: pointer;
 
@@ -159,7 +159,7 @@
 }
 
 .contact-submit:focus-visible {
-    outline: 0.2rem solid var(--color-primary);
+    outline: 0.2rem solid var(--color-focus);
     outline-offset: 0.2rem;
 }
 
@@ -185,11 +185,11 @@
 }
 
 .contact-status.is-success {
-    color: var(--color-primary);
+    color: var(--color-accent);
 }
 
 .contact-status.is-error {
-    color: #d9534f;
+    color: var(--color-error);
 }
 
 

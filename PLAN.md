@@ -163,23 +163,80 @@ terminado. Una etapa = un commit.
 - **Terminado cuando:** estilos calculados y capturas iguales a los de
   antes, incluidos los controles del mapa.
 
-### Etapa 2 — Accesibilidad y tema
-- **Objetivo:** cumplir WCAG AA y respetar las preferencias del sistema.
-- **Archivos:** `index.html`, `css/tema.css`, `css/base.css`, componentes
-  afectados, `js/ui/tema.js`, `js/ui/carrusel.js`.
+### Etapa 2a — Tema y contraste
+- **Objetivo:** cumplir WCAG AA de contraste en ambos temas y que el tema
+  inicial siga al sistema sin parpadeo. #1CB698 sigue siendo el color de marca.
+- **Archivos permitidos:** `index.html` (solo `<head>`: `<meta>` y script
+  inicial), `css/tema.css`, `css/componentes/*.css`, `css/secciones/*.css`,
+  `js/ui/tema.js`. Fuera: `css/vendor/`, `css/base.css`, resto del JS.
+- **Tokens** (medidos con la herramienta de contraste de Claude Code):
+
+  | Token | Oscuro | Claro | Uso |
+  |---|---|---|---|
+  | `--color-accent` | #1CB698 (7,03:1 fondo) | #0F745F (5,04 fondo · 5,44 superficie · 4,66 superficie alt.) | Texto verde: enlaces, números, categorías |
+  | `--color-focus` | #1CB698 | #0F745F | Contornos de foco (≥3:1) |
+  | `--color-primary-hover` | #48CDB0 | #48CDB0 | Fondo del CTA en *hover* (9,45:1 con #071512; antes #148A73, 4,37:1) |
+  | `--color-error` | #FF8A80 (≥5,99:1) | #B42318 (≥5,37:1) | Mensaje de error (antes #d9534f: 3,61–4,55 / 3,24–3,96) |
+  | `--color-input-border` | blanco 40 % (≥3,58:1) | #1A1D1C 55 % (≥3,62:1) | Borde de campos (antes 1,3–1,4:1) |
+
+  Además: texto de «Enviar mensaje» con `--color-on-primary` (7,28:1; antes
+  2,44:1); puntos del carrusel ≥3:1; enlace de atribución de Leaflet #005A80
+  (5,12:1; antes 3,34:1) mediante una regla propia en `componentes`.
+- **Tema:**
+  - Script en línea en `<head>`, **antes de cualquier CSS**, que aplica
+    `light-theme` sobre `document.documentElement` según la preferencia
+    guardada o, si no hay, `prefers-color-scheme`. Acceso a `localStorage`
+    protegido con `try/catch`. Misma clave (`geoavila-theme`) y valores
+    (`"light"`/`"dark"`) que `tema.js`.
+  - `<meta name="color-scheme" content="dark light">`; la propiedad CSS
+    `color-scheme` de `:root` sigue al tema efectivo.
+  - El botón alterna solo claro/oscuro. Sin preferencia guardada, el sitio
+    sigue los cambios del sistema en vivo; con preferencia, los ignora.
+- **Verificación (Claude Code):**
+  - Contraste real en estados normal, *hover*, foco, activo y error,
+    incluidos los controles de Leaflet: 0 fallos en ambos temas.
+  - Estados importantes que no dependan solo del color (foco, error,
+    página activa del carrusel, enlace actual).
+  - Pruebas de tema: (1) primera visita con sistema claro; (2) con sistema
+    oscuro; (3) preferencia guardada contraria al sistema; (4) persistencia
+    tras recargar; (5) cambio del sistema sin preferencia; (6) cambio del
+    sistema con preferencia; (7) `localStorage` no disponible; (8) icono y
+    nombre accesible del botón coherentes con el tema.
+  - Capturas de referencia tomadas antes (`auditoria/capturas/antes-2a/`):
+    solo deben cambiar los elementos afectados por los tokens.
+- **Criterios de aceptación:** todo lo anterior pasa, sin errores de consola,
+  y la interacción (carrusel, diálogo, mapa, menú, formulario) sigue igual.
+- **Resultados (2026-11-29):**
+  - Contraste por estados (normal, *hover*, foco, activo, error, éxito;
+    1280 y 375 px; página y diálogo con Leaflet): **70 fallos → 0**.
+    Contraste estático de textos: **22 → 0**.
+  - Pruebas de tema: **8/8** (el código anterior pasaba 3/8).
+  - Añadido en revisión: foco de los controles de Leaflet con anillo de dos
+    tonos (técnica WCAG C40: blanco + #071512, ≥9:1 entre ambos), porque el
+    anillo del navegador daba 1,27:1 y un solo color no sirve sobre teselas
+    claras y oscuras.
+  - Estados que no dependen solo del color: foco (contorno), error y éxito
+    (mensaje de texto con `role="status"`), punto activo del carrusel (más
+    ancho y `aria-current`). La navegación no marca sección actual.
+  - Capturas: en oscuro solo cambian puntos del carrusel y bordes de
+    campos; en claro, los textos verdes que fallaban. Interacción igual.
+  - Queda sin uso `--color-primary-dark`; se retira en la limpieza final.
+
+### Etapa 2b — Carrusel, movimiento y navegación
+- **Objetivo:** navegación accesible con teclado y lector de pantalla, y
+  respeto total a `prefers-reduced-motion`.
 - **Cambios:**
-  - Tokens por tema: texto de enlace, foco, borde, botón y su `hover`.
-    Texto ≥ 4,5:1 y foco/bordes ≥ 3:1 en ambos temas.
-  - Tema con tres estados efectivos (sistema, claro, oscuro), script mínimo
-    en `<head>` antes de los CSS y `<meta name="color-scheme">`.
-  - `inert` en las tarjetas fuera de vista del carrusel.
-  - Movimiento solo con `prefers-reduced-motion: no-preference`; carrusel
-    a ~200 ms; puntos sin animar el `width`.
-  - Enlace de salto al contenido; nombre y rol del carrusel y la paginación;
-    tamaño de los puntos.
-  - Estado visible cuando una capa GeoJSON no carga.
-- **Terminado cuando:** contrastes medidos y anotados aquí; navegación
-  completa con teclado; sin parpadeo de tema al recargar.
+  - `inert` en las tarjetas fuera de vista del carrusel; rol y nombre
+    accesibles del carrusel y la paginación; puntos con objetivo ≥24 px.
+  - Enlace «Saltar al contenido».
+  - `prefers-reduced-motion` en todo el sitio; carrusel a ~250 ms; puntos
+    sin animar el `width`.
+  - Retirar temporalmente la capa `data/rimac-levantamiento.geojson`
+    (archivo inexistente); se conservan mapa base y ubicación. Un proyecto
+    **sin capas configuradas no es un error**; solo una capa configurada
+    que falla muestra aviso visible.
+- **Terminado cuando:** navegación completa con teclado, sin errores 404 en
+  consola y la verificación de movimiento reducido pasa.
 
 ### Etapa 3 — Recursos
 - **Objetivo:** bajar el peso de la página y quitar dependencias por CDN.
@@ -196,15 +253,43 @@ terminado. Una etapa = un commit.
 - **Terminado cuando:** ninguna petición a terceros salvo las teselas del
   mapa; peso total de imágenes anotado antes/después.
 
-### Etapa 4 — Perfiles y servicios
-- **Objetivo:** dos perfiles con hero, proyectos destacados y servicios propios.
+### Etapa 3b — Identidad visual de GEOAVILA
+- **Objetivo:** identidad visual propia desarrollada con la skill
+  `logo-design`.
+- **Antes de ejecutarla:** Claude Code revisa las capacidades e
+  instrucciones de la skill y propone a Ángel el proceso de diseño.
+- **Entregables:**
+  - Al menos tres propuestas conceptuales diferenciadas.
+  - Marca horizontal para el encabezado.
+  - Isotipo reconocible de forma independiente.
+  - Variantes para fondos claros y oscuros, y versiones monocromáticas.
+  - Favicon legible a 16 y 32 px.
+  - Avatar para YouTube y redes sociales; banner del canal de YouTube.
+  - Archivos vectoriales SVG y exportaciones PNG.
+  - Guía breve de uso de marca.
+- **Referencia:** #1CB698 y la tipografía actual (Righteous / Work Sans)
+  como punto de partida; se admiten propuestas creativas justificadas.
+- **Decisiones de Ángel:** selección del concepto y aprobación del diseño.
+- **Restricción:** ningún logo se integra en el portafolio hasta que Ángel
+  apruebe la propuesta visual definitiva.
+
+### Etapa 4 — Perfiles, servicios y jerarquía de CTA
+- **Objetivo:** dos perfiles con hero, proyectos destacados y servicios
+  propios, y un CTA principal con más presencia visual.
 - **Archivos:** `index.html`, `js/datos/perfiles.js`, `js/ui/perfil.js`,
-  `css/secciones/servicios.css`.
+  `css/secciones/servicios.css`, CSS de botones.
 - **Modelo:** objeto por perfil con `hero`, `proyectosDestacados` (IDs
   ordenados) y `servicios`. Sin duplicar proyectos.
+- **Jerarquía de CTA:** el sitio se siente demasiado sobrio. Un CTA
+  principal claramente diferenciado y un sistema que distinga botón
+  primario y secundario por forma, peso y relleno (no solo color), sin
+  comprometer la accesibilidad (AA) ni la identidad de GEOAVILA.
+- **Revisar aquí:** el borde de 1 px (`--color-accent`) del botón «Enviar
+  mensaje», conservado en la 2a.
 - **Requiere de Ángel:** textos del hero y servicios de cada perfil.
 - **Terminado cuando:** `?perfil=` funciona, la elección se recuerda, es
-  independiente del tema y el cambio se anuncia de forma accesible.
+  independiente del tema, el cambio se anuncia de forma accesible y la
+  jerarquía de CTA está aprobada por Ángel.
 
 ### Etapa 5 — Política de privacidad
 - **Objetivo:** informar el tratamiento de datos del formulario (Ley 29733 y
@@ -265,6 +350,13 @@ terminado. Una etapa = un commit.
 - Servicio de correo para el libro (etapa 7).
 - Lectura de COG: teselas en Worker o en navegador (etapa 8).
 - ¿Existe una versión de mayor resolución de `drenaje-tumbes`? (etapa 3).
+- Capas reales del Rímac (GeoJSON): se publican en la etapa 8.
+
+### Pendientes de diseño (fuera de la etapa 2a)
+
+1. **Jerarquía del CTA principal** y **botón primario/secundario:**
+   registrados en la etapa 4.
+2. **Logo GEOAVILA y sus variantes:** registrado como etapa 3b.
 
 ---
 
@@ -274,9 +366,11 @@ terminado. Una etapa = un commit.
 |---|---|---|---|---|
 | 0 | Completada | 2026-11-29 | e91a6d6 | Alias de FormSubmit, envío con `fetch`, campo trampa. Probado en local y en el dominio. |
 | 1a | Completada | 2026-11-29 | 0858628 | Codex: módulos y CSS por secciones. Claude: corrigió `projectsList` sin declarar en `dialogo-proyecto.js` y devolvió `.site-logo` (escritorio) a `css/responsive.css`. Verificado con capturas, estilos calculados e interacción. |
-| 1b | Revisada | 2026-11-29 | | Codex: capas, Leaflet en `css/vendor/`, logo del pie explícito, JS reindentado. Claude: reubicó la declaración `@layer` bajo «Estilos». Estilos calculados iguales en 20 estados (incl. diálogo con mapa y menú). |
-| 2 | Pendiente | | | |
+| 1b | Completada | 2026-11-29 | bf44b00 | Codex: capas, Leaflet en `css/vendor/`, logo del pie explícito, JS reindentado. Claude: reubicó la declaración `@layer` bajo «Estilos». Estilos calculados iguales en 20 estados (incl. diálogo con mapa y menú). |
+| 2a | Completada | 2026-11-29 | (commit de cierre de la 2a) | Codex: tokens, script inicial, `tema.js`. Claude: anillo de foco C40 para Leaflet y `applyTheme` reutilizado al iniciar. Contraste 0 fallos, tema 8/8. |
+| 2b | Pendiente | | | |
 | 3 | Pendiente | | | |
+| 3b | Pendiente | | | |
 | 4 | Pendiente | | | |
 | 5 | Pendiente | | | |
 | 6 | Pendiente | | | |

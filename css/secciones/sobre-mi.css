@@ -87,7 +87,7 @@
 }
 
 .sobre-mi-indicador strong {
-    color: var(--color-primary);
+    color: var(--color-accent);
     font-family: var(--font-title);
     font-size: 1.7rem;
     font-weight: 400;

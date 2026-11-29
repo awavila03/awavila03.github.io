@@ -41,7 +41,7 @@
     align-items: center;
     gap: 0.4rem;
 
-    color: var(--color-primary);
+    color: var(--color-accent);
 
     font-size: 0.9rem;
     font-weight: 600;
@@ -57,7 +57,7 @@
 }
 
 .footer-top-link:focus-visible {
-    outline: 2px solid var(--color-primary);
+    outline: 2px solid var(--color-focus);
     outline-offset: 3px;
     border-radius: var(--radius-small);
 }

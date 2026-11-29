@@ -74,13 +74,13 @@ body.dialog-open {
 }
 
 .project-dialog-close:hover {
-    color: var(--color-primary);
-    border-color: var(--color-primary);
+    color: var(--color-accent);
+    border-color: var(--color-accent);
     transform: rotate(6deg);
 }
 
 .project-dialog-close:focus-visible {
-    outline: 0.2rem solid var(--color-primary);
+    outline: 0.2rem solid var(--color-focus);
     outline-offset: 0.2rem;
 }
 
@@ -130,7 +130,7 @@ body.dialog-open {
 .project-dialog-category {
     margin-bottom: 0.35rem;
 
-    color: var(--color-primary);
+    color: var(--color-accent);
 
     font-size: 0.75rem;
     font-weight: 700;
@@ -231,6 +231,19 @@ body.dialog-open {
     border-bottom: 1px solid var(--color-border);
 }
 
+/* Leaflet trae #0078A8 (3,34:1) y el anillo de foco del navegador (1,27:1). */
+.project-case-map .leaflet-control-attribution a {
+    color: #005A80;
+}
+
+/* Anillo de dos tonos (técnica WCAG C40, ≥9:1 entre ambos): los controles
+   quedan sobre teselas claras u oscuras. */
+.project-case-map .leaflet-control a:focus-visible {
+    outline: 2px solid #FFFFFF;
+    outline-offset: 0;
+    box-shadow: 0 0 0 4px #071512;
+}
+
 .project-case-map-header {
     margin-bottom: 1rem;
 }
@@ -307,7 +320,7 @@ body.dialog-open {
     margin: 0;
     padding: 0;
 
-    color: var(--color-primary);
+    color: var(--color-accent);
 
     font-family: var(--font-title);
     font-size: 1.1rem;
@@ -423,7 +436,7 @@ body.dialog-open {
 .project-case-technologies li {
     padding: 0.5rem 0.75rem;
 
-    color: var(--color-primary);
+    color: var(--color-accent);
     background-color: var(--color-surface);
     border: 1px solid var(--color-border);
     border-radius: 999px;
