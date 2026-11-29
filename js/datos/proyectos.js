@@ -1,7 +1,7 @@
 // Cada objeto es un proyecto de tu portafolio.
 // Para agregar uno nuevo, copia un bloque {...} y cambia los valores.
 
-const proyectos = [
+export const proyectos = [
   {
     id: "defensa-rio-rimac",
     titulo: "Defensa Ribereña del Río Rímac (Paquete R-11)",
@@ -264,3 +264,10 @@ const proyectos = [
     fecha_final: "2022-10"
   }
 ];
+
+export function initProyectos() {
+    return [...proyectos].sort(
+        (projectA, projectB) =>
+            projectB.fecha_final.localeCompare(projectA.fecha_final)
+    );
+}

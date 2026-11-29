@@ -1,0 +1,81 @@
+/* ==================================================
+   VARIABLES DEL SISTEMA VISUAL
+   ================================================== */
+
+:root {
+    color-scheme: dark;
+
+    /* Marca */
+    --color-primary: #1CB698;
+    --color-primary-dark: #148A73;
+    --color-on-primary: #071512;
+
+    /* Fondos y superficies */
+    --color-background: #101817;
+    --color-surface: #182320;
+    --color-surface-alt: #202D29;
+
+    /* Texto y jerarquía */
+    --color-heading: var(--color-primary);
+    --color-text: #FFFFFF;
+    --color-text-muted: #B8BDC2;
+    --color-description: #FFFFFF;
+
+    /* Líneas y separadores */
+    --color-border: rgba(255, 255, 255, 0.12);
+    --color-card-border: rgba(28, 182, 152, 0.38);
+
+    /* Tipografía */
+    --font-title: "Righteous", sans-serif;
+    --font-body: "Work Sans", sans-serif;
+
+    /* Dimensiones generales */
+    --content-width: 1200px;
+    --header-height: 72px;
+    --footer-height: 6rem;
+
+    /* Formas */
+    --radius-small: 10px;
+    --radius-medium: 18px;
+    --radius-large: 28px;
+
+    /* Efectos */
+    --shadow-soft: 0 12px 30px rgba(0, 0, 0, 0.22);
+    --transition: 200ms ease;
+
+    /* Decoración del hero */
+    --hero-contour-color: rgba(28, 182, 152, 0.08);
+}
+
+
+/* ==================================================
+   TEMA CLARO
+   Se activará mediante JavaScript
+   ================================================== */
+
+:root.light-theme {
+    color-scheme: light;
+
+    /* Fondos y superficies */
+    --color-background: #EDF2F0;
+    --color-surface: #F8FAF9;
+    --color-surface-alt: #E2EAE7;
+
+    /* Texto y jerarquía */
+    --color-heading: #0F745F;
+    --color-text: #1A1D1C;
+    --color-text-muted: #5F666B;
+    --color-description: #5F666B;
+
+    /* Líneas y separadores */
+    --color-border: rgba(26, 29, 28, 0.14);
+    --color-card-border: var(--color-border);
+
+    /* Efectos */
+    --shadow-soft: 0 12px 30px rgba(23, 33, 31, 0.10);
+
+    /* Decoración del hero */
+    --hero-contour-color: rgba(15, 116, 95, 0.08);
+}
+
+

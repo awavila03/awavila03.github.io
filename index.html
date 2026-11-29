@@ -150,15 +150,22 @@
 
     <!-- Estilos -->
     <link rel="stylesheet" href="css/leaflet.css">
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/tema.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/componentes/encabezado.css">
+    <link rel="stylesheet" href="css/secciones/hero.css">
+    <link rel="stylesheet" href="css/secciones/sobre-mi.css">
+    <link rel="stylesheet" href="css/secciones/flujo-trabajo.css">
+    <link rel="stylesheet" href="css/secciones/proyectos.css">
+    <link rel="stylesheet" href="css/componentes/dialogo-proyecto.css">
+    <link rel="stylesheet" href="css/secciones/contacto.css">
+    <link rel="stylesheet" href="css/componentes/pie.css">
     <link rel="stylesheet" href="css/responsive.css">
 
 
     <!-- JavaScript -->
-    <script src="js/leaflet.js" defer></script>
-    <script src="js/proyectos-data.js" defer></script>
-    <script src="js/portafolio.js" defer></script>
-    <script src="js/main.js" defer></script>
+    <script src="js/vendor/leaflet.js" defer></script>
+    <script type="module" src="js/app.js"></script>
 
         <!-- Datos estructurados -->
     <script type="application/ld+json">
@@ -553,7 +560,7 @@
                     <!-- Ventana visible del carrusel -->
                     <div class="projects-viewport">
                         <div class="projects-list" id="projects-list">
-                            <!-- Las tarjetas se generarán desde proyectos-data.js -->
+                            <!-- Las tarjetas se generan desde js/datos/proyectos.js -->
                         </div>
                     </div>
 

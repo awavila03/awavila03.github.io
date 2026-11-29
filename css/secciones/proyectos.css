@@ -1,0 +1,272 @@
+/* ==================================================
+   PROYECTOS SELECCIONADOS — MOBILE FIRST
+   ================================================== */
+
+.projects-section {
+    display: grid;
+    align-items: center;
+    min-height: calc(100vh - var(--header-height));
+    min-height: calc(100dvh - var(--header-height));
+    padding-block: 2.5rem;
+    background-color: var(--color-surface);
+}
+
+.projects-section .contenedor-seccion {
+    min-width: 0;
+}
+
+
+/* Carrusel */
+
+.projects-carousel {
+    width: 100%;
+}
+
+.projects-viewport {
+    width: 100%;
+    min-width: 0;
+    overflow: hidden;
+    cursor: grab;
+    touch-action: pan-y;
+    user-select: none;
+}
+
+.projects-viewport:active {
+    cursor: grabbing;
+}
+
+.projects-list.is-dragging {
+    transition: none;
+}
+
+.projects-list {
+    display: flex;
+    gap: 1.25rem;
+    transition: transform 400ms ease;
+}
+
+
+/* Una tarjeta visible en móvil */
+
+.project-card {
+    flex: 0 0 100%;
+    min-width: 0;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--color-surface-alt);
+    border: 2px solid var(--color-card-border);
+    border-radius: var(--radius-medium);
+    box-shadow: var(--shadow-soft);
+}
+
+
+/* Tarjeta completa */
+
+.project-card {
+    overflow: hidden;
+    background-color: var(--color-surface-alt);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-medium);
+    box-shadow: var(--shadow-soft);
+}
+
+
+/* Imagen */
+
+.project-image {
+    aspect-ratio: 16 / 10;
+    margin: 0.75rem 0.75rem 0;
+    overflow: hidden;
+    background-color: var(--color-background);
+    border-radius: var(--radius-small);
+}
+
+.project-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+
+/* Contenido */
+
+.project-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 1.25rem;
+}
+
+.project-identification {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.75rem;
+}
+
+.project-number {
+    color: var(--color-primary);
+    font-family: var(--font-title);
+    font-size: 1.15rem;
+}
+
+.project-category {
+    color: var(--color-text-muted);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.project-title {
+    color: var(--color-heading);
+    font-size: 1.3rem;
+    line-height: 1.3;
+}
+
+.project-summary {
+    margin-top: 0.75rem;
+    color: var(--color-text);
+    font-size: 0.92rem;
+    line-height: 1.55;
+}
+
+.project-link {
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+    gap: 0.4rem;
+    width: fit-content;
+    margin-top: auto;
+    padding: 1rem 0 0;
+    color: var(--color-primary);
+    background: none;
+    border: none;
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.project-link > span {
+    transition: transform var(--transition);
+}
+
+.project-link:hover > span {
+    transform: translateX(0.25rem);
+}
+
+.project-link:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 4px;
+    border-radius: 2px;
+}
+
+/* Controles del carrusel */
+
+.projects-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: 1.5rem;
+}
+
+.projects-button {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    color: var(--color-text);
+    background-color: var(--color-surface-alt);
+    border: 1px solid var(--color-card-border);
+    border-radius: 50%;
+    transition:
+        color var(--transition),
+        background-color var(--transition),
+        border-color var(--transition),
+        transform var(--transition);
+}
+
+.projects-button:hover:not(:disabled) {
+    color: var(--color-on-primary);
+    background-color: var(--color-primary);
+    border-color: var(--color-primary);
+    transform: translateY(-2px);
+}
+
+.projects-button:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 3px;
+}
+
+.projects-button:disabled {
+    opacity: 0.4;
+    cursor: default;
+}
+
+.projects-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 0.5rem;
+    gap: 0.5rem;
+}
+
+/* Puntos de paginación */
+
+.projects-dot {
+    width: 0.55rem;
+    height: 0.55rem;
+    padding: 0;
+    background-color: var(--color-text-muted);
+    border: none;
+    border-radius: 999px;
+    opacity: 0.45;
+    transition:
+        width var(--transition),
+        opacity var(--transition),
+        background-color var(--transition);
+}
+
+.projects-dot:hover {
+    opacity: 0.8;
+}
+
+.projects-dot:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 3px;
+}
+
+.projects-dot.is-active {
+    width: 1.5rem;
+    background-color: var(--color-primary);
+    opacity: 1;
+}
+
+
+
+@media (min-width: 768px) {
+/* Proyectos — dos tarjetas visibles */
+.project-card {
+        flex-basis: calc((100% - 1.25rem) / 2);
+    }
+
+}
+
+@media (min-width: 1024px) {
+/* Proyectos — tres tarjetas visibles */
+.project-card {
+        flex-basis: calc((100% - 2.5rem) / 3);
+    }
+
+}
+
+@media (min-width: 1280px) {
+/* Proyectos — cuatro tarjetas visibles */
+.project-card {
+        flex-basis: calc((100% - 3.75rem) / 4);
+    }
+
+}

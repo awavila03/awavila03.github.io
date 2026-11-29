@@ -100,26 +100,34 @@ terminado. Una etapa = un commit.
     ui/dialogo-proyecto.js
     ui/contacto.js            # manejador de la etapa 0
     mapas/mapa-proyecto.js
-    vendor/leaflet.js         # script clásico, se carga antes de app.js
+    vendor/leaflet.js         # script clásico (+ .map), se carga antes de app.js
   ```
-- **Estructura CSS:**
+  `app.js` llama a los `init` en el orden actual: proyectos → carrusel →
+  diálogo → menú → tema → año del pie → contacto.
+- **Estructura CSS** (en orden de carga, que es el orden actual de las
+  secciones de `style.css`):
   ```text
-  css/
-    vendor/leaflet.css
-    base.css
-    tema.css
-    componentes.css           # cabecera, botones, redes, diálogo, pie
-    secciones/hero.css
-    secciones/sobre-mi.css
-    secciones/workflow.css
-    secciones/proyectos.css
-    secciones/contacto.css
+  css/leaflet.css                       # no se mueve: sus url(../images/...) se romperían
+  css/tema.css                          # style.css 1-81
+  css/base.css                          # 82-141
+  css/componentes/encabezado.css        # 143-311
+  css/secciones/hero.css                # 312-606 (incluye .button y redes)
+  css/secciones/sobre-mi.css            # 607-709
+  css/secciones/flujo-trabajo.css       # 710-808
+  css/secciones/proyectos.css           # 809-1056
+  css/componentes/dialogo-proyecto.css  # 1057-1490
+  css/secciones/contacto.css            # 1491-1684
+  css/componentes/pie.css               # 1685-fin
   ```
-  Las reglas de `responsive.css` pasan junto a su componente o sección,
-  conservando los umbrales de 768, 1024 y 1280 px.
+  Cada bloque de `responsive.css` pasa al final de su archivo, dentro de su
+  `@media`, conservando los umbrales de 768, 1024 y 1280 px. La `url()` del
+  hero pasa a `../../images/hero-cartography.svg`.
 - **Regla clave:** el orden final de las reglas en la cascada debe ser el
-  mismo de hoy. **Sin `@layer`** en esta etapa. Si mover una regla cambia
-  qué regla gana, se deja en su posición original y se anota.
+  mismo de hoy. **Sin `@layer` ni `@import`** en esta etapa. Una regla de
+  `responsive.css` cuyo selector y propiedad también aparezcan en un archivo
+  cargado después se queda en `css/responsive.css` (al final) y se anota.
+- **Verificación:** Claude Code compara capturas de página completa antes y
+  después (Chrome sin interfaz, 375/768/1024/1280 px, ambos temas).
 - **Fuera de alcance:** cualquier corrección visual, de contraste o de
   accesibilidad, aunque se detecte (se anota para la etapa 2).
 - **Terminado cuando:** capturas antes/después idénticas en los cuatro anchos
@@ -129,9 +137,16 @@ terminado. Una etapa = un commit.
 ### Etapa 1b — Capas CSS
 - **Objetivo:** declarar `@layer vendor, base, tema, componentes, secciones;`
   y envolver cada hoja en su capa, con Leaflet dentro de `vendor`.
+  Aquí se reagrupan los archivos por tipo y se decide dónde vive
+  `leaflet.css` (corrigiendo sus rutas a `images/`).
 - **Archivos:** `css/` completo, `index.html` si cambia el orden de carga.
 - **Riesgo:** con capas, el orden de capa manda sobre la especificidad.
-  Revisar cada conflicto que cambie de ganador.
+  Revisar cada conflicto que cambie de ganador. Los conflictos se dan entre
+  reglas que afectan al **mismo elemento**, aunque los selectores sean
+  distintos (ej.: `.site-logo` y `.footer-logo` en el logo del pie).
+- **Incluye:** vaciar `css/responsive.css` (hoy solo tiene `.site-logo`).
+- **Verificación:** comparar estilos calculados de todos los elementos
+  además de capturas (herramienta de Claude Code).
 - **Terminado cuando:** capturas antes/después idénticas, incluidos los
   controles del mapa.
 
@@ -193,6 +208,10 @@ terminado. Una etapa = un commit.
   estáticos) en el mismo dominio.
 - **Archivos:** `wrangler.jsonc` y configuración de despliegue; `CNAME` se
   retira solo cuando el dominio ya apunte a Cloudflare.
+- **Opcional:** reemplazar FormSubmit por un Worker propio de contacto en el
+  dominio (p. ej. `api/contacto`).
+- **Ojo:** FormSubmit pide validar cada URL nueva desde la que se envía;
+  hacer un envío de prueba tras el cambio de alojamiento.
 - **Terminado cuando:** el dominio carga desde Cloudflare, la vista previa de
   WhatsApp y Open Graph sigue funcionando y GitHub Pages queda desactivado.
 
@@ -228,13 +247,11 @@ terminado. Una etapa = un commit.
 
 ## Pendientes y preguntas abiertas
 
-- Alias de FormSubmit (etapa 0).
 - Textos de perfiles y servicios (etapa 4).
 - Validación legal de privacidad y libro de reclamaciones (etapas 5 y 7).
 - Servicio de correo para el libro (etapa 7).
 - Lectura de COG: teselas en Worker o en navegador (etapa 8).
 - ¿Existe una versión de mayor resolución de `drenaje-tumbes`? (etapa 3).
-- Añadir `.gitignore` (regla `auditoria/`) al repositorio.
 
 ---
 
@@ -242,8 +259,8 @@ terminado. Una etapa = un commit.
 
 | Etapa | Estado | Fecha | Commit | Notas de revisión |
 |---|---|---|---|---|
-| 0 | Pendiente | | | |
-| 1a | Pendiente | | | |
+| 0 | Completada | 2026-11-29 | e91a6d6 | Alias de FormSubmit, envío con `fetch`, campo trampa. Probado en local y en el dominio. |
+| 1a | Revisada | 2026-11-29 | | Codex: módulos y CSS por secciones. Claude: corrigió `projectsList` sin declarar en `dialogo-proyecto.js` y devolvió `.site-logo` (escritorio) a `css/responsive.css`. Verificado con capturas, estilos calculados e interacción. |
 | 1b | Pendiente | | | |
 | 2 | Pendiente | | | |
 | 3 | Pendiente | | | |
