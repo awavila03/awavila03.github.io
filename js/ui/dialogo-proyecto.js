@@ -196,6 +196,16 @@ export function initDialogoProyecto(sortedProjects) {
     projectDialog.addEventListener(
         "click",
         (event) => {
+            /*
+             * Solo un clic sobre el propio <dialog> (su fondo) puede
+             * cerrarlo. Los clics generados al activar controles con el
+             * teclado llegan con coordenadas (0, 0) y su destino es el
+             * control, no el diálogo.
+             */
+            if (event.target !== projectDialog) {
+                return;
+            }
+
             const dialogBounds =
                 projectDialog.getBoundingClientRect();
 

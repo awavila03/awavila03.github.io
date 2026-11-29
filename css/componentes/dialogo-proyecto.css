@@ -279,6 +279,33 @@ body.dialog-open {
     margin: 0;
 }
 
+.project-map-retry {
+    min-height: 44px;
+    margin-bottom: 1rem;
+    padding: 0.625rem 1rem;
+
+    color: var(--color-accent);
+    background: transparent;
+    border: 1px solid var(--color-input-border);
+    border-radius: 0.5rem;
+
+    font: inherit;
+    cursor: pointer;
+}
+
+.project-map-retry[hidden] {
+    display: none;
+}
+
+.project-map-retry[aria-disabled="true"] {
+    cursor: wait;
+}
+
+.project-map-retry:focus-visible {
+    outline: 0.2rem solid var(--color-focus);
+    outline-offset: 0.2rem;
+}
+
 @media (prefers-reduced-motion: reduce) {
     .project-dialog-close:hover {
         transform: none;

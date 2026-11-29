@@ -484,12 +484,81 @@ Decisiones de Ángel:
   - Licencias: `licencias/` con README y 4 textos idénticos a los de origen.
   - Lámina de iconos revisada y aprobada por Ángel; etapa cerrada.
 
-#### 3.3 — Carga diferida de Leaflet (pendiente)
-- Permitir reintentar tras un fallo de carga (sin promesas rechazadas
-  guardadas para siempre), sin recursos duplicados ni mapas desfasados.
-- Verificar fallos de CSS y de JavaScript por separado.
-- Revisar antes si hay que ampliar los archivos permitidos para la
-  precarga por intención y los estados de carga.
+#### 3.3 — Carga diferida de Leaflet
+- **Objetivo:** Leaflet (JS 144 KB + CSS 15 KB) se carga solo cuando el
+  visitante abre un proyecto.
+- **Decisiones de Ángel:** botón «Reintentar»; **sin precarga por intención**
+  (hover, foco o `pointerdown` no descargan Leaflet); textos «Cargando
+  mapa…», «No se pudo cargar el mapa. Inténtalo de nuevo.» y «Reintentar».
+- **Archivos permitidos:** `index.html` (quitar `<link>`/`<script>` de
+  Leaflet; añadir el botón «Reintentar» en la sección del mapa),
+  `js/mapas/cargar-leaflet.js` (nuevo), `js/mapas/mapa-proyecto.js`,
+  `css/componentes/dialogo-proyecto.css`. `js/ui/dialogo-proyecto.js` no se
+  modifica.
+- **Diseño:**
+  - Carga paralela de CSS y JS; el mapa se crea solo cuando ambos están
+    listos (el JS cuenta como listo si existe `window.L`).
+  - Promesas por recurso y promesa compartida; si algo falla, se retira
+    solo el elemento fallido, su promesa y la compartida vuelven a `null` y
+    se puede reintentar; lo que cargó bien se conserva; nunca hay dos
+    `<link>` ni dos `<script>` de Leaflet.
+  - Contador de generación + `AbortController`: nada de un proyecto cerrado
+    o anterior crea mapas ni escribe avisos.
+  - Estado de carga: `aria-busy` en el mapa; «Cargando mapa…» solo si tarda
+    más de 300 ms; el temporizador se cancela al terminar, fallar o cerrar.
+  - Error de descarga **o de inicialización** del mapa: se limpia cualquier
+    instancia parcial y el contenedor (sin «Map container is already
+    initialized»); aviso en `#project-map-status` y botón «Reintentar»
+    independiente de la región de estado. Durante el reintento el botón no
+    se desactiva (`aria-disabled`), para no perder el foco; si se recupera y
+    el botón desaparece con el foco dentro, el foco pasa al mapa.
+  - El contenido del diálogo, el foco y el cierre nunca dependen del mapa.
+  - Movimiento reducido y comportamiento de la 2b intactos.
+- **Pruebas:** carga inicial sin Leaflet; una petición por recurso al abrir;
+  ninguna nueva al reabrir o cambiar de proyecto; hover, foco y
+  `pointerdown` sin abrir no descargan Leaflet; fallo de JS y de CSS con
+  recuperación sin duplicados; fallo de inicialización con recuperación;
+  foco durante el reintento; operaciones desfasadas y avisos tardíos;
+  ciclos rápidos; movimiento reducido; estilos calculados de Leaflet;
+  mapas 2b; regresión completa; capturas de los estados de carga y error.
+- **Aceptación:** ~160 KB y 2 peticiones menos en la carga inicial; todas las
+  pruebas pasan; sin duplicados; mapa idéntico cuando carga.
+- **Resultados (2026-11-29):**
+  - Carga inicial: 375 px **462 → 310 KB** (28 → 27 peticiones); 1280 px
+    **452 → 301 KB** (27 → 26). Leaflet (144 + 15 KB) se pide solo al abrir
+    el primer proyecto, una vez.
+  - Pruebas de Leaflet **10/10**: carga inicial sin Leaflet; hover, foco y
+    `pointerdown` sin abrir no descargan nada; una petición por recurso;
+    sin peticiones nuevas al reabrir; fallo de JS y de CSS con recuperación
+    sin duplicados ni repetir el recurso bueno; fallo de inicialización
+    (instancia parcial) recuperado sin «already initialized»; foco del
+    reintento al mapa; desfasadas y sin avisos tardíos; ciclos rápidos;
+    movimiento reducido.
+  - Estilos calculados (20 estados, 26 elementos de Leaflet): 0 diferencias.
+    Capturas de página idénticas. Regresión: interacción igual, teclado 9/9,
+    mapas 1/1 y 5/5 (datos temporales borrados), contraste 0, estados 0,
+    tema 8/8.
+  - Correcciones de Claude en revisión: (1) se revirtió un cambio no pedido
+    de Codex en el texto visible («Leaflet» → «mapas interactivos») causado
+    por un criterio de verificación mal planteado; (2) «Reintentar» detiene
+    la propagación de su clic: activado con teclado, el clic llega con
+    coordenadas (0, 0) y el diálogo lo tomaba como clic fuera y se cerraba.
+  - **Corrección de raíz (autorizada por Ángel, alcance ampliado solo a
+    `js/ui/dialogo-proyecto.js`):** el cierre por clic exterior exige ahora
+    `event.target === projectDialog` además de coordenadas fuera de los
+    límites. Con ello se retiró el `stopPropagation()` provisional de
+    «Reintentar» (ya no es necesario). Sin otros cambios en el diálogo.
+  - Pruebas del diálogo **8/8**: clic en el fondo cierra y devuelve el foco;
+    zona vacía interior y elementos interiores no cierran; «Reintentar» con
+    Enter y Espacio no cierra y recupera el mapa (foco al mapa); Cerrar con
+    Enter y Espacio y Escape cierran y devuelven el foco a «Ver caso»;
+    controles de Leaflet con ratón y teclado no cierran; toque dentro y en
+    el zoom no cierra, toque en el fondo cierra. Control: con el manejador
+    original la prueba de «Reintentar» falla (7/8).
+  - Tras la corrección: Leaflet 10/10, estados de carga y error idénticos a
+    los aprobados (Reintentar: texto 5,44–6,30:1, borde 3,74–3,78:1, foco
+    5,44–6,30:1, 44 px), interacción igual, teclado 9/9, mapas, contraste 0,
+    estados 0, tema 8/8, capturas de página idénticas.
 
 #### 3.4 — SVG del hero (pendiente)
 - SVGO en versión fija; la calidad visual manda. La reducción del 40 % es
@@ -627,7 +696,7 @@ Decisiones de Ángel:
 | 2b | Completada | 2026-11-29 | (commit de cierre de la 2b) | Codex: implementación completa dentro de los archivos permitidos. Claude: sin correcciones de código. 9/9 + 6/6 mapas + regresión limpia. |
 | 3.1 | Completada | 2026-11-29 | (commit de cierre de la 3.1) | Codex: script, 19 variantes, srcset compartido. Claude: respaldo, borrado de originales, `--origen`/`--solo` y documentación del script. |
 | 3.2 | Completada | 2026-11-29 | (commit de cierre de la 3.2) | Codex: fuentes, 14 @font-face, 7 SVG, licencias. Claude: descargas verificadas, subconjuntos latin-ext/vietnamese para equivalencia exacta, medición que descarta preload. Sin correcciones de código. |
-| 3.3 | Pendiente | | | |
+| 3.3 | Completada | 2026-11-29 | (commit de cierre de la 3.3) | Codex: cargador y estados. Claude: revirtió cambio de texto no pedido; corrección de raíz del cierre del diálogo. |
 | 3.4 | Pendiente | | | |
 | 3b | Pendiente | | | |
 | 4 | Pendiente | | | |
