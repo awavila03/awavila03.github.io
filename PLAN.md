@@ -407,11 +407,82 @@ Decisiones de Ángel:
   - Tras el borrado: selección de variantes 0 fallos, interacción igual,
     teclado 9/9, mapas, sin 404 y capturas idénticas a las aprobadas.
 
-#### 3.2 — Fuentes e iconos locales (pendiente)
-- Verificar los pesos realmente usados de Righteous y Work Sans, los
-  caracteres del español, las licencias (OFL) y la conveniencia de
-  `preload` según mediciones.
-- Iconos SVG de Font Awesome Free con atribución (CC BY 4.0).
+#### 3.2 — Fuentes e iconos locales
+- **Objetivo:** cero CDN y cero terceros en la carga inicial, con el mismo
+  aspecto tipográfico y los mismos iconos.
+- **Partida medida:** 3 dominios externos (324–335 KB); Font Awesome 272 KB
+  para 7 iconos; Work Sans variable (un archivo para 400/500/600/700) y
+  Righteous 400. Caracteres del sitio dentro del rango latino; ↑ → ☀ ☾ ya
+  se dibujan hoy con fuente del sistema (fuera del rango de Google salvo ↑).
+- **Decisiones de Ángel:** descargas autorizadas desde orígenes oficiales con
+  integridad; carpeta `licencias/` en la raíz; iconos SVG en línea (sin
+  sprite ni dependencias).
+- **Recursos (descargados por Claude Code a `auditoria/descargas-3.2/`):**
+
+  | Destino | Recurso y versión | Origen | SHA-256 |
+  |---|---|---|---|
+  | `fonts/work-sans-latin-v24.woff2` | Work Sans v24 (Google Fonts), latín, variable | fonts.gstatic.com/s/worksans/v24/QGYsz_wNahGAdqQ43Rh_fKDp.woff2 | `1dd49afc07fb2231b2ff686cbf007725fb2742271bb1f28ebd98f22a0d817343` |
+  | `fonts/righteous-latin-v18.woff2` | Righteous v18 (Google Fonts), latín | fonts.gstatic.com/s/righteous/v18/1cXxaUPXBpj2rGoU7C9WiHGF.woff2 | `17055c538efddf7a754a98bb7db3d15405316dfb4645c287421ed3e7f8769144` |
+  | `fonts/righteous-latin-ext-v18.woff2` | Righteous v18, latin-ext | fonts.gstatic.com/s/righteous/v18/1cXxaUPXBpj2rGoU7C9WhnGFucE.woff2 | `5cdd7df84db547c59608d392341fd82e334e04562c0826ab4451942da40a0c50` |
+  | `fonts/work-sans-latin-ext-v24.woff2` | Work Sans v24, latin-ext, variable | fonts.gstatic.com/s/worksans/v24/QGYsz_wNahGAdqQ43Rh_cqDpp_k.woff2 | `2aa17fc7b072e46652e84bbe3dbba9ec57cdea320d89e8c951ed7cf3218c300b` |
+  | `fonts/work-sans-vietnamese-v24.woff2` | Work Sans v24, vietnamese, variable | fonts.gstatic.com/s/worksans/v24/QGYsz_wNahGAdqQ43Rh_c6Dpp_k.woff2 | `b36b1cc3005352fac514c5703c55bc87b431663db8fbe94e5159d366ac1216b5` |
+  | `licencias/OFL-WorkSans.txt` | SIL OFL 1.1 | github.com/google/fonts ofl/worksans/OFL.txt | `749aca05078664ce682dce1b1b10096ac397cb088c1a6df4e1bb56f0092a9272` |
+  | `licencias/OFL-Righteous.txt` | SIL OFL 1.1 | github.com/google/fonts ofl/righteous/OFL.txt | `1c5bc055869d5e9151ec7774082727db720ec4293c65be67f91a4bdcaeb02998` |
+  | `licencias/Leaflet-LICENSE.txt` | BSD-2, Leaflet 1.9.4 | github.com/Leaflet/Leaflet v1.9.4 LICENSE | `53e8dc25862014e4324741ca18fbe3611e11d42ef69f59f86ea8c5389647d4cb` |
+  | `licencias/FontAwesome-Free-LICENSE.txt` | Font Awesome Free 6.1.2 | npm @fortawesome/fontawesome-free@6.1.2 (SHA-512 del paquete verificado) | `de784a808496d49f5f80dd9d1d6e9a51cff712cfbc339e7c25155631ae3cdb5d` |
+  | `(en línea) github` | Font Awesome Free 6.1.2, brands | npm @fortawesome/fontawesome-free@6.1.2 | `4ba775155fa628efbcb7cd6087af3644168ecaaa2752d91524c0d8a2abf35bcf` |
+  | `(en línea) linkedin-in` | Font Awesome Free 6.1.2, brands | npm @fortawesome/fontawesome-free@6.1.2 | `753fe5b6733ea46917cd80fa62264c33a8d59ff9de0c9817a7d05ac88bacc0c0` |
+  | `(en línea) tiktok` | Font Awesome Free 6.1.2, brands | npm @fortawesome/fontawesome-free@6.1.2 | `0687eacd07436f08b45274a278c51ba82aba498da8d60dd3e9b3edc6983af001` |
+  | `(en línea) youtube` | Font Awesome Free 6.1.2, brands | npm @fortawesome/fontawesome-free@6.1.2 | `a09b71446487b5045c8c2d98f2ca871cab66a2fc3950551698dfe0f73fa5e952` |
+  | `(en línea) chevron-left` | Font Awesome Free 6.1.2, solid | npm @fortawesome/fontawesome-free@6.1.2 | `c870ac4e12eadbb720742a9c43e3f8eff4c9700bc834ac8b29149b2da17d3035` |
+  | `(en línea) chevron-right` | Font Awesome Free 6.1.2, solid | npm @fortawesome/fontawesome-free@6.1.2 | `f65034f203516117b67a9e508d359e966c6958c1ef9fd158d86cea485b136f4b` |
+  | `(en línea) xmark` | Font Awesome Free 6.1.2, solid | npm @fortawesome/fontawesome-free@6.1.2 | `43d7dd9e2bc4613dcdafc5ded7b27ef936589f5e5f17d39f0e837517cbcbc0a9` |
+
+  El paquete npm se descargó del registro (sin `npm install` ni scripts) y
+  solo se extrajeron los 7 SVG y `LICENSE.txt`.
+  Los subconjuntos latin-ext y vietnamese se incluyen para reproducir
+  exactamente las 14 declaraciones `@font-face` actuales de Google; no se
+  descargan salvo que aparezcan esos caracteres. Los WOFF2 que el navegador
+  recibe hoy de Google tienen el mismo SHA-256 que los descargados.
+- **Archivos permitidos:** `fonts/` (nueva), `css/fuentes.css` (nuevo, dentro
+  de la capa `base`), `licencias/` (nueva, con `README.md`), `index.html`
+  (`<head>` y los 7 iconos), `css/base.css` (clase `.icono`).
+- **Reglas:** mismas familias, pesos y `unicode-range` que hoy;
+  `font-display: swap`; rutas relativas; comentarios de atribución de Font
+  Awesome intactos; nombres accesibles de enlaces y botones intactos;
+  ningún `preload` sin medición que lo justifique y sin peticiones dobles.
+- **Pruebas:** red (0 terceros, cada WOFF2 una vez, ningún recurso de Font
+  Awesome ni Google desde ningún archivo); dominios de terceros
+  bloqueados; estado de `document.fonts`, peticiones WOFF2, SHA-256 de lo
+  recibido y fuentes realmente usadas por el navegador
+  (`CSS.getPlatformFontsForNode`); capturas y estilos calculados; árbol de
+  accesibilidad; regresión completa; lámina de los 7 iconos.
+- **Aceptación:** sin terceros; fuentes < 80 KB; texto idéntico; iconos
+  aprobados por Ángel; licencias completas; pruebas superadas.
+- **Resultados (2026-11-29):**
+  - Carga inicial: 375 px **725 → 462 KB** (31 → 28 peticiones); 1280 px
+    **716 → 452 KB** (30 → 27). Terceros **6 (335 KB) → 0**, también con los
+    dominios de Google y cdnjs bloqueados. Fuentes **317 → 62 KB** (solo los
+    dos WOFF2 latinos; latin-ext y vietnamese no se piden).
+  - WOFF2 recibidos con el mismo SHA-256 que los de Google y los descargados;
+    cada uno una sola vez. `css/fuentes.css` equivale regla a regla a las 14
+    declaraciones de Google. `document.fonts`: mismas caras cargadas.
+    `CSS.getPlatformFontsForNode`: mismas fuentes y mismo número de glifos en
+    las 12 muestras de texto.
+  - **Sin `preload`:** con red lenta (150 ms, 1,6 Mb/s) adelantaba las
+    fuentes ~430 ms pero empeoraba FCP (+100–125 ms) y LCP (+100 ms a 375 px,
+    +444 ms a 1280 px).
+  - Capturas: texto idéntico píxel a píxel; diferencias solo dentro de los 6
+    controles con icono (0 píxeles fuera). Lámina de iconos a 4x: misma forma,
+    tamaño y posición; solo suavizado de bordes (glifo frente a trazado).
+  - Estilos calculados (20 estados): solo desaparecen las variables
+    `--fa-font-*` de Font Awesome; 0 diferencias más.
+  - Accesibilidad: los 7 controles conservan sus nombres; los SVG tienen
+    `aria-hidden="true"` y `focusable="false"`.
+  - Regresión: interacción igual, teclado 9/9, mapas, contraste 0, estados 0,
+    tema 8/8, consola sin errores.
+  - Licencias: `licencias/` con README y 4 textos idénticos a los de origen.
+  - Lámina de iconos revisada y aprobada por Ángel; etapa cerrada.
 
 #### 3.3 — Carga diferida de Leaflet (pendiente)
 - Permitir reintentar tras un fallo de carga (sin promesas rechazadas
@@ -555,7 +626,7 @@ Decisiones de Ángel:
 | 2a | Completada | 2026-11-29 | (commit de cierre de la 2a) | Codex: tokens, script inicial, `tema.js`. Claude: anillo de foco C40 para Leaflet y `applyTheme` reutilizado al iniciar. Contraste 0 fallos, tema 8/8. |
 | 2b | Completada | 2026-11-29 | (commit de cierre de la 2b) | Codex: implementación completa dentro de los archivos permitidos. Claude: sin correcciones de código. 9/9 + 6/6 mapas + regresión limpia. |
 | 3.1 | Completada | 2026-11-29 | (commit de cierre de la 3.1) | Codex: script, 19 variantes, srcset compartido. Claude: respaldo, borrado de originales, `--origen`/`--solo` y documentación del script. |
-| 3.2 | Pendiente | | | |
+| 3.2 | Completada | 2026-11-29 | (commit de cierre de la 3.2) | Codex: fuentes, 14 @font-face, 7 SVG, licencias. Claude: descargas verificadas, subconjuntos latin-ext/vietnamese para equivalencia exacta, medición que descarta preload. Sin correcciones de código. |
 | 3.3 | Pendiente | | | |
 | 3.4 | Pendiente | | | |
 | 3b | Pendiente | | | |

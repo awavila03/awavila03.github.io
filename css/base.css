@@ -58,6 +58,14 @@ button {
     cursor: pointer;
 }
 
+.icono {
+    display: inline-block;
+    height: 1em;
+    width: auto;
+    overflow: visible;
+    vertical-align: -0.125em;
+}
+
 .visually-hidden {
     position: absolute;
     width: 1px;
