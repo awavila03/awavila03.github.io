@@ -1,24 +1,24 @@
 export function initCarrusel(sortedProjects) {
-/* ==================================================
-   PROYECTOS SELECCIONADOS
-   ================================================== */
+    /* ==================================================
+       PROYECTOS SELECCIONADOS
+       ================================================== */
 
-const projectsList = document.querySelector("#projects-list");
+    const projectsList = document.querySelector("#projects-list");
 
 
-/* Crear las tarjetas */
+    /* Crear las tarjetas */
 
-function renderProjects() {
-    if (!projectsList) {
-        return;
-    }
+    function renderProjects() {
+        if (!projectsList) {
+            return;
+        }
 
-    projectsList.innerHTML = sortedProjects
-        .map((project, index) => {
-            const projectNumber = String(index + 1)
-                .padStart(2, "0");
+        projectsList.innerHTML = sortedProjects
+            .map((project, index) => {
+                const projectNumber = String(index + 1)
+                    .padStart(2, "0");
 
-            return `
+                return `
                 <article
                     class="project-card"
                     data-project-id="${project.id}"
@@ -63,74 +63,74 @@ function renderProjects() {
                     </div>
                 </article>
             `;
-        })
-        .join("");
-}
-
-
-renderProjects();
-
-
-/* ==================================================
-   NAVEGACIÓN DEL CARRUSEL
-   ================================================== */
-
-const previousButton = document.querySelector(
-    "#projects-previous"
-);
-
-const nextButton = document.querySelector(
-    "#projects-next"
-);
-
-const projectsPagination = document.querySelector(
-    "#projects-pagination"
-);
-
-const projectsViewport = document.querySelector(
-    ".projects-viewport"
-);
-
-let currentProjectPage = 0;
-let visibleProjects = getVisibleProjects();
-
-
-/* Cantidad de tarjetas visibles según el breakpoint */
-
-function getVisibleProjects() {
-    if (window.matchMedia("(min-width: 1280px)").matches) {
-        return 4;
+            })
+            .join("");
     }
 
-    if (window.matchMedia("(min-width: 1024px)").matches) {
-        return 3;
-    }
 
-    if (window.matchMedia("(min-width: 768px)").matches) {
-        return 2;
-    }
-
-    return 1;
-}
+    renderProjects();
 
 
-/* Cantidad total de páginas */
+    /* ==================================================
+       NAVEGACIÓN DEL CARRUSEL
+       ================================================== */
 
-function getTotalProjectPages() {
-    return Math.ceil(
-        sortedProjects.length / getVisibleProjects()
+    const previousButton = document.querySelector(
+        "#projects-previous"
     );
-}
+
+    const nextButton = document.querySelector(
+        "#projects-next"
+    );
+
+    const projectsPagination = document.querySelector(
+        "#projects-pagination"
+    );
+
+    const projectsViewport = document.querySelector(
+        ".projects-viewport"
+    );
+
+    let currentProjectPage = 0;
+    let visibleProjects = getVisibleProjects();
 
 
-/* Crear los puntos de navegación */
+    /* Cantidad de tarjetas visibles según el breakpoint */
 
-function createProjectPagination() {
-    const totalPages = getTotalProjectPages();
+    function getVisibleProjects() {
+        if (window.matchMedia("(min-width: 1280px)").matches) {
+            return 4;
+        }
 
-    projectsPagination.innerHTML = Array.from(
-        { length: totalPages },
-        (_, index) => `
+        if (window.matchMedia("(min-width: 1024px)").matches) {
+            return 3;
+        }
+
+        if (window.matchMedia("(min-width: 768px)").matches) {
+            return 2;
+        }
+
+        return 1;
+    }
+
+
+    /* Cantidad total de páginas */
+
+    function getTotalProjectPages() {
+        return Math.ceil(
+            sortedProjects.length / getVisibleProjects()
+        );
+    }
+
+
+    /* Crear los puntos de navegación */
+
+    function createProjectPagination() {
+        const totalPages = getTotalProjectPages();
+
+        projectsPagination.innerHTML = Array.from(
+            { length: totalPages },
+            (_, index) => `
             <button
                 class="projects-dot"
                 type="button"
@@ -138,314 +138,314 @@ function createProjectPagination() {
                 aria-label="Mostrar grupo ${index + 1} de proyectos"
             ></button>
         `
-    ).join("");
+        ).join("");
 
-    projectsPagination
-        .querySelectorAll(".projects-dot")
-        .forEach((dot) => {
-            dot.addEventListener("click", () => {
-                currentProjectPage = Number(
-                    dot.dataset.projectPage
-                );
+        projectsPagination
+            .querySelectorAll(".projects-dot")
+            .forEach((dot) => {
+                dot.addEventListener("click", () => {
+                    currentProjectPage = Number(
+                        dot.dataset.projectPage
+                    );
 
-                updateProjectsCarousel();
+                    updateProjectsCarousel();
+                });
             });
-        });
-}
-
-
-/* Actualizar posición y controles */
-
-function updateProjectsCarousel() {
-    const firstCard = projectsList.querySelector(
-        ".project-card"
-    );
-
-    if (!firstCard) {
-        return;
     }
 
-    const visibleCount = getVisibleProjects();
-    const totalPages = getTotalProjectPages();
 
-    currentProjectPage = Math.min(
-        currentProjectPage,
-        totalPages - 1
-    );
+    /* Actualizar posición y controles */
 
-    const listStyles = getComputedStyle(projectsList);
-    const gap = parseFloat(listStyles.columnGap) || 0;
-
-    const lastPossibleIndex = Math.max(
-        sortedProjects.length - visibleCount,
-        0
-    );
-
-    const firstVisibleIndex = Math.min(
-        currentProjectPage * visibleCount,
-        lastPossibleIndex
-    );
-
-    const displacement =
-        firstVisibleIndex *
-        (
-            firstCard.getBoundingClientRect().width +
-            gap
+    function updateProjectsCarousel() {
+        const firstCard = projectsList.querySelector(
+            ".project-card"
         );
 
-    projectsList.style.transform =
-        `translateX(-${displacement}px)`;
+        if (!firstCard) {
+            return;
+        }
 
-    previousButton.disabled =
-        currentProjectPage === 0;
+        const visibleCount = getVisibleProjects();
+        const totalPages = getTotalProjectPages();
 
-    nextButton.disabled =
-        currentProjectPage === totalPages - 1;
+        currentProjectPage = Math.min(
+            currentProjectPage,
+            totalPages - 1
+        );
 
-    projectsPagination
-        .querySelectorAll(".projects-dot")
-        .forEach((dot, index) => {
-            const isActive =
-                index === currentProjectPage;
+        const listStyles = getComputedStyle(projectsList);
+        const gap = parseFloat(listStyles.columnGap) || 0;
 
-            dot.classList.toggle(
-                "is-active",
-                isActive
+        const lastPossibleIndex = Math.max(
+            sortedProjects.length - visibleCount,
+            0
+        );
+
+        const firstVisibleIndex = Math.min(
+            currentProjectPage * visibleCount,
+            lastPossibleIndex
+        );
+
+        const displacement =
+            firstVisibleIndex *
+            (
+                firstCard.getBoundingClientRect().width +
+                gap
             );
 
-            if (isActive) {
-                dot.setAttribute(
-                    "aria-current",
-                    "true"
+        projectsList.style.transform =
+            `translateX(-${displacement}px)`;
+
+        previousButton.disabled =
+            currentProjectPage === 0;
+
+        nextButton.disabled =
+            currentProjectPage === totalPages - 1;
+
+        projectsPagination
+            .querySelectorAll(".projects-dot")
+            .forEach((dot, index) => {
+                const isActive =
+                    index === currentProjectPage;
+
+                dot.classList.toggle(
+                    "is-active",
+                    isActive
                 );
-            } else {
-                dot.removeAttribute(
-                    "aria-current"
-                );
-            }
-        });
-}
+
+                if (isActive) {
+                    dot.setAttribute(
+                        "aria-current",
+                        "true"
+                    );
+                } else {
+                    dot.removeAttribute(
+                        "aria-current"
+                    );
+                }
+            });
+    }
 
 
-/* Flechas */
+    /* Flechas */
 
-previousButton.addEventListener("click", () => {
-    if (currentProjectPage > 0) {
-        currentProjectPage--;
+    previousButton.addEventListener("click", () => {
+        if (currentProjectPage > 0) {
+            currentProjectPage--;
+            updateProjectsCarousel();
+        }
+    });
+
+    nextButton.addEventListener("click", () => {
+        if (
+            currentProjectPage <
+            getTotalProjectPages() - 1
+        ) {
+            currentProjectPage++;
+            updateProjectsCarousel();
+        }
+    });
+
+
+    /* Recalcular al cambiar el tamaño de pantalla */
+
+    window.addEventListener("resize", () => {
+        const newVisibleProjects =
+            getVisibleProjects();
+
+        if (newVisibleProjects !== visibleProjects) {
+            visibleProjects = newVisibleProjects;
+            currentProjectPage = 0;
+
+            createProjectPagination();
+        }
+
         updateProjectsCarousel();
-    }
-});
-
-nextButton.addEventListener("click", () => {
-    if (
-        currentProjectPage <
-        getTotalProjectPages() - 1
-    ) {
-        currentProjectPage++;
-        updateProjectsCarousel();
-    }
-});
+    });
 
 
-/* Recalcular al cambiar el tamaño de pantalla */
+    /* ==================================================
+       ARRASTRE CON MOUSE Y GESTO TÁCTIL
+       ================================================== */
 
-window.addEventListener("resize", () => {
-    const newVisibleProjects =
-        getVisibleProjects();
-
-    if (newVisibleProjects !== visibleProjects) {
-        visibleProjects = newVisibleProjects;
-        currentProjectPage = 0;
-
-        createProjectPagination();
-    }
-
-    updateProjectsCarousel();
-});
+    let isDraggingProjects = false;
+    let dragStartX = 0;
+    let dragCurrentX = 0;
+    let initialTrackPosition = 0;
 
 
-/* ==================================================
-   ARRASTRE CON MOUSE Y GESTO TÁCTIL
-   ================================================== */
+    /* Posición horizontal actual de la pista */
 
-let isDraggingProjects = false;
-let dragStartX = 0;
-let dragCurrentX = 0;
-let initialTrackPosition = 0;
+    function getTrackPosition() {
+        const transform =
+            getComputedStyle(projectsList).transform;
 
+        if (transform === "none") {
+            return 0;
+        }
 
-/* Posición horizontal actual de la pista */
-
-function getTrackPosition() {
-    const transform =
-        getComputedStyle(projectsList).transform;
-
-    if (transform === "none") {
-        return 0;
+        return new DOMMatrixReadOnly(transform).m41;
     }
 
-    return new DOMMatrixReadOnly(transform).m41;
-}
 
+    /* Comenzar el arrastre */
 
-/* Comenzar el arrastre */
+    function startProjectsDrag(event) {
+        /*
+         * No iniciar el arrastre desde controles
+         * interactivos.
+         */
+        if (event.target.closest("button, a")) {
+            return;
+        }
 
-function startProjectsDrag(event) {
-    /*
-     * No iniciar el arrastre desde controles
-     * interactivos.
-     */
-    if (event.target.closest("button, a")) {
-        return;
+        if (
+            event.pointerType === "mouse" &&
+            event.button !== 0
+        ) {
+            return;
+        }
+
+        isDraggingProjects = true;
+        dragStartX = event.clientX;
+        dragCurrentX = event.clientX;
+        initialTrackPosition = getTrackPosition();
+
+        projectsList.classList.add("is-dragging");
+
+        projectsViewport.setPointerCapture(
+            event.pointerId
+        );
     }
 
-    if (
-        event.pointerType === "mouse" &&
-        event.button !== 0
-    ) {
-        return;
-    }
 
-    isDraggingProjects = true;
-    dragStartX = event.clientX;
-    dragCurrentX = event.clientX;
-    initialTrackPosition = getTrackPosition();
+    /* Mover la pista junto con el puntero */
 
-    projectsList.classList.add("is-dragging");
+    function moveProjectsDrag(event) {
+        if (!isDraggingProjects) {
+            return;
+        }
 
-    projectsViewport.setPointerCapture(
-        event.pointerId
-    );
-}
+        dragCurrentX = event.clientX;
 
+        const dragDistance =
+            dragCurrentX - dragStartX;
 
-/* Mover la pista junto con el puntero */
-
-function moveProjectsDrag(event) {
-    if (!isDraggingProjects) {
-        return;
-    }
-
-    dragCurrentX = event.clientX;
-
-    const dragDistance =
-        dragCurrentX - dragStartX;
-
-    projectsList.style.transform =
-        `translateX(${
+        projectsList.style.transform =
+            `translateX(${
             initialTrackPosition + dragDistance
         }px)`;
-}
-
-
-/* Finalizar el arrastre */
-
-function finishProjectsDrag(event) {
-    if (!isDraggingProjects) {
-        return;
     }
 
-    const dragDistance =
-        dragCurrentX - dragStartX;
 
-    const dragThreshold = Math.min(
-        projectsViewport.clientWidth * 0.15,
-        80
-    );
+    /* Finalizar el arrastre */
 
-    if (
-        dragDistance <= -dragThreshold &&
-        currentProjectPage <
-            getTotalProjectPages() - 1
-    ) {
-        currentProjectPage++;
-    }
+    function finishProjectsDrag(event) {
+        if (!isDraggingProjects) {
+            return;
+        }
 
-    if (
-        dragDistance >= dragThreshold &&
-        currentProjectPage > 0
-    ) {
-        currentProjectPage--;
-    }
+        const dragDistance =
+            dragCurrentX - dragStartX;
 
-    isDraggingProjects = false;
+        const dragThreshold = Math.min(
+            projectsViewport.clientWidth * 0.15,
+            80
+        );
 
-    projectsList.classList.remove(
-        "is-dragging"
-    );
+        if (
+            dragDistance <= -dragThreshold &&
+            currentProjectPage <
+                getTotalProjectPages() - 1
+        ) {
+            currentProjectPage++;
+        }
 
-    if (
-        projectsViewport.hasPointerCapture(
-            event.pointerId
-        )
-    ) {
-        projectsViewport.releasePointerCapture(
-            event.pointerId
+        if (
+            dragDistance >= dragThreshold &&
+            currentProjectPage > 0
+        ) {
+            currentProjectPage--;
+        }
+
+        isDraggingProjects = false;
+
+        projectsList.classList.remove(
+            "is-dragging"
+        );
+
+        if (
+            projectsViewport.hasPointerCapture(
+                event.pointerId
+            )
+        ) {
+            projectsViewport.releasePointerCapture(
+                event.pointerId
+            );
+        }
+
+        requestAnimationFrame(
+            updateProjectsCarousel
         );
     }
 
-    requestAnimationFrame(
-        updateProjectsCarousel
-    );
-}
 
+    /* Cancelar y regresar a la página actual */
 
-/* Cancelar y regresar a la página actual */
+    function cancelProjectsDrag(event) {
+        if (!isDraggingProjects) {
+            return;
+        }
 
-function cancelProjectsDrag(event) {
-    if (!isDraggingProjects) {
-        return;
-    }
+        isDraggingProjects = false;
 
-    isDraggingProjects = false;
+        projectsList.classList.remove(
+            "is-dragging"
+        );
 
-    projectsList.classList.remove(
-        "is-dragging"
-    );
+        if (
+            projectsViewport.hasPointerCapture(
+                event.pointerId
+            )
+        ) {
+            projectsViewport.releasePointerCapture(
+                event.pointerId
+            );
+        }
 
-    if (
-        projectsViewport.hasPointerCapture(
-            event.pointerId
-        )
-    ) {
-        projectsViewport.releasePointerCapture(
-            event.pointerId
+        requestAnimationFrame(
+            updateProjectsCarousel
         );
     }
 
-    requestAnimationFrame(
-        updateProjectsCarousel
+
+    /* Eventos del gesto */
+
+    projectsViewport.addEventListener(
+        "pointerdown",
+        startProjectsDrag
     );
-}
+
+    projectsViewport.addEventListener(
+        "pointermove",
+        moveProjectsDrag
+    );
+
+    projectsViewport.addEventListener(
+        "pointerup",
+        finishProjectsDrag
+    );
+
+    projectsViewport.addEventListener(
+        "pointercancel",
+        cancelProjectsDrag
+    );
 
 
-/* Eventos del gesto */
+    /* Inicializar el carrusel */
 
-projectsViewport.addEventListener(
-    "pointerdown",
-    startProjectsDrag
-);
-
-projectsViewport.addEventListener(
-    "pointermove",
-    moveProjectsDrag
-);
-
-projectsViewport.addEventListener(
-    "pointerup",
-    finishProjectsDrag
-);
-
-projectsViewport.addEventListener(
-    "pointercancel",
-    cancelProjectsDrag
-);
-
-
-/* Inicializar el carrusel */
-
-createProjectPagination();
-updateProjectsCarousel();
+    createProjectPagination();
+    updateProjectsCarousel();
 
 
 }

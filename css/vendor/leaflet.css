@@ -1,3 +1,5 @@
+/* Leaflet 1.9.4: envuelto en la capa vendor y con rutas ajustadas; repetir ambos cambios al actualizar. */
+@layer vendor {
 /* required styles */
 
 .leaflet-pane,
@@ -356,12 +358,12 @@ svg.leaflet-image-layer.leaflet-interactive path {
 	border-radius: 5px;
 	}
 .leaflet-control-layers-toggle {
-	background-image: url(../images/layers.png);
+	background-image: url(../../images/layers.png);
 	width: 36px;
 	height: 36px;
 	}
 .leaflet-retina .leaflet-control-layers-toggle {
-	background-image: url(../images/layers-2x.png);
+	background-image: url(../../images/layers-2x.png);
 	background-size: 26px 26px;
 	}
 .leaflet-touch .leaflet-control-layers-toggle {
@@ -404,7 +406,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
 
 /* Default icon URLs */
 .leaflet-default-icon-path { /* used only in path-guessing heuristic, see L.Icon.Default */
-	background-image: url(../images/marker-icon.png);
+	background-image: url(../../images/marker-icon.png);
 	}
 
 
@@ -659,3 +661,4 @@ svg.leaflet-image-layer.leaflet-interactive path {
 		print-color-adjust: exact;
 		}
 	}
+}

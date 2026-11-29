@@ -1,3 +1,4 @@
+@layer componentes {
 /* ==================================================
    ENCABEZADO — MOBILE FIRST
    ================================================== */
@@ -176,6 +177,11 @@
         gap: 0.75rem;
     }
 
+.site-logo {
+        grid-column: 1;
+        font-size: 1.5rem;
+    }
+
 .main-navigation {
         position: static;
         grid-column: 2;
@@ -221,4 +227,5 @@
         border-color: var(--color-primary);
     }
 
+}
 }

@@ -148,8 +148,9 @@
     >
 
 
-    <!-- Estilos -->
-    <link rel="stylesheet" href="css/leaflet.css">
+    <!-- Estilos: orden de las capas CSS (de menor a mayor prioridad) -->
+    <style>@layer tema, base, vendor, componentes, secciones;</style>
+    <link rel="stylesheet" href="css/vendor/leaflet.css">
     <link rel="stylesheet" href="css/tema.css">
     <link rel="stylesheet" href="css/base.css">
     <link rel="stylesheet" href="css/componentes/encabezado.css">
@@ -160,7 +161,6 @@
     <link rel="stylesheet" href="css/componentes/dialogo-proyecto.css">
     <link rel="stylesheet" href="css/secciones/contacto.css">
     <link rel="stylesheet" href="css/componentes/pie.css">
-    <link rel="stylesheet" href="css/responsive.css">
 
 
     <!-- JavaScript -->

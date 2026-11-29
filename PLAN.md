@@ -134,21 +134,34 @@ terminado. Una etapa = un commit.
   y ambos temas; la verificación manual pasa; no quedan variables globales
   entre archivos propios.
 
-### Etapa 1b — Capas CSS
-- **Objetivo:** declarar `@layer vendor, base, tema, componentes, secciones;`
-  y envolver cada hoja en su capa, con Leaflet dentro de `vendor`.
-  Aquí se reagrupan los archivos por tipo y se decide dónde vive
-  `leaflet.css` (corrigiendo sus rutas a `images/`).
-- **Archivos:** `css/` completo, `index.html` si cambia el orden de carga.
+### Etapa 1b — Capas CSS y reindentación del JS
+- **Objetivo:** declarar `@layer tema, base, vendor, componentes, secciones;`
+  en un `<style>` del `<head>` y envolver cada hoja en su capa.
+- **Orden de capas:** `vendor` va **después** de `base`. El reinicio de
+  `base.css` (`* { margin: 0; padding: 0 }`, `img`, `a`) anularía los
+  márgenes y estilos de Leaflet si `vendor` quedara por debajo; hoy
+  Leaflet le gana por especificidad.
+- **Leaflet:** pasa a `css/vendor/leaflet.css`, envuelto en
+  `@layer vendor { … }` y con rutas `../../images/`. Así funciona también
+  cuando se cargue bajo demanda (etapa 3). Repetir ambos cambios al
+  actualizar Leaflet.
+- **Logo del pie:** se elimina `css/responsive.css`; `.site-logo` vuelve a
+  `encabezado.css` y `pie.css` declara en escritorio
+  `.footer-logo { grid-column: 1; font-size: 1.5rem; }`.
+- **Reindentación:** el JS de `js/ui/` y `js/mapas/` se reindenta dentro
+  de cada `init()`; `git diff -w -- js/` debe salir vacío.
+- **Archivos:** `index.html` (`<head>`), `css/` completo, `js/` (solo
+  espacios en blanco).
 - **Riesgo:** con capas, el orden de capa manda sobre la especificidad.
   Revisar cada conflicto que cambie de ganador. Los conflictos se dan entre
   reglas que afectan al **mismo elemento**, aunque los selectores sean
   distintos (ej.: `.site-logo` y `.footer-logo` en el logo del pie).
-- **Incluye:** vaciar `css/responsive.css` (hoy solo tiene `.site-logo`).
-- **Verificación:** comparar estilos calculados de todos los elementos
-  además de capturas (herramienta de Claude Code).
-- **Terminado cuando:** capturas antes/después idénticas, incluidos los
-  controles del mapa.
+- **Verificación:** Claude Code compara estilos calculados de todos los
+  elementos (también con el diálogo abierto, el mapa cargado, incluidos
+  los elementos de Leaflet, y el menú móvil abierto), capturas e
+  interacción.
+- **Terminado cuando:** estilos calculados y capturas iguales a los de
+  antes, incluidos los controles del mapa.
 
 ### Etapa 2 — Accesibilidad y tema
 - **Objetivo:** cumplir WCAG AA y respetar las preferencias del sistema.
@@ -260,8 +273,8 @@ terminado. Una etapa = un commit.
 | Etapa | Estado | Fecha | Commit | Notas de revisión |
 |---|---|---|---|---|
 | 0 | Completada | 2026-11-29 | e91a6d6 | Alias de FormSubmit, envío con `fetch`, campo trampa. Probado en local y en el dominio. |
-| 1a | Revisada | 2026-11-29 | | Codex: módulos y CSS por secciones. Claude: corrigió `projectsList` sin declarar en `dialogo-proyecto.js` y devolvió `.site-logo` (escritorio) a `css/responsive.css`. Verificado con capturas, estilos calculados e interacción. |
-| 1b | Pendiente | | | |
+| 1a | Completada | 2026-11-29 | 0858628 | Codex: módulos y CSS por secciones. Claude: corrigió `projectsList` sin declarar en `dialogo-proyecto.js` y devolvió `.site-logo` (escritorio) a `css/responsive.css`. Verificado con capturas, estilos calculados e interacción. |
+| 1b | Revisada | 2026-11-29 | | Codex: capas, Leaflet en `css/vendor/`, logo del pie explícito, JS reindentado. Claude: reubicó la declaración `@layer` bajo «Estilos». Estilos calculados iguales en 20 estados (incl. diálogo con mapa y menú). |
 | 2 | Pendiente | | | |
 | 3 | Pendiente | | | |
 | 4 | Pendiente | | | |
