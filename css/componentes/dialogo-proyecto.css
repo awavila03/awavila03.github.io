@@ -268,6 +268,23 @@ body.dialog-open {
     line-height: 1.5;
 }
 
+.project-map-status {
+    margin: 0 0 1rem;
+    color: var(--color-text-muted);
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+.project-map-status:empty {
+    margin: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .project-dialog-close:hover {
+        transform: none;
+    }
+}
+
 .project-dialog-map {
     position: relative;
     z-index: 0;

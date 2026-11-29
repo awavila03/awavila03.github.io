@@ -91,6 +91,10 @@ export function initCarrusel(sortedProjects) {
         ".projects-viewport"
     );
 
+    const projectsStatus = document.querySelector(
+        "#projects-status"
+    );
+
     let currentProjectPage = 0;
     let visibleProjects = getVisibleProjects();
 
@@ -127,36 +131,66 @@ export function initCarrusel(sortedProjects) {
 
     function createProjectPagination() {
         const totalPages = getTotalProjectPages();
+        const focusedDot = projectsPagination.contains(
+            document.activeElement
+        );
 
         projectsPagination.innerHTML = Array.from(
             { length: totalPages },
-            (_, index) => `
+            (_, index) => {
+                const visibleCount = getVisibleProjects();
+                const firstIndex = Math.min(
+                    index * visibleCount,
+                    Math.max(sortedProjects.length - visibleCount, 0)
+                );
+                const start = firstIndex + 1;
+                const end = Math.min(
+                    firstIndex + visibleCount,
+                    sortedProjects.length
+                );
+                const label = start === end
+                    ? `Mostrar proyecto ${start} de ${sortedProjects.length}`
+                    : `Mostrar proyectos ${start} a ${end} de ${sortedProjects.length}`;
+
+                return `
             <button
                 class="projects-dot"
                 type="button"
                 data-project-page="${index}"
-                aria-label="Mostrar grupo ${index + 1} de proyectos"
+                aria-label="${label}"
             ></button>
-        `
+        `;
+            }
         ).join("");
 
         projectsPagination
             .querySelectorAll(".projects-dot")
             .forEach((dot) => {
                 dot.addEventListener("click", () => {
-                    currentProjectPage = Number(
+                    const selectedPage = Number(
                         dot.dataset.projectPage
                     );
 
-                    updateProjectsCarousel();
+                    if (selectedPage === currentProjectPage) {
+                        return;
+                    }
+
+                    currentProjectPage = selectedPage;
+                    updateProjectsCarousel({ anunciar: true });
                 });
             });
+
+        if (focusedDot) {
+            projectsPagination.querySelector(
+                `.projects-dot[data-project-page="${currentProjectPage}"]`
+            )?.focus();
+        }
     }
 
 
     /* Actualizar posición y controles */
 
-    function updateProjectsCarousel() {
+    function updateProjectsCarousel({ anunciar = false } = {}) {
         const firstCard = projectsList.querySelector(
             ".project-card"
         );
@@ -186,6 +220,41 @@ export function initCarrusel(sortedProjects) {
             lastPossibleIndex
         );
 
+        const lastVisibleIndex = Math.min(
+            firstVisibleIndex + visibleCount,
+            sortedProjects.length
+        );
+
+        const cards = projectsList.querySelectorAll(
+            ".project-card"
+        );
+
+        cards.forEach((card, index) => {
+            if (index >= firstVisibleIndex && index < lastVisibleIndex) {
+                card.inert = false;
+            }
+        });
+
+        const focusedCard = document.activeElement.closest(
+            ".project-card"
+        );
+
+        if (focusedCard && projectsList.contains(focusedCard)) {
+            const focusedIndex = Array.from(cards).indexOf(focusedCard);
+
+            if (focusedIndex < firstVisibleIndex ||
+                focusedIndex >= lastVisibleIndex) {
+                cards[firstVisibleIndex]
+                    .querySelector(".project-link")
+                    .focus();
+            }
+        }
+
+        cards.forEach((card, index) => {
+            card.inert = index < firstVisibleIndex ||
+                index >= lastVisibleIndex;
+        });
+
         const displacement =
             firstVisibleIndex *
             (
@@ -196,11 +265,26 @@ export function initCarrusel(sortedProjects) {
         projectsList.style.transform =
             `translateX(-${displacement}px)`;
 
+        const focusedArrow = document.activeElement;
+
         previousButton.disabled =
             currentProjectPage === 0;
 
         nextButton.disabled =
             currentProjectPage === totalPages - 1;
+
+        if (focusedArrow === previousButton && previousButton.disabled) {
+            nextButton.focus();
+        } else if (focusedArrow === nextButton && nextButton.disabled) {
+            previousButton.focus();
+        }
+
+        if (anunciar) {
+            const start = firstVisibleIndex + 1;
+            projectsStatus.textContent = start === lastVisibleIndex
+                ? `Proyecto ${start} de ${sortedProjects.length}`
+                : `Proyectos ${start} a ${lastVisibleIndex} de ${sortedProjects.length}`;
+        }
 
         projectsPagination
             .querySelectorAll(".projects-dot")
@@ -232,7 +316,7 @@ export function initCarrusel(sortedProjects) {
     previousButton.addEventListener("click", () => {
         if (currentProjectPage > 0) {
             currentProjectPage--;
-            updateProjectsCarousel();
+            updateProjectsCarousel({ anunciar: true });
         }
     });
 
@@ -242,7 +326,7 @@ export function initCarrusel(sortedProjects) {
             getTotalProjectPages() - 1
         ) {
             currentProjectPage++;
-            updateProjectsCarousel();
+            updateProjectsCarousel({ anunciar: true });
         }
     });
 
@@ -250,6 +334,7 @@ export function initCarrusel(sortedProjects) {
     /* Recalcular al cambiar el tamaño de pantalla */
 
     window.addEventListener("resize", () => {
+        projectsStatus.textContent = "";
         const newVisibleProjects =
             getVisibleProjects();
 
@@ -348,6 +433,8 @@ export function initCarrusel(sortedProjects) {
         const dragDistance =
             dragCurrentX - dragStartX;
 
+        const previousPage = currentProjectPage;
+
         const dragThreshold = Math.min(
             projectsViewport.clientWidth * 0.15,
             80
@@ -384,9 +471,9 @@ export function initCarrusel(sortedProjects) {
             );
         }
 
-        requestAnimationFrame(
-            updateProjectsCarousel
-        );
+        updateProjectsCarousel({
+            anunciar: currentProjectPage !== previousPage
+        });
     }
 
 
@@ -413,9 +500,7 @@ export function initCarrusel(sortedProjects) {
             );
         }
 
-        requestAnimationFrame(
-            updateProjectsCarousel
-        );
+        updateProjectsCarousel();
     }
 
 

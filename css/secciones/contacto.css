@@ -154,6 +154,12 @@
     transform: translateY(-2px);
 }
 
+@media (prefers-reduced-motion: reduce) {
+    .contact-submit:hover {
+        transform: none;
+    }
+}
+
 .contact-submit:active {
     transform: translateY(0);
 }

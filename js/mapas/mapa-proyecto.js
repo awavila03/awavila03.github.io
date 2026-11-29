@@ -1,4 +1,5 @@
 let projectMap = null;
+let projectMapRequests = null;
 
 /* Configurar Ctrl + scroll para el mapa */
 
@@ -84,14 +85,16 @@ export function renderProjectMap(project) {
         "#project-dialog-map"
     );
 
-    if (!mapSection || !mapElement) {
+    const mapStatus = document.querySelector(
+        "#project-map-status"
+    );
+
+    if (!mapSection || !mapElement || !mapStatus) {
         return;
     }
 
-    if (projectMap) {
-        projectMap.remove();
-        projectMap = null;
-    }
+    removeProjectMap();
+    mapStatus.textContent = "";
 
     const hasValidCenter =
         Array.isArray(project.centro) &&
@@ -109,15 +112,24 @@ export function renderProjectMap(project) {
         `Mapa del proyecto ${project.titulo}`
     );
 
+    const reduceMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    ).matches;
+
     const currentMap = L.map(mapElement, {
         maxZoom: 18,
-        scrollWheelZoom: false
+        scrollWheelZoom: false,
+        zoomAnimation: !reduceMotion,
+        fadeAnimation: !reduceMotion,
+        markerZoomAnimation: !reduceMotion
     }).setView(
         project.centro,
         project.zoom ?? 12
     );
 
     projectMap = currentMap;
+    const requests = new AbortController();
+    projectMapRequests = requests;
 
     configureControlledMapZoom(
         currentMap,
@@ -133,11 +145,11 @@ export function renderProjectMap(project) {
         }
     ).addTo(currentMap);
 
-    const layerRequests = (
-        project.capas ?? []
-    ).map(async (layerInfo) => {
+    const layers = project.capas ?? [];
+    const layerRequests = layers.map(async (layerInfo) => {
         const response = await fetch(
-            layerInfo.archivo
+            layerInfo.archivo,
+            { signal: requests.signal }
         );
 
         if (!response.ok) {
@@ -152,122 +164,135 @@ export function renderProjectMap(project) {
         };
     });
 
-    Promise.allSettled(layerRequests)
-        .then((results) => {
-            if (projectMap !== currentMap) {
-                return;
-            }
-
-            const overlays = {};
-            const validLayers = [];
-
-            results.forEach((result) => {
-                if (
-                    result.status !== "fulfilled"
-                ) {
+    if (layerRequests.length) {
+        Promise.allSettled(layerRequests)
+            .then((results) => {
+                if (projectMap !== currentMap || requests.signal.aborted) {
                     return;
                 }
 
-                const {
-                    layerInfo,
-                    data
-                } = result.value;
+                const overlays = {};
+                const validLayers = [];
+                let failedLayers = 0;
 
-                const geoJsonLayer = L.geoJSON(
-                    data,
-                    {
-                        style: {
-                            color:
-                                layerInfo.color ??
-                                "#1CB698",
-                            weight: 3,
-                            fillOpacity: 0.25
-                        },
+                results.forEach((result) => {
+                    if (
+                        result.status !== "fulfilled"
+                    ) {
+                        if (result.reason?.name !== "AbortError") {
+                            failedLayers++;
+                        }
+                        return;
+                    }
 
-                        pointToLayer(
-                            feature,
-                            latlng
-                        ) {
-                            return L.circleMarker(
-                                latlng,
-                                {
-                                    radius: 6,
-                                    color:
-                                        layerInfo.color ??
-                                        "#1CB698",
-                                    weight: 2,
-                                    fillOpacity: 0.75
+                    const {
+                        layerInfo,
+                        data
+                    } = result.value;
+
+                    const geoJsonLayer = L.geoJSON(
+                        data,
+                        {
+                            style: {
+                                color:
+                                    layerInfo.color ??
+                                    "#1CB698",
+                                weight: 3,
+                                fillOpacity: 0.25
+                            },
+
+                            pointToLayer(
+                                feature,
+                                latlng
+                            ) {
+                                return L.circleMarker(
+                                    latlng,
+                                    {
+                                        radius: 6,
+                                        color:
+                                            layerInfo.color ??
+                                            "#1CB698",
+                                        weight: 2,
+                                        fillOpacity: 0.75
+                                    }
+                                );
+                            },
+
+                            onEachFeature(
+                                feature,
+                                layer
+                            ) {
+                                const properties =
+                                    feature.properties ?? {};
+
+                                const popupContent = [];
+
+                                if (properties.tipo) {
+                                    popupContent.push(
+                                        `<strong>${properties.tipo}</strong>`
+                                    );
                                 }
-                            );
-                        },
 
-                        onEachFeature(
-                            feature,
-                            layer
-                        ) {
-                            const properties =
-                                feature.properties ?? {};
+                                if (properties.foto) {
+                                    popupContent.push(
+                                        `<img
+                                            src="${properties.foto}"
+                                            alt=""
+                                            style="
+                                                display: block;
+                                                max-width: 180px;
+                                                margin-top: 0.5rem;
+                                            "
+                                        >`
+                                    );
+                                }
 
-                            const popupContent = [];
-
-                            if (properties.tipo) {
-                                popupContent.push(
-                                    `<strong>${properties.tipo}</strong>`
-                                );
-                            }
-
-                            if (properties.foto) {
-                                popupContent.push(
-                                    `<img
-                                        src="${properties.foto}"
-                                        alt=""
-                                        style="
-                                            display: block;
-                                            max-width: 180px;
-                                            margin-top: 0.5rem;
-                                        "
-                                    >`
-                                );
-                            }
-
-                            if (popupContent.length) {
-                                layer.bindPopup(
-                                    popupContent.join("")
-                                );
+                                if (popupContent.length) {
+                                    layer.bindPopup(
+                                        popupContent.join("")
+                                    );
+                                }
                             }
                         }
-                    }
-                ).addTo(currentMap);
+                    ).addTo(currentMap);
 
-                overlays[layerInfo.nombre] =
-                    geoJsonLayer;
+                    overlays[layerInfo.nombre] =
+                        geoJsonLayer;
 
-                validLayers.push(
-                    geoJsonLayer
-                );
+                    validLayers.push(
+                        geoJsonLayer
+                    );
+                });
+
+                if (validLayers.length) {
+                    const completeGroup =
+                        L.featureGroup(validLayers);
+
+                    currentMap.fitBounds(
+                        completeGroup.getBounds(),
+                        {
+                            padding: [20, 20],
+                            animate: !reduceMotion
+                        }
+                    );
+                }
+
+                if (failedLayers) {
+                    mapStatus.textContent = validLayers.length
+                        ? "Algunas capas no pudieron cargarse. Se muestra la información disponible."
+                        : "No se pudieron cargar las capas del proyecto. Se muestra solo el mapa base.";
+                }
+
+                if (
+                    Object.keys(overlays).length > 1
+                ) {
+                    L.control.layers(
+                        null,
+                        overlays
+                    ).addTo(currentMap);
+                }
             });
-
-            if (validLayers.length) {
-                const completeGroup =
-                    L.featureGroup(validLayers);
-
-                currentMap.fitBounds(
-                    completeGroup.getBounds(),
-                    {
-                        padding: [20, 20]
-                    }
-                );
-            }
-
-            if (
-                Object.keys(overlays).length > 1
-            ) {
-                L.control.layers(
-                    null,
-                    overlays
-                ).addTo(currentMap);
-            }
-        });
+    }
 
     window.setTimeout(() => {
         if (projectMap === currentMap) {
@@ -278,6 +303,11 @@ export function renderProjectMap(project) {
 
 
 export function removeProjectMap() {
+    if (projectMapRequests) {
+        projectMapRequests.abort();
+        projectMapRequests = null;
+    }
+
     if (projectMap) {
         projectMap.remove();
         projectMap = null;

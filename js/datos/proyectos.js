@@ -39,13 +39,8 @@ export const proyectos = [
       ]
     },
 
-    capas: [
-      {
-        nombre: "lev_campo",
-        archivo: "data/rimac-levantamiento.geojson",
-        color: "#3498db"
-      }
-    ],
+    // Capas pendientes de publicar (etapa 8).
+    capas: [],
     centro: [-12.0287, -77.0022],
     zoom: 12,
     fecha_inicio: "2024-06",

@@ -213,6 +213,7 @@
 </head>
 
 <body>
+    <a class="skip-link" href="#main-content">Saltar al contenido</a>
     <!-- Encabezado y navegación principal -->
     <header class="site-header">
         <div class="header-container">
@@ -270,7 +271,7 @@
     </header>
 
     <!-- Contenido principal -->
-    <main id="main-content">
+    <main id="main-content" tabindex="-1">
 
         <!-- Portada -->
         <section
@@ -569,6 +570,8 @@
                 <!-- Carrusel de proyectos -->
                 <div
                     class="projects-carousel"
+                    role="region"
+                    aria-roledescription="carrusel"
                     aria-label="Proyectos profesionales seleccionados"
                 >
                     <!-- Ventana visible del carrusel -->
@@ -597,6 +600,7 @@
                         <div
                             class="projects-pagination"
                             id="projects-pagination"
+                            role="group"
                             aria-label="Paginación de proyectos"
                         ></div>
 
@@ -613,6 +617,8 @@
                         </button>
 
                     </div>
+
+                    <p class="visually-hidden" id="projects-status" aria-live="polite" aria-atomic="true"></p>
 
                 </div>
 
@@ -709,6 +715,8 @@
                                 Ubicación y alcance territorial del proyecto.
                             </p>
                         </header>
+
+                        <p class="project-map-status" id="project-map-status" role="status"></p>
 
                         <div
                             class="project-dialog-map"

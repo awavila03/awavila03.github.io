@@ -43,7 +43,7 @@
 .projects-list {
     display: flex;
     gap: 1.25rem;
-    transition: transform 400ms ease;
+    transition: transform 250ms ease-out;
 }
 
 
@@ -218,20 +218,27 @@
 /* Puntos de paginación */
 
 .projects-dot {
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    background: none;
+    border: none;
+}
+
+.projects-dot::before {
+    content: "";
     width: 0.55rem;
     height: 0.55rem;
-    padding: 0;
     background-color: var(--color-text-muted);
-    border: none;
     border-radius: 999px;
-    opacity: 1;
     transition:
-        width var(--transition),
         opacity var(--transition),
         background-color var(--transition);
 }
 
-.projects-dot:hover {
+.projects-dot:hover::before {
     background-color: var(--color-text);
 }
 
@@ -240,10 +247,17 @@
     outline-offset: 3px;
 }
 
-.projects-dot.is-active {
+.projects-dot.is-active::before {
     width: 1.5rem;
     background-color: var(--color-primary);
     opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .project-link:hover > span,
+    .projects-button:hover:not(:disabled) {
+        transform: none;
+    }
 }
 
 

@@ -1,4 +1,23 @@
 @layer componentes {
+.skip-link {
+    position: fixed;
+    top: 0.75rem;
+    left: 0.75rem;
+    z-index: 1001;
+    padding: 0.65rem 0.9rem;
+    color: var(--color-accent);
+    background-color: var(--color-surface);
+    border: 2px solid var(--color-focus);
+    border-radius: 0.5rem;
+    transform: translateY(calc(-100% - 1rem));
+}
+
+.skip-link:focus {
+    transform: none;
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+}
+
 /* ==================================================
    ENCABEZADO — MOBILE FIRST
    ================================================== */

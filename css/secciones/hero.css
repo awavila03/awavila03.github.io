@@ -251,6 +251,13 @@
     transform: translateY(-2px);
 }
 
+@media (prefers-reduced-motion: reduce) {
+    .hero-socials a:hover,
+    .hero-socials a:focus-visible {
+        transform: none;
+    }
+}
+
 
 /* Fotografía */
 

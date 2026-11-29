@@ -223,20 +223,101 @@ terminado. Una etapa = un commit.
   - Queda sin uso `--color-primary-dark`; se retira en la limpieza final.
 
 ### Etapa 2b — Carrusel, movimiento y navegación
-- **Objetivo:** navegación accesible con teclado y lector de pantalla, y
-  respeto total a `prefers-reduced-motion`.
+- **Objetivo:** navegación accesible con teclado y lector de pantalla,
+  respeto total a `prefers-reduced-motion` y mapas sin peticiones a capas
+  inexistentes.
+- **Archivos permitidos:**
+  - `index.html`: enlace de salto, `tabindex="-1"` en `<main>`, atributos
+    ARIA del carrusel y la paginación, región de anuncios y aviso de capas
+    en el mapa del diálogo.
+  - `css/base.css`: regla global de movimiento reducido y `.visually-hidden`.
+  - `css/componentes/encabezado.css`: enlace de salto.
+  - `css/secciones/proyectos.css`: transición del carrusel y puntos.
+  - `css/componentes/dialogo-proyecto.css`: aviso de capas.
+  - `css/secciones/hero.css`, `css/secciones/contacto.css`,
+    `css/componentes/pie.css`, `css/componentes/dialogo-proyecto.css`,
+    `css/secciones/proyectos.css`: **solo** para anular desplazamientos
+    decorativos de *hover* con movimiento reducido.
+  - `js/ui/carrusel.js`, `js/mapas/mapa-proyecto.js`.
+  - `js/datos/proyectos.js`: **solo** retirar referencias a capas
+    inexistentes (hoy, la única es la del Rímac).
+  - Cualquier otro archivo requiere justificación y autorización de Ángel.
 - **Cambios:**
-  - `inert` en las tarjetas fuera de vista del carrusel; rol y nombre
-    accesibles del carrusel y la paginación; puntos con objetivo ≥24 px.
-  - Enlace «Saltar al contenido».
-  - `prefers-reduced-motion` en todo el sitio; carrusel a ~250 ms; puntos
-    sin animar el `width`.
-  - Retirar temporalmente la capa `data/rimac-levantamiento.geojson`
-    (archivo inexistente); se conservan mapa base y ubicación. Un proyecto
-    **sin capas configuradas no es un error**; solo una capa configurada
-    que falla muestra aviso visible.
-- **Terminado cuando:** navegación completa con teclado, sin errores 404 en
-  consola y la verificación de movimiento reducido pasa.
+  - **Carrusel:** `role="region"` + `aria-roledescription="carrusel"`;
+    paginación `role="group"` con nombre; cada punto con nombre propio y
+    `aria-current` en el activo. `inert` en las tarjetas fuera de vista,
+    aplicado de forma síncrona al navegar, al terminar un arrastre y al
+    redimensionar (nunca dependiente de `transitionend`). Puntos con
+    objetivo ≥24 × 24 px.
+  - **Foco:** se mantiene en flechas o puntos mientras sigan disponibles; se
+    traslada solo si el elemento enfocado va a quedar oculto (`inert`),
+    desactivado o eliminado.
+  - **Anuncios:** región oculta que anuncia «Proyectos X a Y de N»,
+    calculado con las tarjetas visibles y el total, solo ante acciones del
+    usuario.
+  - **Enlace «Saltar al contenido»** como primer elemento enfocable.
+  - **Movimiento:** regla global con `prefers-reduced-motion: reduce`
+    (duraciones 0,01 ms, `scroll-behavior: auto`); Leaflet sin animaciones
+    de zoom, fundido ni `fitBounds` animado; sin desplazamientos
+    decorativos en *hover*. Sin preferencia: carrusel a 250 ms *ease-out* y
+    puntos sin animar `width`. Los cambios de estado (icono del menú, panel
+    móvil) se mantienen.
+  - **Capas:** se retiran del catálogo las referencias a archivos
+    inexistentes, conservando centros, zoom y datos. Se mantiene la carga
+    de varias capas. Tres casos: sin capas → sin peticiones ni aviso; fallo
+    parcial → se conservan las válidas y se avisa «Algunas capas no
+    pudieron cargarse. Se muestra la información disponible»; fallo total →
+    «No se pudieron cargar las capas del proyecto. Se muestra solo el mapa
+    base». El aviso se reinicia al abrir otro proyecto, y las peticiones de
+    un proyecto cerrado se cancelan o ignoran (no tocan el mapa ni el aviso
+    de otro).
+- **Riesgos:** ancho de la paginación (capturas); zoom de Leaflet con la
+  regla global (prueba de zoom); pérdida de foco al aplicar `inert`;
+  anuncios excesivos; enlace de salto tapado por el encabezado fijo;
+  `inert` desactualizado tras arrastre o cambios rápidos.
+- **Pruebas (Claude Code):**
+  1. El primer Tab enfoca el enlace de salto, visible; Enter lleva el foco a
+     `<main>` y el siguiente Tab continúa dentro del contenido.
+  2. «Ver caso» alcanzables = tarjetas visibles (1/2/3/4) en cada ancho,
+     también tras «siguiente».
+  3. `inert` correcto tras arrastrar, redimensionar y cambios rápidos.
+  4. Foco: se queda en flechas y puntos; si la flecha enfocada se
+     desactiva o el punto se elimina, pasa a un control disponible; si una
+     tarjeta enfocada queda oculta, pasa a la primera visible.
+  5. Anuncios: correctos ante acciones; vacíos al cargar y al redimensionar.
+  6. Árbol de accesibilidad: región con *roledescription*, grupo de
+     paginación con nombre, puntos con nombre, tarjetas `inert` ausentes.
+  7. Puntos ≥24 × 24 px.
+  8. Movimiento reducido emulado: carrusel ~0 ms, `scroll-behavior: auto`,
+     diálogo sin animación, sin desplazamiento en *hover*, zoom del mapa
+     funcional, carrusel e `inert` correctos.
+  9. Sin preferencia: carrusel 250 ms; `width` fuera de la transición.
+  10. Mapas: los 6 proyectos sin peticiones de capas ni avisos. Con datos
+      temporales fuera del repositorio: carga correcta, fallo parcial, fallo
+      total, aviso reiniciado al cambiar de proyecto y petición lenta de un
+      proyecto cerrado que no afecta al siguiente.
+  11. Regresión: contraste por estados y estático en 0 fallos, tema 8/8,
+      interacción igual, capturas con cambios solo en los controles del
+      carrusel y estados de accesibilidad; consola sin errores ni 404.
+- **Criterios de aceptación:** las 11 pruebas pasan; diseño general, tokens
+  y tema sin cambios; resultados registrados aquí.
+- **Resultados (2026-11-29):**
+  - Pruebas 1–9 (teclado, `inert`, foco, anuncios, árbol de accesibilidad,
+    puntos, movimiento): **9/9**. El código anterior pasaba **0/9**.
+  - Prueba 10, mapas: los 6 proyectos reales sin peticiones `.geojson` ni
+    avisos (**1/1**); con datos temporales fuera del repositorio (copia
+    borrada tras la prueba): carga correcta, fallo parcial, fallo total,
+    aviso reiniciado y petición lenta de un proyecto cerrado (**5/5**).
+  - Prueba 11, regresión: contraste por estados **0** fallos, contraste
+    estático **0**, tema **8/8**, interacción igual (sin el 404 anterior),
+    consola sin errores. Estilos calculados en 20 estados: solo cambian
+    `inert` en tarjetas ocultas y los puntos/paginación (24 px); capturas
+    con cambios solo en los controles del carrusel (más ruido de
+    suavizado de texto).
+  - Único caso encontrado en revisión: ninguno en el código; se corrigieron
+    varias pruebas propias (Tab contaba puntos, arrastre fuera de pantalla,
+    falso positivo de `transition: all` por defecto).
+  - Solo el Rímac tenía capas declaradas; ahora `capas: []`.
 
 ### Etapa 3 — Recursos
 - **Objetivo:** bajar el peso de la página y quitar dependencias por CDN.
@@ -335,6 +416,11 @@ terminado. Una etapa = un commit.
   se usa un lector COG en el navegador.
 - **Terminado cuando:** al menos un proyecto muestra varias capas y una
   ortofoto, con estados de carga y error.
+- **Requisito de seguridad obligatorio:** revisar las ventanas emergentes
+  que hoy se construyen con atributos GeoJSON interpolados en HTML
+  (`js/mapas/mapa-proyecto.js`); usar nodos de texto o `textContent`, sin
+  insertar datos no confiables como HTML. Detectado en la 2b, no se
+  corrige ahí.
 
 ### Etapa 9 — Revisión final
 - **Objetivo:** semántica HTML, accesibilidad con lector de pantalla, README
@@ -351,6 +437,9 @@ terminado. Una etapa = un commit.
 - Lectura de COG: teselas en Worker o en navegador (etapa 8).
 - ¿Existe una versión de mayor resolución de `drenaje-tumbes`? (etapa 3).
 - Capas reales del Rímac (GeoJSON): se publican en la etapa 8.
+- Herramientas de auditoría (`auditoria/herramientas/`, fuera de git): se
+  conservan para las siguientes etapas; posibilidad de versionarlas más
+  adelante en un repositorio privado (sin ampliar el alcance actual).
 
 ### Pendientes de diseño (fuera de la etapa 2a)
 
@@ -368,7 +457,7 @@ terminado. Una etapa = un commit.
 | 1a | Completada | 2026-11-29 | 0858628 | Codex: módulos y CSS por secciones. Claude: corrigió `projectsList` sin declarar en `dialogo-proyecto.js` y devolvió `.site-logo` (escritorio) a `css/responsive.css`. Verificado con capturas, estilos calculados e interacción. |
 | 1b | Completada | 2026-11-29 | bf44b00 | Codex: capas, Leaflet en `css/vendor/`, logo del pie explícito, JS reindentado. Claude: reubicó la declaración `@layer` bajo «Estilos». Estilos calculados iguales en 20 estados (incl. diálogo con mapa y menú). |
 | 2a | Completada | 2026-11-29 | (commit de cierre de la 2a) | Codex: tokens, script inicial, `tema.js`. Claude: anillo de foco C40 para Leaflet y `applyTheme` reutilizado al iniciar. Contraste 0 fallos, tema 8/8. |
-| 2b | Pendiente | | | |
+| 2b | Completada | 2026-11-29 | (commit de cierre de la 2b) | Codex: implementación completa dentro de los archivos permitidos. Claude: sin correcciones de código. 9/9 + 6/6 mapas + regresión limpia. |
 | 3 | Pendiente | | | |
 | 3b | Pendiente | | | |
 | 4 | Pendiente | | | |
