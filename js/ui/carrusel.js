@@ -1,3 +1,5 @@
+import { atributosImagen, TARJETA } from "./imagenes.js";
+
 export function initCarrusel(sortedProjects) {
     /* ==================================================
        PROYECTOS SELECCIONADOS
@@ -17,6 +19,7 @@ export function initCarrusel(sortedProjects) {
             .map((project, index) => {
                 const projectNumber = String(index + 1)
                     .padStart(2, "0");
+                const imagen = atributosImagen(project.imagen, TARJETA);
 
                 return `
                 <article
@@ -25,9 +28,14 @@ export function initCarrusel(sortedProjects) {
                 >
                     <div class="project-image">
                         <img
-                            src="${project.imagen}"
+                            src="${imagen.src}"
+                            srcset="${imagen.srcset}"
+                            sizes="${imagen.sizes}"
+                            width="${imagen.width}"
+                            height="${imagen.height}"
                             alt="${project.titulo}"
                             loading="lazy"
+                            decoding="async"
                             draggable="false"
                         >
                     </div>

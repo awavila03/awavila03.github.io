@@ -8,7 +8,12 @@ export const proyectos = [
     categoria: "Soluciones Integrales",
     empresa: "Consorcio Soluciones Integrales Rímac S.A.C.",
     cliente: "Autoridad Nacional de Infraestructura (ANIN)",
-    imagen: "images/Proyectos/defensa-rimac.JPG",
+    imagen: {
+      base: "images/casos/defensa-rio-rimac",
+      anchos: [480, 800, 1200],
+      ancho: 1200,
+      alto: 903
+    },
     descripcionCorta: "Identificación y diagnóstico de interferencias",
 
     caseStudy: {
@@ -53,7 +58,12 @@ export const proyectos = [
     categoria: "Drenaje Pluvial",
     empresa: "Corporación PIZE S.A.C.",
     cliente: "Consorcio DOME del Norte",
-    imagen: "images/Proyectos/drenaje-tumbes.jpg",
+    imagen: {
+      base: "images/casos/drenaje-tumbes",
+      anchos: [480, 794],
+      ancho: 794,
+      alto: 596
+    },
     descripcionCorta: "Identificación y diagnóstico de interferencias",
 
     caseStudy: {
@@ -97,7 +107,12 @@ export const proyectos = [
     categoria: "Infraestructura Vial",
     empresa: "Corporación PIZE S.A.C.",
     cliente: "Autopista del Norte S.A.C.",
-    imagen: "images/Proyectos/Imagen3.jpg",
+    imagen: {
+      base: "images/casos/via-huarmey-salaverry-viru",
+      anchos: [480, 800, 1200],
+      ancho: 1200,
+      alto: 900
+    },
     descripcionCorta: "Inventario de interferencias",
 
     caseStudy: {
@@ -140,7 +155,12 @@ export const proyectos = [
     categoria: "Infraestructura Vial",
     empresa: "Corporación PIZE S.A.C.",
     cliente: "Autopista del Norte S.A.C.",
-    imagen: "images/Proyectos/Imagen5.jpg",
+    imagen: {
+      base: "images/casos/via-casma",
+      anchos: [480, 800, 1200],
+      ancho: 1200,
+      alto: 900
+    },
     descripcionCorta: "Inventario de interferencias",
 
     caseStudy: {
@@ -184,7 +204,12 @@ export const proyectos = [
     categoria: "Soluciones Integrales",
     empresa: "Gino Antonio Pigato Rodríguez",
     cliente: "Consorcio S&F",
-    imagen: "images/Proyectos/Imagen7.jpg",
+    imagen: {
+      base: "images/casos/defensa-qda-cansas",
+      anchos: [480, 800, 1200],
+      ancho: 1200,
+      alto: 901
+    },
     descripcionCorta: "Identificación y diagnóstico de interferencias",
 
     caseStudy: {
@@ -225,7 +250,12 @@ export const proyectos = [
     categoria: "Soluciones Integrales",
     empresa: "Consorcio Hidráulico del Norte (CHN)",
     cliente: "Obrascón Huarte Lain S.A. (OHLA)",
-    imagen: "images/Proyectos/defensa-chicama-viru.jpg",
+    imagen: {
+      base: "images/casos/defensa-rio-chicama-viru",
+      anchos: [480, 800, 1200],
+      ancho: 1200,
+      alto: 900
+    },
     descripcionCorta: "Levantamiento de interferencias",
 
     caseStudy: {

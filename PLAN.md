@@ -319,20 +319,111 @@ terminado. Una etapa = un commit.
     falso positivo de `transition: all` por defecto).
   - Solo el Rímac tenía capas declaradas; ahora `capas: []`.
 
-### Etapa 3 — Recursos
-- **Objetivo:** bajar el peso de la página y quitar dependencias por CDN.
-- **Archivos:** `images/`, `js/datos/proyectos.js`, `index.html`, CSS de
-  fuentes e iconos, `js/mapas/mapa-proyecto.js`.
-- **Cambios:**
-  - Variantes WebP para tarjeta (~700 px) y diálogo (~1600 px) con
-    `srcset`/`sizes`, `width`/`height` y nombres descriptivos.
-  - Corregir los PNG con extensión `.jpg`; quitar EXIF.
-  - Borrar `Imagen6.jpg` y `ubicacion.png`.
-  - Fuentes Righteous y Work Sans locales (solo los pesos usados) e iconos SVG.
-  - Leaflet (JS y CSS) cargado al abrir el primer proyecto, con estado de carga.
-  - SVG de curvas simplificado y con menor intensidad.
-- **Terminado cuando:** ninguna petición a terceros salvo las teselas del
-  mapa; peso total de imágenes anotado antes/después.
+### Etapa 3 — Optimización de recursos (bloques 3.1–3.4)
+Se ejecuta en cuatro bloques, un commit por bloque. La etapa 3b (identidad
+visual) va después de terminar los cuatro. Mediciones de partida (sin
+caché): carga inicial 766 KB / 30 peticiones a 375 px y 757 KB / 29 a
+1280 px, con 324–335 KB de terceros; al llegar a los proyectos, 3,2 MB
+(375 px) y 8,1 MB (1280 px); LCP 0,8–1,1 s; CLS 0.
+
+Decisiones de Ángel:
+- WebP como formato principal de las imágenes rasterizadas; calidad por
+  tipo, priorizando la calidad visual sobre un peso rígido.
+- Iconos: SVG de Font Awesome Free (opción A), con atribución y licencia.
+- Originales pesados: se eliminan del árbol de trabajo solo después de que
+  Ángel confirme su respaldo privado y apruebe visualmente las variantes.
+- Script de optimización en `scripts/imagenes.py`, documentado en español,
+  sin rutas personales ni datos sensibles.
+- Descargas (fuentes, iconos, SVGO) solo desde fuentes oficiales y en su
+  bloque; SVGO en versión fija, sin dependencias permanentes ni build.
+- `drenaje-tumbes` se usa con su resolución actual (794 px), sin ampliar.
+- Sin cambios en `social-preview.jpg`, Open Graph, favicon, tokens ni
+  diseño general. No se reescribe el historial ni se toca `main`.
+
+#### 3.1 — Imágenes
+- **Archivos permitidos:** `scripts/imagenes.py` (nuevo); `images/casos/`
+  (nuevo, variantes de proyectos); `images/foto-angel-*.webp` (variantes
+  del retrato; `foto-angel.webp` se conserva porque lo usan los datos
+  estructurados); `js/datos/proyectos.js` (campo `imagen`);
+  `js/ui/imagenes.js` (nuevo, `srcset` compartido); `js/ui/carrusel.js`;
+  `js/ui/dialogo-proyecto.js`; `index.html` (solo `<img>` del hero y del
+  diálogo).
+- **Perfiles de calidad (WebP, cada variante desde el original):**
+
+  | Imagen | Tipo | Calidad |
+  |---|---|---|
+  | defensa-rimac, Imagen3, defensa-chicama-viru | Fotografía de obra | 82 |
+  | Imagen5, Imagen7 | Fotografía con texto incrustado | 85 |
+  | drenaje-tumbes | Captura GIS (satélite + red de drenaje) | 92, o sin pérdida si las líneas se degradan |
+  | foto-angel | Retrato | 88 |
+
+- **Variantes:** proyectos 480/800/1200 px; retrato 400/800 px; nunca por
+  encima del ancho original (si el original es menor, su propio ancho es la
+  última variante). Anchos mostrados medidos: hero ≤360 px, tarjeta
+  ≤332 px, diálogo ≤619 px.
+- **Procesado:** formato real detectado por contenido; orientación EXIF
+  aplicada antes de quitar metadatos; perfil de color convertido a sRGB si
+  existe; sin EXIF/GPS en la salida; relación de aspecto y encuadre
+  intactos. Informe por imagen: dimensiones, peso original y optimizado,
+  calidad y reducción.
+- **GPS del Rímac:** la foto apunta a −11,9246, −76,6874 (Rímac aguas
+  arriba, ~36 km del centro configurado del mapa), con fecha y modelo de
+  teléfono. Riesgo valorado como bajo (vía pública en zona de obra). Las
+  nuevas variantes no llevan metadatos, pero el original sigue en el
+  historial de Git y en `main` publicado; limpiarlo exigiría reescribir el
+  historial, que no se hace sin autorización expresa.
+- **Pruebas:** peso antes/después; `currentSrc` por ancho y densidad; las
+  variantes grandes del diálogo no se descargan antes de abrirlo; sin
+  EXIF/GPS; sin 404; CLS 0; capturas y hoja comparativa para revisión
+  visual de Ángel; regresión (interacción, teclado, mapas, contraste).
+- **Aceptación:** revisión visual aprobada por Ángel; pesos registrados.
+- **Resultados (2026-11-29):**
+  - 19 variantes WebP; originales 8119 KiB → variantes 1910 KiB en total.
+    Detalle por imagen en `auditoria/informe-imagenes-3.1.md`.
+  - Al llegar a los proyectos: 1280 px **8,06 MB → 251 KB**; 375 px
+    **3,21 MB → 137 KB**. Carga inicial 757–766 KB → 716–725 KB (+1
+    petición: el módulo `js/ui/imagenes.js`).
+  - `currentSrc` correcto en 4 anchos × 1x/2x; la variante de 1200 px del
+    diálogo solo se pide al abrirlo y una sola vez; 0 variantes con EXIF.
+  - Regresión: interacción igual, teclado 9/9, mapas, contraste 0,
+    estados 0, tema 8/8, consola sin errores. Capturas: cambios solo
+    dentro de las fotos (más ruido de suavizado de texto).
+  - Texto incrustado de Casma y Cansas igual de legible que el original;
+    en tarjeta es pequeño por el tamaño de la tarjeta, no por la compresión.
+    Casma muestra coordenadas UTM y dirección dentro de la propia foto.
+  - `foto-angel.webp` ya era WebP con pérdida: sus variantes recomprimen
+    esa fuente (no hay otro original).
+  - Revisión visual aprobada por Ángel. Se mantienen el retrato actual, los
+    textos incrustados de Casma y Cansas, `images/casos/`, `imagenes.js` y
+    `scripts/imagenes.py`.
+  - Originales respaldados fuera del repositorio (respaldo local privado de
+    Ángel, con `SHA256SUMS` verificado contra Git) y eliminados del árbol de
+    trabajo: `images/Proyectos/` (7 archivos) e `images/ubicacion.png`. Sin
+    referencias activas en HTML, CSS, JS, metadatos ni datos estructurados.
+    Siguen en el historial de Git (no se reescribe).
+  - `scripts/imagenes.py` admite `--origen` (raíz del respaldo) y `--solo`, y
+    documenta cómo incorporar imágenes nuevas. Regenerar desde el respaldo
+    produce las 19 variantes idénticas byte a byte.
+  - Tras el borrado: selección de variantes 0 fallos, interacción igual,
+    teclado 9/9, mapas, sin 404 y capturas idénticas a las aprobadas.
+
+#### 3.2 — Fuentes e iconos locales (pendiente)
+- Verificar los pesos realmente usados de Righteous y Work Sans, los
+  caracteres del español, las licencias (OFL) y la conveniencia de
+  `preload` según mediciones.
+- Iconos SVG de Font Awesome Free con atribución (CC BY 4.0).
+
+#### 3.3 — Carga diferida de Leaflet (pendiente)
+- Permitir reintentar tras un fallo de carga (sin promesas rechazadas
+  guardadas para siempre), sin recursos duplicados ni mapas desfasados.
+- Verificar fallos de CSS y de JavaScript por separado.
+- Revisar antes si hay que ampliar los archivos permitidos para la
+  precarga por intención y los estados de carga.
+
+#### 3.4 — SVG del hero (pendiente)
+- SVGO en versión fija; la calidad visual manda. La reducción del 40 % es
+  un objetivo, no una obligación.
+- La intensidad de las curvas se revisa en la etapa 4 (diseño).
 
 ### Etapa 3b — Identidad visual de GEOAVILA
 - **Objetivo:** identidad visual propia desarrollada con la skill
@@ -416,6 +507,8 @@ terminado. Una etapa = un commit.
   se usa un lector COG en el navegador.
 - **Terminado cuando:** al menos un proyecto muestra varias capas y una
   ortofoto, con estados de carga y error.
+- **Revisar:** el centro del mapa del Rímac (−12,0287, −77,0022) está a
+  ~36 km de la ubicación de la foto del proyecto; confirmar la ubicación.
 - **Requisito de seguridad obligatorio:** revisar las ventanas emergentes
   que hoy se construyen con atributos GeoJSON interpolados en HTML
   (`js/mapas/mapa-proyecto.js`); usar nodos de texto o `textContent`, sin
@@ -437,6 +530,9 @@ terminado. Una etapa = un commit.
 - Lectura de COG: teselas en Worker o en navegador (etapa 8).
 - ¿Existe una versión de mayor resolución de `drenaje-tumbes`? (etapa 3).
 - Capas reales del Rímac (GeoJSON): se publican en la etapa 8.
+- Imagen de `drenaje-tumbes` provisional (captura de 794 px): Ángel
+  recuperará una del proyecto y se generarán sus variantes con
+  `scripts/imagenes.py`. No bloquea ninguna etapa.
 - Herramientas de auditoría (`auditoria/herramientas/`, fuera de git): se
   conservan para las siguientes etapas; posibilidad de versionarlas más
   adelante en un repositorio privado (sin ampliar el alcance actual).
@@ -458,7 +554,10 @@ terminado. Una etapa = un commit.
 | 1b | Completada | 2026-11-29 | bf44b00 | Codex: capas, Leaflet en `css/vendor/`, logo del pie explícito, JS reindentado. Claude: reubicó la declaración `@layer` bajo «Estilos». Estilos calculados iguales en 20 estados (incl. diálogo con mapa y menú). |
 | 2a | Completada | 2026-11-29 | (commit de cierre de la 2a) | Codex: tokens, script inicial, `tema.js`. Claude: anillo de foco C40 para Leaflet y `applyTheme` reutilizado al iniciar. Contraste 0 fallos, tema 8/8. |
 | 2b | Completada | 2026-11-29 | (commit de cierre de la 2b) | Codex: implementación completa dentro de los archivos permitidos. Claude: sin correcciones de código. 9/9 + 6/6 mapas + regresión limpia. |
-| 3 | Pendiente | | | |
+| 3.1 | Completada | 2026-11-29 | (commit de cierre de la 3.1) | Codex: script, 19 variantes, srcset compartido. Claude: respaldo, borrado de originales, `--origen`/`--solo` y documentación del script. |
+| 3.2 | Pendiente | | | |
+| 3.3 | Pendiente | | | |
+| 3.4 | Pendiente | | | |
 | 3b | Pendiente | | | |
 | 4 | Pendiente | | | |
 | 5 | Pendiente | | | |

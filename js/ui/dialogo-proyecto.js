@@ -1,4 +1,5 @@
 import { renderProjectMap, removeProjectMap } from "../mapas/mapa-proyecto.js";
+import { atributosImagen, DIALOGO } from "./imagenes.js";
 
 export function initDialogoProyecto(sortedProjects) {
     /* ==================================================
@@ -67,7 +68,13 @@ export function initDialogoProyecto(sortedProjects) {
             "#project-dialog-image"
         );
 
-        dialogImage.src = project.imagen;
+        const imagen = atributosImagen(project.imagen, DIALOGO);
+
+        dialogImage.sizes = imagen.sizes;
+        dialogImage.srcset = imagen.srcset;
+        dialogImage.width = imagen.width;
+        dialogImage.height = imagen.height;
+        dialogImage.src = imagen.src;
         dialogImage.alt =
             `Vista del proyecto ${project.titulo}`;
 
