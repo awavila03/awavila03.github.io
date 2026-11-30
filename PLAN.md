@@ -560,10 +560,92 @@ Decisiones de Ángel:
     5,44–6,30:1, 44 px), interacción igual, teclado 9/9, mapas, contraste 0,
     estados 0, tema 8/8, capturas de página idénticas.
 
-#### 3.4 — SVG del hero (pendiente)
-- SVGO en versión fija; la calidad visual manda. La reducción del 40 % es
-  un objetivo, no una obligación.
-- La intensidad de las curvas se revisa en la etapa 4 (diseño).
+#### 3.4 — SVG cartográfico del hero
+- **Objetivo:** reducir el peso de `images/hero-cartography.svg` (74,9 KB;
+  Inkscape 1.2.2, 2784 × 1536, 175 trazados) sin ningún cambio visible.
+  Se usa solo como máscara del `::after` del hero (`mask-size: cover`); el
+  color e intensidad los pone el CSS.
+- **Excepción metodológica autorizada por Ángel:** Claude Code ejecuta SVGO
+  directamente (Codex no tiene red y no hay código que escribir).
+- **Herramienta:** SVGO 4.1.0 fijado, ejecutado con
+  `npm exec --ignore-scripts --package=svgo@4.1.0`; sin `package.json`,
+  `node_modules`, dependencias permanentes ni build.
+- **Archivos permitidos:** `images/hero-cartography.svg`,
+  `scripts/svgo.config.mjs` (nuevo, documentado, sin rutas personales),
+  `PLAN.md`. Sin cambios en CSS, tokens, color, intensidad, posición ni
+  diseño de las curvas (eso es de la etapa 4).
+- **Procedimiento:** respaldo del original editable fuera del repositorio
+  con SHA-256; tres variantes (precisión 3, 2 y 1) generadas cada una desde
+  el original; si hay diferencias en solapamientos o bordes, probar sin
+  `mergePaths` antes de descartar un nivel; elegir el nivel más agresivo
+  sin diferencias visibles.
+- **Pruebas:** SVG aislado a tamaño nativo y 2x; hero con máscara opaca
+  (copia temporal) en 6 anchos × 2 temas × 1x/2x; hero real; estructura
+  (`viewBox`, dimensiones); peso del archivo, con gzip y transferencia
+  medida; regeneración reproducible; regresión; lámina amplificada y a
+  tamaño real.
+- **Aceptación:** fidelidad aprobada por Ángel; encuadre idéntico; ≥ 40 %
+  de reducción como objetivo, subordinado a la fidelidad.
+- **Entorno usado:** SVGO 4.1.0, Node.js v26.13.1, npm 11.20.0. Comando:
+  `npm exec --ignore-scripts --package=svgo@4.1.0 -- svgo --config
+  scripts/svgo.config.mjs -i <respaldo>/images/hero-cartography.svg -o
+  images/hero-cartography.svg` (variantes de prueba con `--precision N`).
+  Sin advertencias.
+- **Respaldo:** original editable en el respaldo privado de originales
+  (`images/hero-cartography.svg`), añadido a su `SHA256SUMS`; SHA-256
+  `0d85ce27e1002c6e77f53063543c17837ac7afb1d957ff14e74a63dfc7a0a45d`,
+  idéntico al de Git.
+- **Comparación de niveles** (cada uno desde el original; `viewBox`,
+  `width` y `height` intactos en todos):
+
+  | Variante | Archivo | gzip -9 | Trazados | Hero amplificado: px >32 / >64 |
+  |---|---:|---:|---:|---:|
+  | Original | 74 872 B | 23 469 B | 175 | — |
+  | Precisión 3 | 32 387 B | 15 339 B | 64 | 1 112 / 391 |
+  | Precisión 2 | 27 831 B | 12 602 B | 64 | 4 011 / 289 |
+  | **Precisión 2 sin `mergePaths`** | **32 828 B** | **12 927 B** | 175 | 3 605 / **184** |
+  | Precisión 1 | 22 536 B | 9 908 B | 64 | 47 342 / 3 212 |
+
+  (Hero amplificado: máscara opaca, 6 anchos × 2 temas × 1x/2x, 5 M px de
+  máscara.) Precisión 1 descartada (11 veces más diferencias; hasta 813 px
+  claros a 2560 px 2x). `mergePaths` solo ahorraba 0,3 KB comprimidos y
+  añadía diferencias en solapamientos: se desactiva.
+- **Resultado:** archivo **74,9 → 32,8 KB (−56 %)**; gzip -9 **23,5 → 12,9 KB**
+  (referencia de compresión, no garantía del peso exacto que transfiere
+  GitHub Pages, que depende de su nivel de compresión y cabeceras);
+  transferencia medida en local (sin compresión) **73,3 → 32,2 KB**; carga
+  inicial 301–311 → 260–270 KB.
+- **Fidelidad:** hero real (24 capturas, 81,5 M px): 99,6 % de los píxeles
+  que cambian lo hacen en 1–2 niveles de 255; máximo 18 en 35 px.
+  Capturas de página: diferencias solo dentro del hero.
+- **Reproducibilidad:** la configuración definitiva regenera el SVG byte a
+  byte desde el respaldo.
+- **Regresión:** interacción igual, teclado 9/9, diálogo 8/8, Leaflet 10/10,
+  mapas, contraste 0, estados 0, tema 8/8, estilos calculados 0
+  diferencias.
+- Resultados técnicos y visuales aprobados por Ángel; etapa cerrada.
+
+#### Balance de la etapa 3 (bloques 3.1–3.4)
+Mediciones en el navegador con servidor local sin compresión y sin caché;
+sirven para comparar, no son el peso exacto en producción.
+
+| Medida | Antes de la etapa 3 | Después de 3.4 |
+|---|---|---|
+| Carga inicial, 375 px | 766 KB, 30 peticiones | **270 KB, 27 peticiones (−65 %)** |
+| Carga inicial, 1280 px | 757 KB, 29 peticiones | **260 KB, 26 peticiones (−66 %)** |
+| Peticiones a terceros en la carga | 6 (324–335 KB) | **0** |
+| Al llegar a los proyectos, 1280 px | 8,06 MB | **251 KB (−97 %)** |
+| Al llegar a los proyectos, 375 px | 3,21 MB | **137 KB (−96 %)** |
+| Fuentes | 317 KB | **62 KB** |
+| Leaflet (JS + CSS) | 159 KB en cada visita | Solo al abrir un proyecto, una vez |
+| SVG del hero | 73,3 KB | **32,2 KB** |
+
+Aportes por bloque: 3.1 imágenes WebP con variantes y sin EXIF/GPS;
+3.2 fuentes e iconos locales (cero CDN); 3.3 Leaflet diferido con
+recuperación ante fallos y corrección de raíz del cierre del diálogo;
+3.4 SVG optimizado sin cambios visibles. Originales pesados respaldados
+fuera del repositorio con SHA-256. Diseño, tokens y comportamiento sin
+cambios en todo el bloque.
 
 ### Etapa 3b — Identidad visual de GEOAVILA
 - **Objetivo:** identidad visual propia desarrollada con la skill
@@ -697,7 +779,7 @@ Decisiones de Ángel:
 | 3.1 | Completada | 2026-11-29 | (commit de cierre de la 3.1) | Codex: script, 19 variantes, srcset compartido. Claude: respaldo, borrado de originales, `--origen`/`--solo` y documentación del script. |
 | 3.2 | Completada | 2026-11-29 | (commit de cierre de la 3.2) | Codex: fuentes, 14 @font-face, 7 SVG, licencias. Claude: descargas verificadas, subconjuntos latin-ext/vietnamese para equivalencia exacta, medición que descarta preload. Sin correcciones de código. |
 | 3.3 | Completada | 2026-11-29 | (commit de cierre de la 3.3) | Codex: cargador y estados. Claude: revirtió cambio de texto no pedido; corrección de raíz del cierre del diálogo. |
-| 3.4 | Pendiente | | | |
+| 3.4 | Completada | 2026-11-29 | (commit de cierre de la 3.4) | Ejecutado por Claude (excepción autorizada): precisión 2 sin `mergePaths`, −56 %, sin cambios visibles. |
 | 3b | Pendiente | | | |
 | 4 | Pendiente | | | |
 | 5 | Pendiente | | | |
