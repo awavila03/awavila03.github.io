@@ -11,7 +11,7 @@
     --color-marca-acento: #1CB698;
     --color-marca-logotipo: #FFFFFF;
     --color-primary-dark: #148A73;
-    --color-on-primary: #071512;
+    --color-on-primary: #121212;
     --color-accent: #1CB698;
     --color-focus: #1CB698;
     --color-primary-hover: #48CDB0;
@@ -19,9 +19,9 @@
     --color-input-border: rgba(255, 255, 255, 0.4);
 
     /* Fondos y superficies */
-    --color-background: #101817;
-    --color-surface: #182320;
-    --color-surface-alt: #202D29;
+    --color-background: #121212;
+    --color-surface: #1A1C1B;
+    --color-surface-alt: #242726;
 
     /* Texto y jerarquía */
     --color-heading: var(--color-primary);
@@ -30,7 +30,7 @@
     --color-description: #FFFFFF;
 
     /* Líneas y separadores */
-    --color-border: rgba(255, 255, 255, 0.12);
+    --color-border: #303030;
     --color-card-border: rgba(28, 182, 152, 0.38);
 
     /* Tipografía */
@@ -52,7 +52,8 @@
     --transition: 200ms ease;
 
     /* Decoración del hero */
-    --hero-contour-color: rgba(28, 182, 152, 0.08);
+    --hero-contour-color: rgba(28, 182, 152, 0.05);
+    --hero-glow: rgba(28, 182, 152, 0.10);
 }
 
 
@@ -64,33 +65,36 @@
 :root.light-theme {
     color-scheme: light;
 
+    --color-primary: #0F745F;
+    --color-on-primary: #FFFFFF;
     --color-marca-acento: #0F745F;
     --color-marca-logotipo: #121212;
     --color-accent: #0F745F;
     --color-focus: #0F745F;
-    --color-primary-hover: #48CDB0;
+    --color-primary-hover: #0B5E4D;
     --color-error: #B42318;
     --color-input-border: rgba(26, 29, 28, 0.55);
 
     /* Fondos y superficies */
-    --color-background: #EDF2F0;
-    --color-surface: #F8FAF9;
-    --color-surface-alt: #E2EAE7;
+    --color-background: #F2F4F3;
+    --color-surface: #FFFFFF;
+    --color-surface-alt: #E6EAE8;
 
     /* Texto y jerarquía */
     --color-heading: #0F745F;
-    --color-text: #1A1D1C;
+    --color-text: #121212;
     --color-text-muted: #5F666B;
     --color-description: #5F666B;
 
     /* Líneas y separadores */
-    --color-border: rgba(26, 29, 28, 0.14);
+    --color-border: rgba(18, 18, 18, 0.14);
     --color-card-border: var(--color-border);
 
     /* Efectos */
     --shadow-soft: 0 12px 30px rgba(23, 33, 31, 0.10);
 
     /* Decoración del hero */
-    --hero-contour-color: rgba(15, 116, 95, 0.08);
+    --hero-contour-color: rgba(15, 116, 95, 0.06);
+    --hero-glow: rgba(15, 116, 95, 0.06);
 }
 }

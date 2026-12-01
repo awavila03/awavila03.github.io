@@ -61,7 +61,7 @@ La información de cada proyecto se administra de manera centralizada desde `js/
 ├── data/
 │   └── ...                  # Capas GeoJSON de los proyectos
 ├── documentos/
-│   └── CV Angel Avila 2026.pdf
+│   └── CV-Angel-Avila-GIS.pdf
 ├── images/
 │   ├── Proyectos/           # Imágenes de los proyectos
 │   ├── layers.png           # Recursos gráficos de Leaflet

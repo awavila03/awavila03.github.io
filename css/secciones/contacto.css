@@ -140,17 +140,17 @@
     font: inherit;
     font-weight: 700;
 
-    border: 1px solid var(--color-accent);
-    border-radius: 999px;
+    border: 0;
+    border-radius: var(--radius-small);
     cursor: pointer;
 
     transition:
         transform 180ms ease,
-        filter 180ms ease;
+        background-color 180ms ease;
 }
 
 .contact-submit:hover {
-    filter: brightness(1.08);
+    background-color: var(--color-primary-hover);
     transform: translateY(-2px);
 }
 

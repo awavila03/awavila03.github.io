@@ -36,7 +36,7 @@ fuera de git) revisada por Claude Code.
 | Tema claro/oscuro | Por defecto sigue al sistema (`prefers-color-scheme`); la elección del usuario se guarda y tiene prioridad. Sin parpadeo al cargar. |
 | Color de CTA | Un solo verde de marca, con tokens de texto, enlace, foco y botón definidos por tema. Sin segundo color. |
 | Curvas de nivel del hero | Se mantienen, con el SVG simplificado (hoy 75 KB) y menor intensidad. |
-| Perfiles | ~~Selector de dos perfiles con `?perfil=`~~ **Descartado (30-11-2026):** un único posicionamiento que integra GIS y desarrollo. Sin selector, sin `?perfil=`, sin persistencia ni contenidos duplicados. Título por decidir en la 4.1. |
+| Perfiles | ~~Selector de dos perfiles con `?perfil=`~~ **Descartado (30-11-2026):** un único posicionamiento que integra GIS y desarrollo. Sin selector, sin `?perfil=`, sin persistencia ni contenidos duplicados. Título: «Especialista y desarrollador GIS» (4.1). |
 | Servicios | Sección de servicios en lugar de Workflow: seis categorías más una solución destacada de Servicios GIS integrales (etapa 4.2). Ángel valida el contenido. |
 | Proyectos | Una sección con al menos dos tipos (infraestructura GIS; desarrollo web y aplicaciones GIS) y campos opcionales por tipo (etapa 4.3). |
 | Identidad | Recursos aprobados en `geoavila-identidad/06-entregables/`; no se rediseñan. Solo se copian los necesarios, con procedencia y SHA-256 (etapa 3b.5). |
@@ -57,7 +57,9 @@ fuera de git) revisada por Claude Code.
 - IDs y clases que usan HTML, CSS y JS a la vez.
 - Los seis IDs de proyectos de `js/proyectos-data.js`.
 - Rutas del CV y de `images/social-preview.jpg` (sus URL absolutas llevan
-  `?v=N` desde la 3b.5).
+  `?v=N` desde la 3b.5). El CV se sirve desde
+  `documentos/CV-Angel-Avila-GIS.pdf` (enmendado en la 4.1 con aprobación de
+  Ángel; antes `documentos/CV Angel Avila 2026.pdf`).
 - Favicon (enmendado en la 3b.5 con aprobación de Ángel): `favicon.ico`,
   `images/marca/favicon.svg` e `images/marca/apple-touch-icon.png`.
 - Rutas relativas; nada de rutas absolutas con `/` inicial.
@@ -87,8 +89,8 @@ terminado. Una etapa = un commit.
 
 | Bloque | Etapas |
 |---|---|
-| Completadas | 0, 1a, 1b, 2a, 2b, 3 (3.1–3.4); 3b.1–3b.4.2 en el repositorio de identidad; 3b.5 |
-| **Prioritario** | 4.1 → 4.2 → 4.3 → 5 → 9a (publicación) |
+| Completadas | 0, 1a, 1b, 2a, 2b, 3 (3.1–3.4); 3b.1–3b.4.2 en el repositorio de identidad; 3b.5; 4.1 |
+| **Prioritario** | 4.2 → 4.3 → 5 → 9a (publicación) |
 | Posterior | 3b.4.3, 3b.4.4, 3b.4.5 (identidad), 6, 7, 8, 9b |
 
 Las etapas del bloque posterior quedan **postergadas, no canceladas**.
@@ -748,20 +750,58 @@ cambios en todo el bloque.
 #### 4.1 — Rediseño visual, posicionamiento profesional y CTA
 - **Objetivo:** un único posicionamiento profesional que integre la
   experiencia GIS y el desarrollo.
-- **Por decidir:** título profesional entre «Especialista GIS»,
-  «Desarrollador GIS» y «Especialista y desarrollador GIS»; jerarquía de
-  CTA del hero entre «Ver proyectos», «Contactar» y «Descargar CV».
-- **Método:** evaluaciones breves e independientes con agentes (diseño
-  UX/UI, reclutamiento, posicionamiento comercial y accesibilidad),
-  contrastadas en una propuesta consolidada. Sin planes extensos ni diseños
-  completos por agente.
-- **Revisar también:** intensidad de las curvas de nivel, espaciados,
-  jerarquía tipográfica, aplicación de la identidad (incluidos los fondos
-  frente a la paleta oficial #121212 / #F2F4F3), sistema de botón primario
-  y secundario (forma, peso y relleno, no solo color; AA) y el borde de
-  1 px del botón «Enviar mensaje».
-- **Fuera de alcance:** selector de perfiles, `?perfil=`, persistencia de
-  perfil y contenidos duplicados.
+- **Método:** evaluaciones independientes con agentes (UX/UI,
+  reclutamiento, posicionamiento comercial y accesibilidad), consolidadas y
+  aprobadas por Ángel el 30-11-2026.
+- **Decisiones aprobadas:**
+  - Título: «Especialista y desarrollador GIS», como etiqueta profesional
+    (el h1 sigue siendo el nombre). Coherente, adaptado a cada uso, en
+    `<title>`, descripción, Open Graph, X, JSON-LD y pie.
+  - Propuesta de valor: «Diseño e implemento soluciones geoespaciales para
+    la gestión de información, automatización de procesos y desarrollo de
+    aplicaciones GIS.» Sin limitarla a infraestructura ni enumerar
+    herramientas (van en Servicios y Proyectos).
+  - CTA: principal «Ver proyectos» (relleno); secundario «Contactar»
+    (contorno ≥ 3:1), misma forma y altura; terciario «Descargar CV (PDF)»
+    como enlace con icono de descarga. Decisión definitiva (01-12-2026): el
+    PDF se abre en una pestaña nueva (`target="_blank"`,
+    `rel="noopener noreferrer"`, sin `download` ni peso visible) para que el
+    visitante lo revise en el visor y decida si descargarlo; la apertura en
+    pestaña nueva se anuncia solo a tecnologías de apoyo.
+  - CV renombrado a `documentos/CV-Angel-Avila-GIS.pdf`, mismo contenido
+    hasta la 4.3.
+  - Sin indicadores en el hero (siguen en «Sobre mí»).
+  - Redes (decisión definitiva del 01-12-2026, sustituye a la inicial de
+    trasladar YouTube y TikTok al pie): YouTube y TikTok forman parte de la
+    divulgación tecnológica y geoespacial de Ángel. El hero muestra las
+    cuatro redes en círculos (LinkedIn, GitHub, YouTube, TikTok) en una
+    fila. El pie repite las cuatro de forma discreta: icono de 12–14 px con
+    el nombre de la red, sin círculos ni fondos, en texto secundario y
+    acento en hover, con foco visible y área de interacción ≥ 24 px;
+    horizontal en escritorio, hasta dos filas en móvil. El logotipo del pie
+    no cambia.
+  - Pie (decisión definitiva del 01-12-2026): se elimina «Volver al inicio»;
+    el logotipo tipográfico sigue enlazando al inicio. La lista de redes se
+    llama «Redes sociales». Copyright y redes en una fila en tablet y
+    escritorio cuando quepan; centrado y natural en móvil.
+  - Paleta: oscuro #121212 / #1A1C1B / #242726, borde decorativo #303030;
+    claro #F2F4F3 / #FFFFFF / #E6EAE8, texto #121212. Botón principal en
+    claro #0F745F con hover #0B5E4D (color funcional, no de identidad).
+    #1CB698 nunca como texto o borde en el tema claro. Bordes decorativos
+    distintos de los que identifican controles (≥ 3:1).
+  - Hero: nombre en #FFFFFF / #121212 y turquesa reservado a la etiqueta y
+    las acciones; h1 desde `clamp(2.75rem, 4vw, 3.75rem)` en escritorio;
+    descripción más ligera; retrato móvil de 140–160 px; primera pantalla
+    de 375 × 667 con nombre, especialidad, propuesta y CTA sin forzar
+    alturas; evaluar quitar el marco desplazado; radios unificados en los
+    componentes afectados.
+  - Fondo cartográfico: opacidad 0,05 (oscuro) y 0,06 (claro),
+    desvanecimiento detrás del texto, resplandor por tema y sin sombras de
+    texto si el contraste lo permite. El SVG optimizado no se toca.
+  - Botón «Enviar mensaje»: se alinea con el botón principal (sin el borde
+    de 1 px).
+- **Fuera de alcance:** selector de perfiles, servicios y proyectos nuevos,
+  logotipo, favicons, imagen Open Graph, carga diferida de Leaflet.
 
 #### 4.2 — Servicios profesionales
 - **Objetivo:** sustituir Workflow por una sección de servicios.
@@ -777,6 +817,8 @@ cambios en todo el bloque.
 - **Arquitectura:** catálogo centralizado; un único `<dialog>` nativo
   reutilizable para el detalle; el CTA de cada servicio abre el formulario
   de contacto con el asunto correspondiente. Sin otro carrusel.
+- **Formulario:** añadir el asunto «Oportunidad laboral» (canal para
+  empleadores sin selector de perfiles; hallazgo de la 4.1).
 - **Incluye:** bloque compacto «Cómo trabajo» (diagnóstico, propuesta,
   implementación, entrega y acompañamiento).
 
@@ -805,7 +847,9 @@ cambios en todo el bloque.
     presentar funciones pendientes como terminadas.
 - **Se conservan** los proyectos profesionales actuales; la captura de
   `drenaje-tumbes` sigue pendiente de sustitución. Incluye la actualización
-  del CV.
+  del CV (hallazgo de la 4.1: no incluye Doctor del Agua ni NaviFiber y deja
+  un hueco desde mayo de 2026). Al sustituirlo se conserva la ruta
+  `documentos/CV-Angel-Avila-GIS.pdf`.
 
 ### Etapa 5 — Política de privacidad
 - **Objetivo:** informar el tratamiento de datos del formulario (Ley 29733 y
@@ -875,7 +919,6 @@ cambios en todo el bloque.
 
 ## Pendientes y preguntas abiertas
 
-- Título profesional y jerarquía de CTA (etapa 4.1).
 - Textos de servicios (etapa 4.2) y de Doctor del Agua y NaviFiber (4.3).
 - Validación legal de privacidad y libro de reclamaciones (etapas 5 y 7).
 - Servicio de correo para el libro (etapa 7).
@@ -892,7 +935,7 @@ cambios en todo el bloque.
 ### Pendientes de diseño (fuera de la etapa 2a)
 
 1. **Jerarquía del CTA principal** y **botón primario/secundario:**
-   registrados en la etapa 4.1.
+   decididos en la etapa 4.1.
 2. **Logo GEOAVILA y sus variantes:** resuelto en el repositorio de
    identidad; integración en la 3b.5.
 
@@ -914,7 +957,7 @@ cambios en todo el bloque.
 | 3b.1–3b.4.2 | Completadas | 2026-11-30 | (repositorio `geoavila-identidad`) | Identidad aprobada por Ángel con revisión de ChatGPT; ver el `PLAN.md` de ese repositorio. |
 | Reorganización | Aprobada | 2026-11-30 | — | Prioridad a publicar: 3b.5, 4.1, 4.2, 4.3, 5, 9a. Postergadas (no canceladas): 3b.4.3–3b.4.5, 6, 7, 8, 9b. Perfiles descartados. |
 | 3b.5 | Completada | 2026-11-30 | «Integra la identidad visual de GEOAVILA en la cabecera, el pie, los favicons y la vista previa social» | Codex: logo en línea, tokens, favicons, script Open Graph. Claude: ruta relativa en el script, iteraciones de escala (240 → 220 → 200 px; Ángel fija 180 px, unificado en todos los anchos) y logotipo tipográfico monocromo en el pie (140 px). Verificado: colores por tema, 320–1280 px sin desbordamientos, nombre accesible, `forced-colors`, favicons por esquema del sistema y regresión idéntica fuera de cabecera y pie. |
-| 4.1 | Pendiente | | | |
+| 4.1 | Completada | 2026-12-01 | «Unifica el posicionamiento profesional, la jerarquía de CTA y la paleta oficial del sitio» | Codex: hero, metadatos, paleta, CTA, CV renombrado, redes y pie (tres entregas). Claude: decisiones en PLAN.md y verificación en navegador; sin correcciones de código. Ajustes de Ángel: cuatro redes en el hero y discretas en el pie, sin «Volver al inicio», CV en pestaña nueva. Verificado: 375 × 667 con nombre, propuesta y CTA visibles; contraste 0 fallos (texto y estados); tema 8/8, teclado 9/9, diálogo 8/8, Leaflet 10/10; CV servido y abierto en pestaña nueva. |
 | 4.2 | Pendiente | | | |
 | 4.3 | Pendiente | | | |
 | 5 | Pendiente | | | |

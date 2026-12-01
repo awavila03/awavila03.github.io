@@ -29,7 +29,7 @@
     width: 22rem;
     aspect-ratio: 1;
 
-    background-color: rgba(28, 182, 152, 0.12);
+    background-color: var(--hero-glow);
     border-radius: 50%;
     filter: blur(90px);
 
@@ -48,17 +48,21 @@
 
     background-color: var(--hero-contour-color);
 
-    -webkit-mask-image: url("../../images/hero-cartography.svg");
-    mask-image: url("../../images/hero-cartography.svg");
+    -webkit-mask-image: url("../../images/hero-cartography.svg"),
+        radial-gradient(ellipse at 50% 34%, transparent 0%, #000 75%);
+    mask-image: url("../../images/hero-cartography.svg"),
+        radial-gradient(ellipse at 50% 34%, transparent 0%, #000 75%);
+    -webkit-mask-composite: source-in;
+    mask-composite: intersect;
 
-    -webkit-mask-position: center;
-    mask-position: center;
+    -webkit-mask-position: center, center;
+    mask-position: center, center;
 
-    -webkit-mask-repeat: no-repeat;
-    mask-repeat: no-repeat;
+    -webkit-mask-repeat: no-repeat, no-repeat;
+    mask-repeat: no-repeat, no-repeat;
 
-    -webkit-mask-size: cover;
-    mask-size: cover;
+    -webkit-mask-size: cover, cover;
+    mask-size: cover, cover;
 
     pointer-events: none;
 
@@ -71,13 +75,13 @@
     z-index: 1;
 
     display: grid;
-    align-content: space-evenly;
-    gap: 1rem;
+    align-content: center;
+    gap: 0.75rem;
 
     width: min(calc(100% - 2rem), var(--content-width));
     min-height: inherit;
 
-    padding-block: 1.25rem;
+    padding-block: 0.75rem;
     margin-inline: auto;
 }
 
@@ -89,9 +93,9 @@
 }
 
 .hero-eyebrow {
-    margin-bottom: 0.65rem;
+    margin-bottom: 0.4rem;
 
-    color: var(--color-text);
+    color: var(--color-accent);
 
     font-size: 0.75rem;
     font-weight: 700;
@@ -101,20 +105,23 @@
 }
 
 .hero-title {
-    max-width: 13ch;
+    max-width: 17ch;
 
-    color: var(--color-heading);
+    color: var(--color-text);
 
-    font-size: clamp(2rem, 8vw, 2.7rem);
+    font-size: clamp(2rem, 8vw, 2.5rem);
     line-height: 1.08;
+    text-wrap: balance;
 }
 
 .hero-statement {
     max-width: 38rem;
-    margin-top: 1rem;
+    margin-top: 0.65rem;
 
-    font-size: 1.05rem;
-    font-weight: 600;
+    color: var(--color-text-muted);
+
+    font-size: 1rem;
+    font-weight: 400;
     line-height: 1.5;
 }
 
@@ -128,20 +135,6 @@
     line-height: 1.65;
 }
 
-/* Halo para separar los textos del fondo cartográfico */
-
-.hero-eyebrow,
-.hero-title,
-.hero-statement,
-.hero-description {
-    text-shadow:
-        0 0 3px var(--color-background),
-        0 0 6px var(--color-background),
-        0 0 10px var(--color-background),
-        0 0 16px var(--color-background);
-}
-
-
 /* Botones */
 
 .hero-actions {
@@ -149,7 +142,7 @@
     gap: 0.65rem;
 
     width: 100%;
-    margin-top: 1.25rem;
+    margin-top: 1rem;
 }
 
 .button {
@@ -166,8 +159,8 @@
     font-weight: 600;
     text-align: center;
 
-    border: 1px solid transparent;
-    border-radius: 10px;
+    border: 2px solid transparent;
+    border-radius: var(--radius-small);
 
     transition:
         color var(--transition),
@@ -196,17 +189,41 @@
 
 .button-secondary {
     color: var(--color-text);
-    background-color: var(--color-background);
-    border-color: var(--color-border);
-
-    /* Evita que las líneas rocen visualmente el borde. */
-    box-shadow: 0 0 0 2px var(--color-background);
+    background-color: transparent;
+    border-color: var(--color-accent);
 }
 
 .button-secondary:hover {
-    color: var(--color-accent);
     background-color: var(--color-surface);
-    border-color: var(--color-accent);
+}
+
+.hero-cv {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-height: 28px;
+    margin-top: 0.5rem;
+
+    color: var(--color-accent);
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+    border-radius: var(--radius-small);
+}
+
+.hero-cv .icono {
+    flex: none;
+}
+
+.hero-cv-detail {
+    font-size: 0.8rem;
+    font-weight: 400;
+}
+
+.hero-cv:focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 3px;
 }
 
 
@@ -217,7 +234,7 @@
     justify-content: center;
     gap: 0.75rem;
 
-    margin-top: 2rem;
+    margin-top: 1rem;
 }
 
 .hero-socials a {
@@ -262,7 +279,7 @@
 /* Fotografía */
 
 .hero-visual {
-    width: min(55vw, 210px);
+    width: min(46vw, 150px);
     margin-inline: auto;
 }
 
@@ -271,19 +288,6 @@
     isolation: isolate;
 
     aspect-ratio: 1;
-}
-
-.hero-image-frame::before {
-    content: "";
-
-    position: absolute;
-    inset: 0.45rem -0.45rem -0.45rem 0.45rem;
-    z-index: -1;
-
-    border: 2px solid var(--color-primary);
-    border-radius: 28px;
-
-    opacity: 0.65;
 }
 
 .hero-image {
@@ -296,13 +300,20 @@
     background-color: var(--color-surface);
 
     border: 1px solid var(--color-border);
-    border-radius: 28px;
+    border-radius: var(--radius-large);
     box-shadow: var(--shadow-soft);
 }
 
 
 
 @media (min-width: 768px) {
+.hero::after {
+        -webkit-mask-image: url("../../images/hero-cartography.svg"),
+            linear-gradient(90deg, transparent 0%, #000 75%);
+        mask-image: url("../../images/hero-cartography.svg"),
+            linear-gradient(90deg, transparent 0%, #000 75%);
+    }
+
 .hero-container {
         grid-template-columns: minmax(0, 1.25fr) minmax(260px, 0.75fr);
         grid-template-areas: "contenido fotografia";
@@ -317,8 +328,8 @@
     }
 
 .hero-title {
-        max-width: none;
-        font-size: clamp(2.25rem, 3vw, 2.8rem);
+        max-width: 19ch;
+        font-size: clamp(2.5rem, 3.5vw, 3rem);
     }
 
 .hero-statement {
@@ -354,5 +365,11 @@
         margin-inline: auto;
     }
 
+}
+
+@media (min-width: 1024px) {
+    .hero-title {
+        font-size: clamp(2.75rem, 4vw, 3.75rem);
+    }
 }
 }
