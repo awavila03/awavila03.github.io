@@ -8,6 +8,8 @@
 
     /* Marca */
     --color-primary: #1CB698;
+    --color-marca-acento: #1CB698;
+    --color-marca-logotipo: #FFFFFF;
     --color-primary-dark: #148A73;
     --color-on-primary: #071512;
     --color-accent: #1CB698;
@@ -62,6 +64,8 @@
 :root.light-theme {
     color-scheme: light;
 
+    --color-marca-acento: #0F745F;
+    --color-marca-logotipo: #121212;
     --color-accent: #0F745F;
     --color-focus: #0F745F;
     --color-primary-hover: #48CDB0;

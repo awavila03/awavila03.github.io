@@ -29,10 +29,10 @@
         href="https://portafolio.geoavila.work/"
     >
 
-    <link
-        rel="icon"
-        href="images/logo_geoavila.png"
-    >
+    <!-- El ICO contiene 16, 32 y 48 px; se declara 32x32 para preferir el SVG. -->
+    <link rel="icon" href="favicon.ico" sizes="32x32">
+    <link rel="icon" href="images/marca/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="images/marca/apple-touch-icon.png">
 
 
     <!-- Metadatos Open Graph -->
@@ -65,12 +65,12 @@
 
     <meta
         property="og:image"
-        content="https://portafolio.geoavila.work/images/social-preview.jpg"
+        content="https://portafolio.geoavila.work/images/social-preview.jpg?v=3"
     >
 
     <meta
         property="og:image:secure_url"
-        content="https://portafolio.geoavila.work/images/social-preview.jpg"
+        content="https://portafolio.geoavila.work/images/social-preview.jpg?v=3"
     >
 
     <meta
@@ -112,7 +112,7 @@
 
     <meta
         name="twitter:image"
-        content="https://portafolio.geoavila.work/images/social-preview.jpg"
+        content="https://portafolio.geoavila.work/images/social-preview.jpg?v=3"
     >
 
     <meta
@@ -160,7 +160,7 @@
         "name": "GEOAVILA | Especialista GIS en proyectos de infraestructura",
         "url": "https://portafolio.geoavila.work/",
         "description": "Portafolio profesional de Angel Williams Avila Arauco, especialista GIS en proyectos de infraestructura, gestión de datos espaciales, automatización y Web GIS.",
-        "image": "https://portafolio.geoavila.work/images/social-preview.jpg",
+        "image": "https://portafolio.geoavila.work/images/social-preview.jpg?v=3",
         "inLanguage": "es-PE",
         "mainEntity": {
             "@type": "Person",
@@ -190,8 +190,50 @@
         <div class="header-container">
 
             <!-- Identidad -->
-            <a class="site-logo" href="#inicio" aria-label="Ir al inicio">
-                <span>GEO</span>AVILA
+            <a class="site-logo" href="#inicio" aria-label="GEOAVILA, ir al inicio">
+                <svg class="marca-geoavila" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="-8.00 152.00 402.27 80.75">
+                  <g transform="scale(0.25)">
+                    <g transform="translate(-312.856844305120 553.396029258098) scale(0.541274817137)">
+                      <g class="ga-simbolo">
+                        <path d="M 766 160 C 662 160 578 243 578 344 C 578 384 593 418 621 451 L 764 637 Q 766 640 769 637 L 910 453 C 941 418 955 381 955 340 L 953 318 Q 953 314 949 314 H 799 Q 795 314 792 318 L 748 378 H 869 C 856 421 815 452 765 452 C 702 452 652 404 652 342 C 652 281 702 231 764 231 C 796 231 820 245 842 272 Q 845 275 849 275 H 931 Q 938 275 935 269 C 903 204 840 160 766 160 Z" />
+                      </g>
+                    </g>
+                    <g transform="translate(122.060606060606 0)">
+                      <g class="ga-logotipo">
+                        <g>
+                          <path d="M 220 677 H 317 Q 322 677 320 681 L 303 712 Q 302 715 298 715 H 221 C 192 715 170 739 170 769 C 170 799 192 819 221 819 H 259 Q 278 819 278 801 V 783 H 214 L 237 749 Q 239 746 242 746 H 317 Q 321 746 321 750 V 811 C 321 845 306 861 279 861 H 220 C 165 861 127 823 127 769 C 127 716 166 677 220 677 Z" />
+                        </g>
+                        <g>
+                          <path d="M 347 678 H 476 Q 481 678 478 682 L 462 712 Q 460 715 457 715 H 386 V 746 H 463 Q 467 746 467 750 V 779 Q 467 783 463 783 H 386 V 819 H 476 Q 480 819 480 823 V 857 Q 480 861 476 861 H 347 Q 343 861 343 857 V 682 Q 343 678 347 678 Z" />
+                        </g>
+                        <g>
+                          <path d="M 575 677 A 94 93 0 0 0 487 763 H 522 A 59 59 0 0 1 575 710 Z" />
+                          <path d="M 587 677 A 94 93 0 0 1 675 763 H 640 A 59 59 0 0 0 587 710 Z" />
+                          <path d="M 487 775 A 94 93 0 0 0 575 862 V 828 A 59 59 0 0 1 522 775 Z" />
+                          <path d="M 675 775 A 94 93 0 0 1 587 862 V 828 A 59 59 0 0 0 640 775 Z" />
+                          <path d="M 577 746 H 584 V 766 H 603 V 773 H 584 V 793 H 577 V 773 H 558 V 766 H 577 Z" class="ga-acento" />
+                        </g>
+                        <g>
+                          <path d="M 660 861 L 741 700 Q 768 657 795 700 L 875 861 H 828 L 768 736 L 708 861 Z" />
+                          <path d="M 731 861 L 768 786 L 806 861 Z" class="ga-acento" />
+                        </g>
+                        <g>
+                          <path d="M 816 679 H 862 L 910 789 L 961 679 H 1005 L 931 842 Q 923 861 910 861 Q 897 861 889 844 Z" />
+                        </g>
+                        <g>
+                          <path d="M 1022 679 H 1054 Q 1058 679 1058 683 V 857 Q 1058 861 1054 861 H 1022 Q 1018 861 1018 857 V 683 Q 1018 679 1022 679 Z" />
+                        </g>
+                        <g>
+                          <path d="M 1085 679 H 1117 Q 1121 679 1121 683 V 815 Q 1121 819 1125 819 H 1193 Q 1198 819 1196 823 L 1178 858 Q 1177 861 1173 861 H 1085 Q 1081 861 1081 857 V 683 Q 1081 679 1085 679 Z" />
+                        </g>
+                        <g>
+                          <path d="M 1195 861 L 1278 700 Q 1309 656 1338 700 L 1423 861 H 1373 L 1309 736 L 1245 861 Z" />
+                          <path d="M 1269 861 L 1309 786 L 1348 861 Z" class="ga-acento" />
+                        </g>
+                      </g>
+                    </g>
+                  </g>
+                </svg>
             </a>
 
             <!-- Acciones del encabezado -->
@@ -863,12 +905,43 @@
     <footer class="site-footer">
         <div class="footer-container">
 
-            <a
-                class="site-logo footer-logo"
-                href="#inicio"
-                aria-label="Volver al inicio"
-            >
-                <span>GEO</span>AVILA
+            <a class="site-logo footer-logo" href="#inicio" aria-label="GEOAVILA, volver al inicio">
+                <svg class="logotipo-geoavila" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 62.25">
+                  <g transform="translate(-23.75 -161.25) scale(0.25)">
+                    <g class="ga-logotipo">
+                      <g>
+                        <path d="M 220 677 H 317 Q 322 677 320 681 L 303 712 Q 302 715 298 715 H 221 C 192 715 170 739 170 769 C 170 799 192 819 221 819 H 259 Q 278 819 278 801 V 783 H 214 L 237 749 Q 239 746 242 746 H 317 Q 321 746 321 750 V 811 C 321 845 306 861 279 861 H 220 C 165 861 127 823 127 769 C 127 716 166 677 220 677 Z" />
+                      </g>
+                      <g>
+                        <path d="M 347 678 H 476 Q 481 678 478 682 L 462 712 Q 460 715 457 715 H 386 V 746 H 463 Q 467 746 467 750 V 779 Q 467 783 463 783 H 386 V 819 H 476 Q 480 819 480 823 V 857 Q 480 861 476 861 H 347 Q 343 861 343 857 V 682 Q 343 678 347 678 Z" />
+                      </g>
+                      <g>
+                        <path d="M 575 677 A 94 93 0 0 0 487 763 H 522 A 59 59 0 0 1 575 710 Z" />
+                        <path d="M 587 677 A 94 93 0 0 1 675 763 H 640 A 59 59 0 0 0 587 710 Z" />
+                        <path d="M 487 775 A 94 93 0 0 0 575 862 V 828 A 59 59 0 0 1 522 775 Z" />
+                        <path d="M 675 775 A 94 93 0 0 1 587 862 V 828 A 59 59 0 0 0 640 775 Z" />
+                        <path d="M 577 746 H 584 V 766 H 603 V 773 H 584 V 793 H 577 V 773 H 558 V 766 H 577 Z" class="ga-acento" />
+                      </g>
+                      <g>
+                        <path d="M 660 861 L 741 700 Q 768 657 795 700 L 875 861 H 828 L 768 736 L 708 861 Z" />
+                        <path d="M 731 861 L 768 786 L 806 861 Z" class="ga-acento" />
+                      </g>
+                      <g>
+                        <path d="M 816 679 H 862 L 910 789 L 961 679 H 1005 L 931 842 Q 923 861 910 861 Q 897 861 889 844 Z" />
+                      </g>
+                      <g>
+                        <path d="M 1022 679 H 1054 Q 1058 679 1058 683 V 857 Q 1058 861 1054 861 H 1022 Q 1018 861 1018 857 V 683 Q 1018 679 1022 679 Z" />
+                      </g>
+                      <g>
+                        <path d="M 1085 679 H 1117 Q 1121 679 1121 683 V 815 Q 1121 819 1125 819 H 1193 Q 1198 819 1196 823 L 1178 858 Q 1177 861 1173 861 H 1085 Q 1081 861 1081 857 V 683 Q 1081 679 1085 679 Z" />
+                      </g>
+                      <g>
+                        <path d="M 1195 861 L 1278 700 Q 1309 656 1338 700 L 1423 861 H 1373 L 1309 736 L 1245 861 Z" />
+                        <path d="M 1269 861 L 1309 786 L 1348 861 Z" class="ga-acento" />
+                      </g>
+                    </g>
+                  </g>
+                </svg>
             </a>
 
             <p class="footer-copy">

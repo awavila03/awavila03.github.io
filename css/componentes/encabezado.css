@@ -48,13 +48,34 @@
 /* Identidad */
 
 .site-logo {
-    font-family: var(--font-title);
-    font-size: 1.4rem;
-    letter-spacing: 0.04em;
+    display: block;
+    flex-shrink: 0;
+    /* 180 px en todos los anchos; se reduce solo si faltara espacio (mínimo 120 px). */
+    width: clamp(120px, calc(100vw - 2rem - 42px - 42px - 0.5rem - 1rem), 180px);
 }
 
-.site-logo span {
-    color: var(--color-heading);
+.marca-geoavila {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 402.27 / 80.75;
+}
+
+.marca-geoavila .ga-simbolo,
+.marca-geoavila .ga-acento {
+    fill: var(--color-marca-acento);
+}
+
+.marca-geoavila .ga-logotipo {
+    fill: var(--color-marca-logotipo);
+}
+
+@media (forced-colors: active) {
+    .marca-geoavila .ga-simbolo,
+    .marca-geoavila .ga-logotipo,
+    .marca-geoavila .ga-acento {
+        fill: CanvasText;
+    }
 }
 
 
@@ -198,7 +219,6 @@
 
 .site-logo {
         grid-column: 1;
-        font-size: 1.5rem;
     }
 
 .main-navigation {

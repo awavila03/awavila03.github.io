@@ -87,8 +87,8 @@ terminado. Una etapa = un commit.
 
 | Bloque | Etapas |
 |---|---|
-| Completadas | 0, 1a, 1b, 2a, 2b, 3 (3.1–3.4); 3b.1–3b.4.2 en el repositorio de identidad |
-| **Prioritario** | 3b.5 → 4.1 → 4.2 → 4.3 → 5 → 9a (publicación) |
+| Completadas | 0, 1a, 1b, 2a, 2b, 3 (3.1–3.4); 3b.1–3b.4.2 en el repositorio de identidad; 3b.5 |
+| **Prioritario** | 4.1 → 4.2 → 4.3 → 5 → 9a (publicación) |
 | Posterior | 3b.4.3, 3b.4.4, 3b.4.5 (identidad), 6, 7, 8, 9b |
 
 Las etapas del bloque posterior quedan **postergadas, no canceladas**.
@@ -697,13 +697,47 @@ cambios en todo el bloque.
   (redes y sistema gráfico), 3b.4.4 (manual) y 3b.4.5 (paquete final).
 
 #### 3b.5 — Integración de la identidad en el portafolio
-- **Objetivo:** integrar los recursos aprobados de `06-entregables/` sin
-  rediseñar la marca: logo en cabecera y pie, favicons y una imagen Open
-  Graph sencilla con la composición oficial.
+- **Archivos:** `index.html`, `css/tema.css`,
+  `css/componentes/encabezado.css`, `css/componentes/pie.css`;
+  nuevos `favicon.ico`, `images/marca/favicon.svg`,
+  `images/marca/apple-touch-icon.png`, `scripts/social-preview.py`;
+  se sustituye `images/social-preview.jpg` y se borra
+  `images/logo_geoavila.png`.
+- **Cambios:**
+  - Cabecera: composición horizontal oficial en línea, trazados idénticos,
+    oculta a lectores de pantalla y con nombre accesible en el enlace. Clases
+    `ga-simbolo`, `ga-logotipo`, `ga-acento` coloreadas con
+    `--color-marca-acento` y `--color-marca-logotipo` (claro: #0F745F /
+    #121212; oscuro: #1CB698 / #FFFFFF). `CanvasText` en `forced-colors`.
+  - Pie: logotipo tipográfico oficial (sin símbolo), tomado de la versión
+    monocroma, con todos sus trazados (acentos incluidos) en
+    `--color-marca-logotipo`; 140 px en todos los anchos.
+  - Ancho definitivo de la cabecera: **180 px en todos los anchos**, con
+    reducción fluida solo si faltara espacio (mínimo de contingencia 120 px),
+    en una sola regla. Iteraciones visuales 240 → 220 → 200 → 180 px (240 px
+    resultaba dominante frente al hero; 180 px en escritorio fue un ajuste
+    manual de Ángel, luego unificado). Botones de 42 px intactos.
+  - Cruz central sin cambios de geometría: nítida en 2x; en 1x sus brazos
+    quedan por debajo de 1 px (cabecera a 180 px: contraste máximo 3,59:1 en
+    claro y 4,34:1 en oscuro; en el pie, a 140 px, se percibe como un punto).
+    Limitación aceptada por Ángel; sin más iteraciones de tamaño.
+- **Resultado:** 180 px de cabecera y 140 px de pie de 320 a 1280 px en ambos
+  temas, sin desbordamientos ni solapes; nombres accesibles «GEOAVILA, ir al
+  inicio» y «GEOAVILA, volver al inicio»; SVG fuera del árbol de
+  accesibilidad; `CanvasText` en `forced-colors`; favicon SVG sigue al
+  sistema con el tema del sitio opuesto; imagen Open Graph de 17 KB con la
+  tinta centrada (46 px de margen en el recorte cuadrado); página idéntica al
+  commit base fuera de cabecera y pie. Procedencia y SHA-256 en el registro
+  de transferencias de `geoavila-identidad`.
+  - Favicon SVG adaptable (m3, sigue el tema del sistema, no el del sitio),
+    ICO p81 (16, 32 y 48 px) en la raíz y Apple Touch.
+  - `social-preview.jpg`: horizontal principal oscura sobre #121212, solo el
+    logotipo, centrada en la zona segura del recorte cuadrado; `?v=3` en
+    Open Graph, X y JSON-LD (no garantiza invalidar la caché al instante).
 - **Fuera de alcance:** fondos y tokens funcionales (se evalúan en la 4.1),
   textos y título profesional, símbolo independiente.
-- **Terminado cuando:** trazados idénticos a los SVG oficiales, colores por
-  tema correctos, sin desbordamientos de 320 a 1280 px, favicons servidos,
+- **Terminado cuando:** trazados idénticos al SVG oficial, colores por tema
+  correctos, sin desbordamiento de 320 a 1280 px, favicons servidos,
   imagen Open Graph de 1200×630 y < 300 KB, sin regresiones.
 
 ### Etapa 4 — Posicionamiento, servicios y proyectos
@@ -879,7 +913,7 @@ cambios en todo el bloque.
 | 3.4 | Completada | 2026-11-29 | 261968d | Ejecutado por Claude (excepción autorizada): precisión 2 sin `mergePaths`, −56 %, sin cambios visibles. |
 | 3b.1–3b.4.2 | Completadas | 2026-11-30 | (repositorio `geoavila-identidad`) | Identidad aprobada por Ángel con revisión de ChatGPT; ver el `PLAN.md` de ese repositorio. |
 | Reorganización | Aprobada | 2026-11-30 | — | Prioridad a publicar: 3b.5, 4.1, 4.2, 4.3, 5, 9a. Postergadas (no canceladas): 3b.4.3–3b.4.5, 6, 7, 8, 9b. Perfiles descartados. |
-| 3b.5 | Pendiente | | | |
+| 3b.5 | Completada | 2026-11-30 | «Integra la identidad visual de GEOAVILA en la cabecera, el pie, los favicons y la vista previa social» | Codex: logo en línea, tokens, favicons, script Open Graph. Claude: ruta relativa en el script, iteraciones de escala (240 → 220 → 200 px; Ángel fija 180 px, unificado en todos los anchos) y logotipo tipográfico monocromo en el pie (140 px). Verificado: colores por tema, 320–1280 px sin desbordamientos, nombre accesible, `forced-colors`, favicons por esquema del sistema y regresión idéntica fuera de cabecera y pie. |
 | 4.1 | Pendiente | | | |
 | 4.2 | Pendiente | | | |
 | 4.3 | Pendiente | | | |

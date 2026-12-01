@@ -24,7 +24,27 @@
 }
 
 .footer-logo {
-    font-size: 1.25rem;
+    width: 140px;
+}
+
+/* Logotipo tipográfico oficial en un solo color, acentos incluidos. */
+.logotipo-geoavila {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 340 / 62.25;
+}
+
+.logotipo-geoavila .ga-logotipo,
+.logotipo-geoavila .ga-acento {
+    fill: var(--color-marca-logotipo);
+}
+
+@media (forced-colors: active) {
+    .logotipo-geoavila .ga-logotipo,
+    .logotipo-geoavila .ga-acento {
+        fill: CanvasText;
+    }
 }
 
 .footer-copy {
@@ -97,10 +117,8 @@
         padding-block: 1.5rem;
     }
 
-/* Reproduce el tamaño de .site-logo en escritorio. */
 .footer-logo {
         grid-column: 1;
-        font-size: 1.5rem;
     }
 
 }
