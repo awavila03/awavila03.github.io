@@ -11,6 +11,8 @@ sin frameworks ni proceso de build. Idioma del sitio y de toda comunicación: es
   salvo correcciones menores tras la revisión.
 - **Codex**: implementa una etapa a la vez según PLAN.md y genera imágenes
   cuando se le pida.
+- **ChatGPT**: arquitecto, asesor de diseño y revisor técnico independiente;
+  sus dictámenes los trae Ángel y no sustituyen su aprobación.
 - **Ángel**: aprueba el plan, cada etapa y hace todos los commits.
 
 ## Flujo obligatorio

@@ -1,7 +1,9 @@
 # PLAN.md — Portafolio GeoAvila v3
 
-Plan de reestructuración del portafolio. Lo mantiene Claude Code (arquitecto),
-lo implementa Codex etapa por etapa y lo aprueba Ángel. Las reglas de trabajo
+Plan de reestructuración del portafolio. Lo mantiene Claude Code (planificación,
+coordinación y auditoría), lo implementa Codex etapa por etapa, ChatGPT aporta
+asesoría de arquitectura y diseño y revisión técnica independiente, y lo aprueba
+Ángel. Las reglas de trabajo
 están en [AGENTS.md](AGENTS.md); este archivo solo define **qué** se hace y en
 **qué orden**.
 
@@ -14,9 +16,16 @@ fuera de git) revisada por Claude Code.
 
 1. Reorganizar el sitio en ES modules y CSS por capas sin cambiar su aspecto.
 2. Corregir accesibilidad, contraste, tema y rendimiento.
-3. Añadir dos perfiles (Especialista GIS / Desarrollador GIS) con servicios.
-4. Publicar una política de privacidad y un libro de reclamaciones virtual.
-5. Migrar a Cloudflare y preparar mapas por proyecto con GeoJSON y COG.
+3. Integrar la identidad visual de GEOAVILA.
+4. Un único posicionamiento profesional (GIS + desarrollo), servicios
+   profesionales y proyectos de infraestructura y de desarrollo.
+5. Publicar una política de privacidad y la nueva versión en GitHub Pages.
+6. Después de publicar: identidad pendiente, Cloudflare, libro de
+   reclamaciones y mapas por proyecto con GeoJSON y COG.
+
+> **Reorganización del 30-11-2026 (Ángel):** prioridad a terminar y publicar
+> la v3 en GitHub Pages sin ampliar el alcance. Ver «Orden de trabajo» en
+> Etapas. Las etapas postergadas no están canceladas.
 
 ---
 
@@ -27,13 +36,15 @@ fuera de git) revisada por Claude Code.
 | Tema claro/oscuro | Por defecto sigue al sistema (`prefers-color-scheme`); la elección del usuario se guarda y tiene prioridad. Sin parpadeo al cargar. |
 | Color de CTA | Un solo verde de marca, con tokens de texto, enlace, foco y botón definidos por tema. Sin segundo color. |
 | Curvas de nivel del hero | Se mantienen, con el SVG simplificado (hoy 75 KB) y menor intensidad. |
-| Perfiles | Control visible de dos opciones; `?perfil=desarrollador` en la URL tiene prioridad sobre la elección guardada; por defecto «Especialista GIS». Independiente del tema. Un solo catálogo de proyectos. |
-| Servicios | Tres tarjetas por perfil con resultado y entregable. Ángel valida el contenido. |
+| Perfiles | ~~Selector de dos perfiles con `?perfil=`~~ **Descartado (30-11-2026):** un único posicionamiento que integra GIS y desarrollo. Sin selector, sin `?perfil=`, sin persistencia ni contenidos duplicados. Título por decidir en la 4.1. |
+| Servicios | Sección de servicios en lugar de Workflow: seis categorías más una solución destacada de Servicios GIS integrales (etapa 4.2). Ángel valida el contenido. |
+| Proyectos | Una sección con al menos dos tipos (infraestructura GIS; desarrollo web y aplicaciones GIS) y campos opcionales por tipo (etapa 4.3). |
+| Identidad | Recursos aprobados en `geoavila-identidad/06-entregables/`; no se rediseñan. Solo se copian los necesarios, con procedencia y SHA-256 (etapa 3b.5). |
 | Leaflet | Se conserva; se carga solo al abrir un proyecto (después de modularizar). |
 | Imágenes sin uso | Se borran `images/Proyectos/Imagen6.jpg` e `images/ubicacion.png`. |
 | Fuentes e iconos | Locales (WOFF2 propios y SVG); sin Google Fonts ni Font Awesome por CDN. |
 | `@layer` | Se introduce en una etapa propia (1b), separada de la división de archivos (1a). |
-| Alojamiento | Migración de GitHub Pages a Cloudflare (Workers con recursos estáticos). |
+| Alojamiento | Se publica la v3 en GitHub Pages (9a). La migración a Cloudflare (6) se pospone hasta después de publicar. |
 | Privacidad | Página de política de privacidad y aviso junto al formulario (Ley 29733). |
 | Libro de reclamaciones | Worker + D1 con numeración correlativa; constancia descargable/imprimible **y** copia al correo del consumidor (lo exige el reglamento vigente). |
 
@@ -45,7 +56,10 @@ fuera de git) revisada por Claude Code.
 - URL canónica, Open Graph y metadatos de X (`index.html`, `<head>`).
 - IDs y clases que usan HTML, CSS y JS a la vez.
 - Los seis IDs de proyectos de `js/proyectos-data.js`.
-- Rutas del CV, favicon y `images/social-preview.jpg`.
+- Rutas del CV y de `images/social-preview.jpg` (sus URL absolutas llevan
+  `?v=N` desde la 3b.5).
+- Favicon (enmendado en la 3b.5 con aprobación de Ángel): `favicon.ico`,
+  `images/marca/favicon.svg` e `images/marca/apple-touch-icon.png`.
 - Rutas relativas; nada de rutas absolutas con `/` inicial.
 
 ---
@@ -68,6 +82,16 @@ En tema claro y oscuro, a 375, 768, 1024 y 1280 px:
 
 Cada etapa se delega a Codex con su objetivo, archivos y criterio de
 terminado. Una etapa = un commit.
+
+### Orden de trabajo (desde el 30-11-2026)
+
+| Bloque | Etapas |
+|---|---|
+| Completadas | 0, 1a, 1b, 2a, 2b, 3 (3.1–3.4); 3b.1–3b.4.2 en el repositorio de identidad |
+| **Prioritario** | 3b.5 → 4.1 → 4.2 → 4.3 → 5 → 9a (publicación) |
+| Posterior | 3b.4.3, 3b.4.4, 3b.4.5 (identidad), 6, 7, 8, 9b |
+
+Las etapas del bloque posterior quedan **postergadas, no canceladas**.
 
 ### Etapa 0 — Arreglo del formulario en `main`
 **Rama:** `arreglo-formulario` (desde `main`). Excepción autorizada por Ángel.
@@ -666,24 +690,88 @@ cambios en todo el bloque.
 - **Decisiones de Ángel:** selección del concepto y aprobación del diseño.
 - **Restricción:** ningún logo se integra en el portafolio hasta que Ángel
   apruebe la propuesta visual definitiva.
+- **Ejecución:** se desarrolló en el repositorio independiente
+  `~/Proyectos/geoavila-identidad/` (brief propio y uso parcial de la skill
+  `logo-design`). Cerradas allí 3b.1–3b.4.2 (concepto, geometría, paleta,
+  composiciones y recursos digitales). Postergadas hasta publicar: 3b.4.3
+  (redes y sistema gráfico), 3b.4.4 (manual) y 3b.4.5 (paquete final).
 
-### Etapa 4 — Perfiles, servicios y jerarquía de CTA
-- **Objetivo:** dos perfiles con hero, proyectos destacados y servicios
-  propios, y un CTA principal con más presencia visual.
-- **Archivos:** `index.html`, `js/datos/perfiles.js`, `js/ui/perfil.js`,
-  `css/secciones/servicios.css`, CSS de botones.
-- **Modelo:** objeto por perfil con `hero`, `proyectosDestacados` (IDs
-  ordenados) y `servicios`. Sin duplicar proyectos.
-- **Jerarquía de CTA:** el sitio se siente demasiado sobrio. Un CTA
-  principal claramente diferenciado y un sistema que distinga botón
-  primario y secundario por forma, peso y relleno (no solo color), sin
-  comprometer la accesibilidad (AA) ni la identidad de GEOAVILA.
-- **Revisar aquí:** el borde de 1 px (`--color-accent`) del botón «Enviar
-  mensaje», conservado en la 2a.
-- **Requiere de Ángel:** textos del hero y servicios de cada perfil.
-- **Terminado cuando:** `?perfil=` funciona, la elección se recuerda, es
-  independiente del tema, el cambio se anuncia de forma accesible y la
-  jerarquía de CTA está aprobada por Ángel.
+#### 3b.5 — Integración de la identidad en el portafolio
+- **Objetivo:** integrar los recursos aprobados de `06-entregables/` sin
+  rediseñar la marca: logo en cabecera y pie, favicons y una imagen Open
+  Graph sencilla con la composición oficial.
+- **Fuera de alcance:** fondos y tokens funcionales (se evalúan en la 4.1),
+  textos y título profesional, símbolo independiente.
+- **Terminado cuando:** trazados idénticos a los SVG oficiales, colores por
+  tema correctos, sin desbordamientos de 320 a 1280 px, favicons servidos,
+  imagen Open Graph de 1200×630 y < 300 KB, sin regresiones.
+
+### Etapa 4 — Posicionamiento, servicios y proyectos
+
+> Sustituye a la etapa 4 original («Perfiles, servicios y jerarquía de CTA»),
+> reorganizada el 30-11-2026. El selector de perfiles queda descartado.
+
+#### 4.1 — Rediseño visual, posicionamiento profesional y CTA
+- **Objetivo:** un único posicionamiento profesional que integre la
+  experiencia GIS y el desarrollo.
+- **Por decidir:** título profesional entre «Especialista GIS»,
+  «Desarrollador GIS» y «Especialista y desarrollador GIS»; jerarquía de
+  CTA del hero entre «Ver proyectos», «Contactar» y «Descargar CV».
+- **Método:** evaluaciones breves e independientes con agentes (diseño
+  UX/UI, reclutamiento, posicionamiento comercial y accesibilidad),
+  contrastadas en una propuesta consolidada. Sin planes extensos ni diseños
+  completos por agente.
+- **Revisar también:** intensidad de las curvas de nivel, espaciados,
+  jerarquía tipográfica, aplicación de la identidad (incluidos los fondos
+  frente a la paleta oficial #121212 / #F2F4F3), sistema de botón primario
+  y secundario (forma, peso y relleno, no solo color; AA) y el borde de
+  1 px del botón «Enviar mensaje».
+- **Fuera de alcance:** selector de perfiles, `?perfil=`, persistencia de
+  perfil y contenidos duplicados.
+
+#### 4.2 — Servicios profesionales
+- **Objetivo:** sustituir Workflow por una sección de servicios.
+- **Categorías:** GIS móvil; Bases de datos espaciales; Automatización y
+  desarrollo GIS; Procesamiento y producción cartográfica; Desarrollo Web
+  GIS; Infraestructura y servidores GIS. Más una solución destacada de
+  Servicios GIS integrales (Open Source, Esri o híbrida según el caso).
+- **Diseño:** tres columnas en escritorio; dos en móvil por decisión de
+  diseño; una solo si no cabe de forma legible. Evaluar tarjetas compactas
+  (icono, título y acción) que dejen ver los seis servicios, y si es viable la
+  solución integral, en una pantalla móvil habitual, sin forzar alturas ni
+  sacrificar legibilidad, accesibilidad o áreas de interacción.
+- **Arquitectura:** catálogo centralizado; un único `<dialog>` nativo
+  reutilizable para el detalle; el CTA de cada servicio abre el formulario
+  de contacto con el asunto correspondiente. Sin otro carrusel.
+- **Incluye:** bloque compacto «Cómo trabajo» (diagnóstico, propuesta,
+  implementación, entrega y acompañamiento).
+
+#### 4.3 — Proyectos, contenido profesional y CV
+- **Objetivo:** distinguir al menos dos tipos de proyecto sin forzar un
+  mismo esquema: A) infraestructura GIS; B) desarrollo web y aplicaciones
+  GIS.
+- **Por evaluar:** catálogo con categorías y filtros, dos grupos en una
+  misma sección (preferencia inicial: una sola sección) u otra distribución
+  con ventajas claras; comportamiento responsive, exploración y claridad.
+- **Arquitectura:** reutilizar datos, carrusel y diálogo actuales; sin
+  duplicar sistemas ni refactorizar por completo sin justificarlo.
+- **Campos A:** empresa y cliente, periodo y responsabilidades, metodología
+  y resultados, fotografías, tecnologías, mapa cuando corresponda.
+- **Campos B:** problema y solución, alcance y funcionalidades, arquitectura
+  no confidencial, tecnologías, capturas o galería, repositorio público
+  autorizado, demostración o enlace.
+- **Reglas:** campos y componentes opcionales; solo se muestran con datos
+  válidos y autorizados. Mapa opcional: sin mapa no se descarga Leaflet.
+- **Proyectos nuevos** (información definitiva con Ángel):
+  - *Doctor del Agua* (Web GIS): acuerdo de privacidad; sin repositorio ni
+    código; revisar capturas y textos para no divulgar información
+    confidencial.
+  - *NaviFiber* (desarrollo web): repositorio publicable; caso de estudio
+    con tecnologías, arquitectura, capturas y enlaces autorizados; no
+    presentar funciones pendientes como terminadas.
+- **Se conservan** los proyectos profesionales actuales; la captura de
+  `drenaje-tumbes` sigue pendiente de sustitución. Incluye la actualización
+  del CV.
 
 ### Etapa 5 — Política de privacidad
 - **Objetivo:** informar el tratamiento de datos del formulario (Ley 29733 y
@@ -695,7 +783,7 @@ cambios en todo el bloque.
 - **Requiere de Ángel:** validar el texto, idealmente con asesoría local.
 - **Terminado cuando:** la página está enlazada desde el formulario y el pie.
 
-### Etapa 6 — Migración a Cloudflare
+### Etapa 6 — Migración a Cloudflare (postergada)
 - **Objetivo:** servir el sitio desde Cloudflare (Workers con recursos
   estáticos) en el mismo dominio.
 - **Archivos:** `wrangler.jsonc` y configuración de despliegue; `CNAME` se
@@ -707,7 +795,8 @@ cambios en todo el bloque.
 - **Terminado cuando:** el dominio carga desde Cloudflare, la vista previa de
   WhatsApp y Open Graph sigue funcionando y GitHub Pages queda desactivado.
 
-### Etapa 7 — Libro de reclamaciones virtual
+### Etapa 7 — Libro de reclamaciones virtual (postergada)
+- **Antes de ejecutarla:** verificar las obligaciones aplicables.
 - **Objetivo:** libro virtual conforme a la normativa de Indecopi.
 - **Archivos:** `libro-reclamaciones.html`, `js/ui/libro.js`, Worker y
   esquema D1, enlace en el pie.
@@ -721,7 +810,7 @@ cambios en todo el bloque.
 - **Terminado cuando:** un reclamo de prueba recibe número, constancia y
   correo, y queda registrado en D1.
 
-### Etapa 8 — Mapas por proyecto
+### Etapa 8 — Mapas por proyecto con GeoJSON y COG (postergada)
 - **Objetivo:** varias capas GeoJSON y ortofotos COG por proyecto.
 - **Archivos:** `js/datos/proyectos.js` (lista de fuentes con tipo, URL y
   estilo), `js/mapas/`, Worker o R2 para los datos.
@@ -737,16 +826,23 @@ cambios en todo el bloque.
   insertar datos no confiables como HTML. Detectado en la 2b, no se
   corrige ahí.
 
-### Etapa 9 — Revisión final
-- **Objetivo:** semántica HTML, accesibilidad con lector de pantalla, README
-  actualizado (URL, estructura, despliegue).
-- **Terminado cuando:** revisión completa sin hallazgos altos pendientes.
+### Etapa 9a — Validación y publicación en GitHub Pages
+- **Objetivo:** validar la v3 (semántica, accesibilidad, enlaces, metadatos,
+  vista previa social, formulario) y publicarla en GitHub Pages con el
+  dominio actual; README actualizado.
+- **Requiere de Ángel:** autorización de merge a `main` y push.
+- **Terminado cuando:** el dominio sirve la v3 sin hallazgos altos.
+
+### Etapa 9b — Auditoría definitiva (postergada)
+- **Objetivo:** auditoría completa tras las etapas posteriores (6, 7, 8 e
+  identidad pendiente), con lector de pantalla.
 
 ---
 
 ## Pendientes y preguntas abiertas
 
-- Textos de perfiles y servicios (etapa 4).
+- Título profesional y jerarquía de CTA (etapa 4.1).
+- Textos de servicios (etapa 4.2) y de Doctor del Agua y NaviFiber (4.3).
 - Validación legal de privacidad y libro de reclamaciones (etapas 5 y 7).
 - Servicio de correo para el libro (etapa 7).
 - Lectura de COG: teselas en Worker o en navegador (etapa 8).
@@ -762,8 +858,9 @@ cambios en todo el bloque.
 ### Pendientes de diseño (fuera de la etapa 2a)
 
 1. **Jerarquía del CTA principal** y **botón primario/secundario:**
-   registrados en la etapa 4.
-2. **Logo GEOAVILA y sus variantes:** registrado como etapa 3b.
+   registrados en la etapa 4.1.
+2. **Logo GEOAVILA y sus variantes:** resuelto en el repositorio de
+   identidad; integración en la 3b.5.
 
 ---
 
@@ -774,16 +871,22 @@ cambios en todo el bloque.
 | 0 | Completada | 2026-11-29 | e91a6d6 | Alias de FormSubmit, envío con `fetch`, campo trampa. Probado en local y en el dominio. |
 | 1a | Completada | 2026-11-29 | 0858628 | Codex: módulos y CSS por secciones. Claude: corrigió `projectsList` sin declarar en `dialogo-proyecto.js` y devolvió `.site-logo` (escritorio) a `css/responsive.css`. Verificado con capturas, estilos calculados e interacción. |
 | 1b | Completada | 2026-11-29 | bf44b00 | Codex: capas, Leaflet en `css/vendor/`, logo del pie explícito, JS reindentado. Claude: reubicó la declaración `@layer` bajo «Estilos». Estilos calculados iguales en 20 estados (incl. diálogo con mapa y menú). |
-| 2a | Completada | 2026-11-29 | (commit de cierre de la 2a) | Codex: tokens, script inicial, `tema.js`. Claude: anillo de foco C40 para Leaflet y `applyTheme` reutilizado al iniciar. Contraste 0 fallos, tema 8/8. |
-| 2b | Completada | 2026-11-29 | (commit de cierre de la 2b) | Codex: implementación completa dentro de los archivos permitidos. Claude: sin correcciones de código. 9/9 + 6/6 mapas + regresión limpia. |
-| 3.1 | Completada | 2026-11-29 | (commit de cierre de la 3.1) | Codex: script, 19 variantes, srcset compartido. Claude: respaldo, borrado de originales, `--origen`/`--solo` y documentación del script. |
-| 3.2 | Completada | 2026-11-29 | (commit de cierre de la 3.2) | Codex: fuentes, 14 @font-face, 7 SVG, licencias. Claude: descargas verificadas, subconjuntos latin-ext/vietnamese para equivalencia exacta, medición que descarta preload. Sin correcciones de código. |
-| 3.3 | Completada | 2026-11-29 | (commit de cierre de la 3.3) | Codex: cargador y estados. Claude: revirtió cambio de texto no pedido; corrección de raíz del cierre del diálogo. |
-| 3.4 | Completada | 2026-11-29 | (commit de cierre de la 3.4) | Ejecutado por Claude (excepción autorizada): precisión 2 sin `mergePaths`, −56 %, sin cambios visibles. |
-| 3b | Pendiente | | | |
-| 4 | Pendiente | | | |
+| 2a | Completada | 2026-11-29 | 2c826fe | Codex: tokens, script inicial, `tema.js`. Claude: anillo de foco C40 para Leaflet y `applyTheme` reutilizado al iniciar. Contraste 0 fallos, tema 8/8. |
+| 2b | Completada | 2026-11-29 | 7c9a561 | Codex: implementación completa dentro de los archivos permitidos. Claude: sin correcciones de código. 9/9 + 6/6 mapas + regresión limpia. |
+| 3.1 | Completada | 2026-11-29 | ca9687e | Codex: script, 19 variantes, srcset compartido. Claude: respaldo, borrado de originales, `--origen`/`--solo` y documentación del script. |
+| 3.2 | Completada | 2026-11-29 | d61e6c9 | Codex: fuentes, 14 @font-face, 7 SVG, licencias. Claude: descargas verificadas, subconjuntos latin-ext/vietnamese para equivalencia exacta, medición que descarta preload. Sin correcciones de código. |
+| 3.3 | Completada | 2026-11-29 | 8f13283 | Codex: cargador y estados. Claude: revirtió cambio de texto no pedido; corrección de raíz del cierre del diálogo. |
+| 3.4 | Completada | 2026-11-29 | 261968d | Ejecutado por Claude (excepción autorizada): precisión 2 sin `mergePaths`, −56 %, sin cambios visibles. |
+| 3b.1–3b.4.2 | Completadas | 2026-11-30 | (repositorio `geoavila-identidad`) | Identidad aprobada por Ángel con revisión de ChatGPT; ver el `PLAN.md` de ese repositorio. |
+| Reorganización | Aprobada | 2026-11-30 | — | Prioridad a publicar: 3b.5, 4.1, 4.2, 4.3, 5, 9a. Postergadas (no canceladas): 3b.4.3–3b.4.5, 6, 7, 8, 9b. Perfiles descartados. |
+| 3b.5 | Pendiente | | | |
+| 4.1 | Pendiente | | | |
+| 4.2 | Pendiente | | | |
+| 4.3 | Pendiente | | | |
 | 5 | Pendiente | | | |
-| 6 | Pendiente | | | |
-| 7 | Pendiente | | | |
-| 8 | Pendiente | | | |
-| 9 | Pendiente | | | |
+| 9a | Pendiente | | | |
+| 3b.4.3–3b.4.5 | Postergadas | | | En el repositorio de identidad. |
+| 6 | Postergada | | | |
+| 7 | Postergada | | | |
+| 8 | Postergada | | | |
+| 9b | Postergada | | | |
