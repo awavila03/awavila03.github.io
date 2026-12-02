@@ -142,7 +142,8 @@
     <link rel="stylesheet" href="css/componentes/encabezado.css">
     <link rel="stylesheet" href="css/secciones/hero.css">
     <link rel="stylesheet" href="css/secciones/sobre-mi.css">
-    <link rel="stylesheet" href="css/secciones/flujo-trabajo.css">
+    <link rel="stylesheet" href="css/secciones/servicios.css">
+    <link rel="stylesheet" href="css/componentes/dialogo-servicio.css">
     <link rel="stylesheet" href="css/secciones/proyectos.css">
     <link rel="stylesheet" href="css/componentes/dialogo-proyecto.css">
     <link rel="stylesheet" href="css/secciones/contacto.css">
@@ -274,7 +275,7 @@
                 <ul class="navigation-list">
                     <li><a class="navigation-link" href="#inicio">Inicio</a></li>
                     <li><a class="navigation-link" href="#sobre-mi">Sobre mí</a></li>
-                    <li><a class="navigation-link" href="#workflow">Workflow</a></li>
+                    <li><a class="navigation-link" href="#servicios">Servicios</a></li>
                     <li><a class="navigation-link" href="#projects">Proyectos</a></li>
                     <li><a class="navigation-link" href="#contact">Contacto</a></li>
                 </ul>
@@ -459,112 +460,45 @@
             </div>
         </section>
 
-        <!-- Flujo de trabajo GIS -->
-        <section
-            id="workflow"
-            class="workflow-section"
-            aria-labelledby="titulo-flujo-trabajo"
-        >
+        <!-- Servicios profesionales -->
+        <section id="servicios" class="servicios-section" aria-labelledby="titulo-servicios">
             <div class="contenedor-seccion">
-
-                <!-- Encabezado de sección -->
                 <header class="encabezado-seccion">
-                    <h2 class="titulo-seccion" id="titulo-flujo-trabajo">
-                        Flujo de trabajo GIS
-                    </h2>
-
-                    <p class="descripcion-seccion">
-                        Trabajo el GIS como un proceso completo: preparo el levantamiento, organizo y reviso los datos, automatizo tareas y genero productos técnicos o servicios web.
-                    </p>
+                    <h2 class="titulo-seccion" id="titulo-servicios">Servicios</h2>
+                    <p class="descripcion-seccion">Servicios de implementación, automatización y desarrollo de sistemas de información geográfica.</p>
                 </header>
 
-                <!-- Flujo profesional -->
-                <ol class="flujo-trabajo">
-
-                    <li class="etapa-enfoque">
-                        <span class="etapa-numero" aria-hidden="true">01</span>
-
-                        <div class="etapa-contenido">
-                            <h3>Captura en campo</h3>
-
-                            <p>
-                                Preparo los proyectos y formularios que utilizará el equipo para registrar ubicaciones, datos y fotografías, incluso en zonas sin conexión.
-                            </p>
-
-                            <p class="etapa-tecnologias">
-                                QField · Mergin Maps · Survey123 · Field Maps
-                            </p>
-                        </div>
-                    </li>
-
-                    <li class="etapa-enfoque">
-                        <span class="etapa-numero" aria-hidden="true">02</span>
-
-                        <div class="etapa-contenido">
-                            <h3>Gestión de datos espaciales</h3>
-
-                            <p>
-                                Organizo la información en una base común para que campo y oficina trabajen con datos actualizados y correctamente relacionados.
-                            </p>
-
-                            <p class="etapa-tecnologias">
-                                PostgreSQL/Postgis · GeoPackage · Geodatabase
-                            </p>
-                        </div>
-                    </li>
-
-                    <li class="etapa-enfoque">
-                        <span class="etapa-numero" aria-hidden="true">03</span>
-
-                        <div class="etapa-contenido">
-                            <h3>Procesamiento y control</h3>
-
-                            <p>
-                                Reviso geometrías, atributos y fotografías, corrijo errores y dejo la información lista para el análisis y los entregables.
-                            </p>
-
-                            <p class="etapa-tecnologias">
-                                QGIS · ArcGIS Pro · SQL
-                            </p>
-                        </div>
-                    </li>
-
-                    <li class="etapa-enfoque">
-                        <span class="etapa-numero" aria-hidden="true">04</span>
-
-                        <div class="etapa-contenido">
-                            <h3>Automatización</h3>
-
-                            <p>
-                                Automatizo tareas repetitivas mediante scripts en Python, complementos de QGIS, herramientas para ArcGIS Pro y consultas SQL, reduciendo tiempos y manteniendo resultados consistentes.
-                            </p>
-
-                            <p class="etapa-tecnologias">
-                                Python · PyQGIS · ArcPy · SQL
-                            </p>
-                        </div>
-                    </li>
-
-                    <li class="etapa-enfoque">
-                        <span class="etapa-numero" aria-hidden="true">05</span>
-
-                        <div class="etapa-contenido">
-                            <h3>Productos y publicación</h3>
-
-                            <p>
-                                Convierto la información procesada en mapas, planos, reportes y servicios web que puedan consultarse y compartirse.
-                            </p>
-
-                            <p class="etapa-tecnologias">
-                                QGIS · GeoServer · Leaflet · ArcGIS Pro · ArcGIS Online
-                            </p>
-                        </div>
-                    </li>
-
-                </ol>
-
+                <ul class="servicios-lista"></ul>
             </div>
         </section>
+
+        <!-- Detalle del servicio -->
+        <dialog class="service-dialog" id="service-dialog" aria-labelledby="service-dialog-title">
+            <div class="service-dialog-panel">
+                <header class="service-dialog-header">
+                    <span class="service-dialog-icon"></span>
+                    <h2 id="service-dialog-title"></h2>
+                    <button class="service-dialog-close" type="button" aria-label="Cerrar">×</button>
+                </header>
+                <div class="service-dialog-body">
+                    <p id="service-dialog-summary"></p>
+                    <h3>Alcance</h3>
+                    <ul id="service-dialog-scope"></ul>
+                    <h3 id="service-dialog-technologies-title">Tecnologías</h3>
+                    <ul class="service-dialog-tags" id="service-dialog-technologies"></ul>
+                    <div class="service-dialog-process" hidden>
+                        <h3 id="service-dialog-process-title">Cómo trabajo</h3>
+                        <div class="etapas-trabajo" role="group" aria-labelledby="service-dialog-process-title"></div>
+                        <div class="etapa-anuncio" aria-live="polite">
+                            <p class="etapa-panel" id="etapa-panel" hidden></p>
+                        </div>
+                    </div>
+                </div>
+                <footer class="service-dialog-footer">
+                    <a class="button button-primary service-dialog-cta" href="#contact">Solicitar este servicio</a>
+                </footer>
+            </div>
+        </dialog>
 
         <!-- Proyectos seleccionados -->
         <section
@@ -865,13 +799,18 @@
                     <div class="contact-field">
                         <label for="contact-subject">Asunto</label>
 
-                        <input
-                            id="contact-subject"
-                            name="subject"
-                            type="text"
-                            placeholder="¿En qué puedo ayudarte?"
-                            required
-                        >
+                        <select id="contact-subject" name="subject" required>
+                            <option value="" selected>Selecciona un asunto</option>
+                            <option value="GIS móvil">GIS móvil</option>
+                            <option value="Bases de datos espaciales">Bases de datos espaciales</option>
+                            <option value="Automatización GIS">Automatización GIS</option>
+                            <option value="Producción cartográfica">Producción cartográfica</option>
+                            <option value="Desarrollo Web GIS">Desarrollo Web GIS</option>
+                            <option value="Servidores GIS">Servidores GIS</option>
+                            <option value="Soluciones GIS integrales">Soluciones GIS integrales</option>
+                            <option value="Oportunidad laboral">Oportunidad laboral</option>
+                            <option value="Otro asunto">Otro asunto</option>
+                        </select>
                     </div>
 
                     <div class="contact-field">
@@ -885,6 +824,8 @@
                             required
                         ></textarea>
                     </div>
+
+                    <p class="visually-hidden" id="service-subject-announcement" aria-live="polite"></p>
 
                     <button class="contact-submit" type="submit">
                         <span>Enviar mensaje</span>

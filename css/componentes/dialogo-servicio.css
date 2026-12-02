@@ -1,0 +1,246 @@
+@layer componentes {
+/* Diálogo de servicio: cabecera y acción permanecen visibles. */
+
+.service-dialog {
+    width: min(36rem, calc(100% - 2rem));
+    max-width: none;
+    max-height: min(85dvh, 40rem);
+    margin: auto;
+    padding: 0;
+    overflow: hidden;
+    color: var(--color-text);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-large);
+    box-shadow: 0 1.5rem 4rem rgba(0, 0, 0, 0.35);
+}
+
+.service-dialog::backdrop {
+    background: rgba(5, 15, 13, 0.78);
+    backdrop-filter: blur(0.25rem);
+}
+
+.service-dialog[open] {
+    animation: service-dialog-enter 180ms ease-out;
+}
+
+.service-dialog-panel {
+    display: flex;
+    flex-direction: column;
+    max-height: min(85dvh, 40rem);
+}
+
+.service-dialog-header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex: none;
+    padding: 1rem 1.25rem;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.service-dialog-header h2 {
+    flex: 1;
+    min-width: 0;
+    color: var(--color-heading);
+    font-family: var(--font-body);
+    font-size: 1.15rem;
+    font-weight: 600;
+}
+
+.service-dialog-close {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    color: var(--color-text);
+    background: var(--color-surface-alt);
+    border: 1px solid var(--color-border);
+    border-radius: 50%;
+    font-size: 1.5rem;
+    line-height: 1;
+}
+
+.service-dialog-close:hover {
+    border-color: var(--color-accent);
+}
+
+.service-dialog-close:focus-visible,
+.service-dialog-cta:focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+}
+
+.service-dialog-body {
+    min-height: 0;
+    flex: 1 1 auto;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 1.25rem;
+}
+
+.service-dialog-body > p {
+    line-height: 1.55;
+}
+
+.service-dialog-body h3 {
+    margin: 1.25rem 0 0.5rem;
+    color: var(--color-heading);
+    font-family: var(--font-body);
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+#service-dialog-scope {
+    list-style: disc;
+    padding-left: 1.3rem;
+    line-height: 1.6;
+}
+
+#service-dialog-scope li + li {
+    margin-top: 0.3rem;
+}
+
+.service-dialog-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+}
+
+.service-dialog-tags li {
+    padding: 0.3rem 0.6rem;
+    color: var(--color-text);
+    background: var(--color-surface-alt);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-small);
+    font-size: 0.8rem;
+}
+
+/* Etapas de trabajo de la solución integral. */
+
+.etapas-trabajo {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 0.4rem;
+}
+
+.etapa-boton {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.3rem;
+    min-height: 44px;
+    padding: 0.5rem 0.2rem;
+    color: var(--color-text);
+    background: var(--color-surface-alt);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-small);
+    cursor: pointer;
+    font-size: 0.75rem;
+    line-height: 1.2;
+}
+
+.etapa-boton:hover {
+    border-color: var(--color-accent);
+}
+
+.etapa-boton:focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+}
+
+.etapa-boton[aria-pressed="true"] {
+    padding: calc(0.5rem - 1px) calc(0.2rem - 1px);
+    background: color-mix(in srgb, var(--color-accent) 12%, transparent);
+    border: 2px solid var(--color-accent);
+}
+
+.etapa-boton[aria-pressed="true"] .etapa-titulo {
+    font-weight: 700;
+}
+
+.icono-etapa {
+    width: 1.25rem;
+    height: 1.25rem;
+    flex: none;
+    fill: currentColor;
+}
+
+.etapa-boton[aria-pressed="true"] .icono-etapa {
+    color: var(--color-accent);
+}
+
+.etapa-panel {
+    min-height: 4.125rem;
+    margin-top: 0.75rem;
+    padding: 0.75rem 0.9rem;
+    color: var(--color-text);
+    background: var(--color-surface-alt);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-small);
+    font-size: 0.85rem;
+    line-height: 1.45;
+}
+
+.etapa-panel[hidden] {
+    display: none;
+}
+
+.service-dialog-footer {
+    flex: none;
+    padding: 0.85rem 1.25rem;
+    border-top: 1px solid var(--color-border);
+}
+
+.service-dialog-cta {
+    display: flex;
+    width: 100%;
+    min-height: 44px;
+}
+
+@keyframes service-dialog-enter {
+    from {
+        opacity: 0;
+        transform: translateY(0.75rem);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 767px) {
+    .etapas-trabajo {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .service-dialog {
+        width: 100%;
+        max-width: 100%;
+        max-height: 85dvh;
+        margin: auto 0 0;
+        border-radius: var(--radius-large) var(--radius-large) 0 0;
+    }
+
+    .service-dialog-panel {
+        max-height: 85dvh;
+        padding-bottom: env(safe-area-inset-bottom);
+    }
+}
+
+@media (max-width: 359px) {
+    .etapas-trabajo {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .service-dialog[open] {
+        animation: none;
+    }
+}
+}

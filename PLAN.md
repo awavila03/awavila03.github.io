@@ -89,8 +89,8 @@ terminado. Una etapa = un commit.
 
 | Bloque | Etapas |
 |---|---|
-| Completadas | 0, 1a, 1b, 2a, 2b, 3 (3.1–3.4); 3b.1–3b.4.2 en el repositorio de identidad; 3b.5; 4.1 |
-| **Prioritario** | 4.2 → 4.3 → 5 → 9a (publicación) |
+| Completadas | 0, 1a, 1b, 2a, 2b, 3 (3.1–3.4); 3b.1–3b.4.2 en el repositorio de identidad; 3b.5; 4.1; 4.2 |
+| **Prioritario** | 4.3 → 5 → 9a (publicación) |
 | Posterior | 3b.4.3, 3b.4.4, 3b.4.5 (identidad), 6, 7, 8, 9b |
 
 Las etapas del bloque posterior quedan **postergadas, no canceladas**.
@@ -819,8 +819,78 @@ cambios en todo el bloque.
   de contacto con el asunto correspondiente. Sin otro carrusel.
 - **Formulario:** añadir el asunto «Oportunidad laboral» (canal para
   empleadores sin selector de perfiles; hallazgo de la 4.1).
-- **Incluye:** bloque compacto «Cómo trabajo» (diagnóstico, propuesta,
-  implementación, entrega y acompañamiento).
+- **Incluye:** «Cómo trabajo» (diagnóstico, propuesta, implementación,
+  entrega y acompañamiento), dentro del diálogo de la solución integral.
+- **Decisiones definitivas (01-12-2026):**
+  - Seis categorías originales y «Servicios GIS integrales» destacada **al
+    final**. Tecnologías del catálogo con React, Astro, ArcPy y GDAL; en
+    Desarrollo Web GIS también HTML, CSS y FastAPI.
+  - Tarjetas (ajuste definitivo): icono a la izquierda del título en todos
+    los anchos (tres columnas en escritorio, dos por debajo de 1024 px);
+    por debajo de 360 px, composición centrada (icono, título y acción)
+    porque la columna de texto no admite «Procesamiento» o
+    «Infraestructura». En móvil, altura igual por fila y acción alineada
+    abajo; altura según contenido, sin alturas fijas.
+  - Nombres definitivos (sustituyen a los de «Categorías»): GIS móvil;
+    Bases de datos espaciales; Automatización GIS; Producción cartográfica;
+    Desarrollo Web GIS; Servidores GIS; Soluciones GIS integrales. Se
+    conservan los identificadores internos, los alcances y las tecnologías;
+    los asuntos del formulario usan los mismos nombres. Descripción de la
+    sección: «Servicios de implementación, automatización y desarrollo de
+    sistemas de información geográfica.»
+  - Escritorio (ajuste definitivo): cada tarjeta muestra icono y título,
+    una descripción breve (`descripcionCorta` en el catálogo, distinta del
+    `resumen` del diálogo) y la acción abajo; alturas iguales por fila,
+    separación de ~18 px y relleno de ~22 px. La integral conserva una
+    jerarquía superior (más relleno, icono y título mayores). En móvil la
+    descripción breve no se muestra.
+  - La sección ocupa al menos la altura visible menos la cabecera
+    (`calc(100dvh - var(--header-height))`, mismo patrón que Sobre mí y
+    Proyectos), con el contenido centrado verticalmente; crece si no cabe. Acción de apertura: pastilla sutil «Ver detalle» («Ver
+    solución» en la integral), fondo de acento al 12 % (16 % en hover y
+    foco), sin flecha, decorativa (`aria-hidden`); el único control es el
+    botón del título, estirado a toda la tarjeta. Clase genérica
+    `.accion-detalle`.
+  - «Cómo trabajo» no es un bloque de la página: sus cinco pasos se muestran
+    solo en el diálogo de «Soluciones GIS integrales».
+  - Escritorio: tres columnas y diálogo centrado y compacto. Móvil: dos
+    columnas y *bottom sheet* (desplazamiento interno, botón de cierre y CTA
+    de contacto siempre visibles; sin gestos de arrastre, librerías ni
+    animaciones complejas). Un único `<dialog>`, un único catálogo
+    (`js/datos/servicios.js`) y un único controlador; la presentación se
+    adapta con CSS. Alternativas de reserva, por orden (no se implementan):
+    acordeón compacto, modal a pantalla completa, detalle expandible.
+  - El diálogo de proyectos queda intacto (sin módulo común).
+  - El asunto del formulario pasa a `<select>`: los seis servicios,
+    «Servicios GIS integrales», «Oportunidad laboral» y «Otro asunto». El CTA
+    del servicio lo preselecciona, lleva al formulario y enfoca «Mensaje».
+  - Iconos de Font Awesome Free 6.1.2 (misma licencia que los de redes) en
+    un sprite local `images/iconos/servicios.svg`.
+  - Verificación acotada: funcional, responsive y accesibilidad de lo
+    cambiado; servicios sin efecto en proyectos ni carga de Leaflet; cuatro
+    láminas (sección y diálogo, escritorio y móvil, ambos temas).
+- **Ajustes finales (02-12-2026, aprobados por Ángel):**
+  - Textos definitivos de los siete diálogos (descripción, alcance y
+    tecnologías), copiados literalmente; tarjetas sin cambios. En el
+    diálogo integral el encabezado «Tecnologías» pasa a «Enfoque
+    tecnológico» (campo opcional `encabezadoTecnologias` del catálogo).
+  - «Cómo trabajo» como selector compacto: cinco botones con icono y título
+    (`aria-pressed`, grupo etiquetado) y un panel compartido con
+    `min-height` de dos líneas que crece si hace falta. Sin mensaje
+    inicial: el panel solo existe visualmente con una etapa activa (oculto
+    con `hidden`, sin espacio ni fondo); el anuncio lo hace un contenedor
+    `aria-live` siempre presente. Sin etapa activa al abrir; pulsar la
+    activa la desactiva y oculta el panel. Estado activo con borde
+    de 2 px, fondo de acento, título en negrita e icono de acento; foco
+    visible independiente. Cinco columnas desde 768 px, tres en móvil y dos
+    por debajo de 360 px (con tres, «Implementación» se corta a 320 px); sin
+    reducir la tipografía.
+  - Iconos de etapa en el mismo sprite (Font Awesome Free 6.1.2):
+    magnifying-glass, clipboard, gear, box-open (Entrega; la variante con
+    verificación solo existe en Pro) y handshake.
+  - Foto del hero en móvil: recupera el tamaño de `main`,
+    `min(55vw, 210px)` (206 px a 375, 176 px a 320), que la 4.1 había
+    reducido a 150 px; tratamiento visual y escritorio sin cambios.
 
 #### 4.3 — Proyectos, contenido profesional y CV
 - **Objetivo:** distinguir al menos dos tipos de proyecto sin forzar un
@@ -838,6 +908,14 @@ cambios en todo el bloque.
   autorizado, demostración o enlace.
 - **Reglas:** campos y componentes opcionales; solo se muestran con datos
   válidos y autorizados. Mapa opcional: sin mapa no se descarga Leaflet.
+- **Criterio de redacción (desde la 4.2, para proyectos, CV y todo el
+  contenido profesional):** lenguaje humano, profesional y técnicamente
+  preciso; descripciones concretas de las actividades realizadas; sin
+  eslóganes, promesas exageradas ni fórmulas genéricas («de principio a
+  fin», «de la captura a la publicación» y similares).
+- **Patrón de apertura (desde la 4.2):** reutilizar en las tarjetas de
+  proyectos la pastilla `.accion-detalle` con un único control por tarjeta
+  (botón o enlace estirado), en lugar del actual «Ver caso →».
 - **Proyectos nuevos** (información definitiva con Ángel):
   - *Doctor del Agua* (Web GIS): acuerdo de privacidad; sin repositorio ni
     código; revisar capturas y textos para no divulgar información
@@ -928,6 +1006,11 @@ cambios en todo el bloque.
 - Imagen de `drenaje-tumbes` provisional (captura de 794 px): Ángel
   recuperará una del proyecto y se generarán sus variantes con
   `scripts/imagenes.py`. No bloquea ninguna etapa.
+- Observar en la validación final (9a): la prueba 8 de `teclado.mjs`
+  (`inert` del carrusel 50 ms después de «siguiente» con movimiento
+  reducido) falló una vez de forma intermitente en la 4.2; en 8 repeticiones
+  no se reprodujo, ni con servicios ni sin ellos, y el estado `inert` fue
+  siempre correcto. No se modifica el carrusel.
 - Herramientas de auditoría (`auditoria/herramientas/`, fuera de git): se
   conservan para las siguientes etapas; posibilidad de versionarlas más
   adelante en un repositorio privado (sin ampliar el alcance actual).
@@ -958,7 +1041,7 @@ cambios en todo el bloque.
 | Reorganización | Aprobada | 2026-11-30 | — | Prioridad a publicar: 3b.5, 4.1, 4.2, 4.3, 5, 9a. Postergadas (no canceladas): 3b.4.3–3b.4.5, 6, 7, 8, 9b. Perfiles descartados. |
 | 3b.5 | Completada | 2026-11-30 | «Integra la identidad visual de GEOAVILA en la cabecera, el pie, los favicons y la vista previa social» | Codex: logo en línea, tokens, favicons, script Open Graph. Claude: ruta relativa en el script, iteraciones de escala (240 → 220 → 200 px; Ángel fija 180 px, unificado en todos los anchos) y logotipo tipográfico monocromo en el pie (140 px). Verificado: colores por tema, 320–1280 px sin desbordamientos, nombre accesible, `forced-colors`, favicons por esquema del sistema y regresión idéntica fuera de cabecera y pie. |
 | 4.1 | Completada | 2026-12-01 | «Unifica el posicionamiento profesional, la jerarquía de CTA y la paleta oficial del sitio» | Codex: hero, metadatos, paleta, CTA, CV renombrado, redes y pie (tres entregas). Claude: decisiones en PLAN.md y verificación en navegador; sin correcciones de código. Ajustes de Ángel: cuatro redes en el hero y discretas en el pie, sin «Volver al inicio», CV en pestaña nueva. Verificado: 375 × 667 con nombre, propuesta y CTA visibles; contraste 0 fallos (texto y estados); tema 8/8, teclado 9/9, diálogo 8/8, Leaflet 10/10; CV servido y abierto en pestaña nueva. |
-| 4.2 | Pendiente | | | |
+| 4.2 | Completada | 2026-12-02 | «Sustituye Workflow por la sección de servicios con diálogo adaptable y asunto preseleccionado»; foto del hero aparte: «Recupera las dimensiones originales de la fotografía del hero en móvil» | Codex: catálogo, tarjetas, diálogo adaptable, select de asunto, selector «Cómo trabajo» y ajustes finales. Claude: sprite de iconos, CTA al campo del asunto, regla compartida `.descripcion-seccion`, altura del panel y verificación. Verificado: textos exactos de 7 tarjetas y 7 diálogos; preselección de los 7 asuntos; selector con ratón y teclado; 320–1280 en ambos temas sin desbordamiento; diálogo de proyectos 8/8; consola sin errores. |
 | 4.3 | Pendiente | | | |
 | 5 | Pendiente | | | |
 | 9a | Pendiente | | | |
