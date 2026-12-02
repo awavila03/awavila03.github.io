@@ -1,106 +1,76 @@
 # GEOAVILA | Portafolio profesional GIS
 
-Portafolio profesional de **Angel Williams Avila Arauco**, especialista GIS con experiencia en la gestión de información geoespacial para proyectos de infraestructura, principalmente en identificación y diagnóstico de interferencias.
+Portafolio profesional de **Angel Williams Avila Arauco**, especialista y desarrollador GIS.
 
-[Ver portafolio publicado](https://awavila03.github.io)
+[Ver portafolio publicado](https://portafolio.geoavila.work)
 
 ## Sobre el proyecto
 
-GEOAVILA es un sitio web estático desarrollado con HTML, CSS y JavaScript vanilla, y publicado mediante GitHub Pages.
+GEOAVILA es un sitio web estático desarrollado con HTML, CSS y JavaScript vanilla, sin frameworks ni proceso de build, y publicado mediante GitHub Pages con dominio propio.
 
-Esta segunda versión fue rediseñada para presentar la experiencia profesional de una forma más visual y narrativa. En lugar de funcionar como una extensión del currículum, el portafolio muestra cómo se han aplicado herramientas GIS para resolver retos reales de campo, gestionar información espacial y producir entregables técnicos.
+La versión 3 reorganiza el código en módulos, incorpora la identidad visual de GEOAVILA y presenta un único perfil profesional que integra la experiencia GIS en proyectos de infraestructura con el desarrollo de soluciones geoespaciales.
 
-El contenido se organiza en cinco secciones:
+El sitio se organiza en cinco secciones:
 
 - Inicio
 - Sobre mí
-- Workflow
-- Proyectos seleccionados
+- Servicios
+- Proyectos
 - Contacto
-
-Los proyectos se presentan como casos de estudio compactos, con información sobre el reto, mi aporte, la solución implementada, los resultados obtenidos y las tecnologías utilizadas.
 
 ## Características
 
-- **Diseño responsive:** adaptado para celulares, tablets, equipos de escritorio y pantallas grandes.
-- **Tema claro y oscuro:** permite cambiar la apariencia del sitio conservando la selección del usuario.
-- **Navegación adaptable:** utiliza un menú desplegable en dispositivos móviles y navegación horizontal en escritorio.
-- **Flujo de trabajo visual:** resume el proceso seguido desde la preparación de la información hasta la generación de productos GIS.
-- **Proyectos generados dinámicamente:** las tarjetas se construyen desde la información almacenada en `js/proyectos-data.js`.
-- **Ordenamiento cronológico:** los proyectos se organizan automáticamente según su fecha de finalización.
-- **Carrusel responsive:** muestra una tarjeta en móviles, dos en tablets, tres en escritorio y cuatro en pantallas grandes.
-- **Navegación por arrastre:** permite recorrer los proyectos utilizando el mouse o gestos táctiles.
-- **Controles del carrusel:** incluye botones de navegación e indicadores de posición.
-- **Casos de estudio:** cada proyecto dispone de una ventana narrativa con información técnica presentada de forma breve y comprensible.
-- **Ventana nativa de detalle:** utiliza el elemento HTML `<dialog>` y puede cerrarse mediante su botón, el fondo exterior o la tecla `Escape`.
-- **Mapas interactivos:** cada caso incorpora un mapa desarrollado con Leaflet para contextualizar geográficamente el proyecto.
-- **Tecnologías aplicadas:** las herramientas empleadas se muestran de manera independiente en cada caso.
-- **Formulario de contacto:** integrado con FormSubmit para recibir consultas desde el portafolio.
-- **Accesibilidad básica:** incluye etiquetas semánticas, estados de navegación, controles mediante teclado y textos alternativos.
-
-## Proyectos seleccionados
-
-La versión actual presenta seis casos de estudio:
-
-1. Defensa Ribereña del Río Rímac.
-2. Drenaje Pluvial de Tumbes y Corrales.
-3. Inventarios de interferencias en Huarmey, Salaverry y Virú.
-4. Inventario de interferencias en Casma.
-5. Diagnóstico de interferencias en la quebrada Cansas.
-6. Diagnóstico de interferencias en los ríos Chicama y Virú.
-
-La información de cada proyecto se administra de manera centralizada desde `js/proyectos-data.js`, lo que permite actualizar el contenido sin modificar la estructura HTML de las tarjetas o del diálogo.
+- **Diseño responsive** para celulares, tablets y escritorio.
+- **Tema claro y oscuro:** sigue la preferencia del sistema y recuerda la elección del usuario.
+- **Servicios:** siete servicios con un diálogo de detalle adaptable (centrado en escritorio y panel inferior en móvil); cada servicio puede preseleccionar el asunto del formulario de contacto.
+- **Proyectos:** casos de estudio generados desde un catálogo central, ordenados por fecha y presentados en un carrusel con arrastre, flechas e indicadores.
+- **Diálogo de caso de estudio** con `<dialog>` nativo, gestión de foco y mapa interactivo.
+- **Mapas con Leaflet**, que se cargan solo al abrir un proyecto.
+- **Formulario de contacto** integrado con FormSubmit.
+- **Rendimiento:** imágenes WebP responsivas, fuentes e iconos locales y ninguna petición a terceros en la carga inicial.
+- **Accesibilidad:** estructura semántica, navegación por teclado, foco visible, contraste WCAG AA y respeto a `prefers-reduced-motion`.
 
 ## Estructura del proyecto
 
 ```text
 ├── css/
-│   ├── leaflet.css          # Estilos locales de Leaflet
-│   ├── responsive.css       # Adaptaciones por tamaño de pantalla
-│   └── style.css            # Sistema visual y estilos base
-├── data/
-│   └── ...                  # Capas GeoJSON de los proyectos
-├── documentos/
-│   └── CV-Angel-Avila-GIS.pdf
-├── images/
-│   ├── Proyectos/           # Imágenes de los proyectos
-│   ├── layers.png           # Recursos gráficos de Leaflet
-│   ├── marker-icon.png
-│   ├── marker-shadow.png
-│   └── ...                  # Imágenes generales del sitio
+│   ├── tema.css, base.css, fuentes.css   # Tokens por tema, base y tipografías
+│   ├── componentes/                      # Cabecera, pie y diálogos
+│   ├── secciones/                        # Estilos por sección
+│   └── vendor/leaflet.css
 ├── js/
-│   ├── leaflet.js           # Librería Leaflet almacenada localmente
-│   ├── main.js              # Tema, navegación e interacciones generales
-│   ├── portafolio.js        # Carrusel, casos de estudio y mapas
-│   └── proyectos-data.js    # Contenido y configuración de los proyectos
-├── index.html               # Página principal
-└── README.md                # Documentación del proyecto
+│   ├── app.js                            # Punto de entrada (ES modules)
+│   ├── datos/                            # Catálogos de servicios y proyectos
+│   ├── ui/                               # Menú, tema, servicios, carrusel, diálogos y contacto
+│   ├── mapas/                            # Carga diferida de Leaflet y mapa de cada proyecto
+│   └── vendor/leaflet.js
+├── fonts/                                # Work Sans y Righteous (WOFF2)
+├── images/                               # Fotografía, marca, iconos, casos y vista previa social
+├── documentos/CV-Angel-Avila-GIS.pdf
+├── licencias/                            # Licencias de recursos de terceros
+├── scripts/                              # Utilidades de imágenes y vista previa social
+├── index.html
+└── CNAME
 ```
+
+Los contenidos de servicios y proyectos se editan en `js/datos/`, sin modificar la estructura HTML.
 
 ## Stack técnico
 
-- HTML5
-- CSS3
-- JavaScript vanilla
-- Leaflet
-- OpenStreetMap
+- HTML5, CSS3 (capas `@layer`) y JavaScript vanilla (ES modules)
+- Leaflet y OpenStreetMap
 - FormSubmit
-- Git y GitHub
-- GitHub Pages
+- Git, GitHub y GitHub Pages
 
-Leaflet y sus recursos gráficos se encuentran almacenados dentro del proyecto. OpenStreetMap se utiliza como proveedor del mapa base y requiere conexión a internet para cargar sus teselas.
+Leaflet, las fuentes y los iconos se sirven desde el propio repositorio; sus licencias están en [`licencias/`](licencias/README.md). OpenStreetMap proporciona el mapa base y requiere conexión para cargar sus teselas.
 
-## Próximas mejoras
+## Desarrollo
 
-- [ ] Exportar e incorporar las capas GeoJSON definitivas de cada proyecto.
-- [ ] Configurar los atributos y ventanas emergentes correspondientes a cada capa.
-- [ ] Vincular fotografías a los registros espaciales cuando la información disponible lo permita.
-- [ ] Ajustar la interacción del zoom de los mapas mediante `Ctrl` y la rueda del mouse.
-- [ ] Comprobar la extensión y visualización de cada proyecto en dispositivos móviles.
+El plan de trabajo, las decisiones y el registro de etapas están en [`PLAN.md`](PLAN.md); las reglas para agentes, en [`AGENTS.md`](AGENTS.md).
 
 ## Autor
 
-**Angel Williams Avila Arauco**  
-Especialista GIS
+**Angel Williams Avila Arauco**
+Especialista y desarrollador GIS
 
-[Portafolio](https://awavila03.github.io)
+[portafolio.geoavila.work](https://portafolio.geoavila.work)

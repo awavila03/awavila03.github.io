@@ -23,6 +23,13 @@ fuera de git) revisada por Claude Code.
 6. Después de publicar: identidad pendiente, Cloudflare, libro de
    reclamaciones y mapas por proyecto con GeoJSON y COG.
 
+> **Estado del repositorio (02-12-2026):** rama de desarrollo
+> `portafolio-v3`; último commit funcional publicado `8b4181d`; `main`,
+> `portafolio-v3` y sus remotas sincronizadas; sitio publicado en
+> https://portafolio.geoavila.work (GitHub Pages, `CNAME`). Inicio, Sobre mí
+> y Servicios están cerrados; la siguiente etapa es la 4.3 (Proyectos). El
+> contexto para retomar el trabajo está en [CONTEXTO.md](CONTEXTO.md).
+
 > **Reorganización del 30-11-2026 (Ángel):** prioridad a terminar y publicar
 > la v3 en GitHub Pages sin ampliar el alcance. Ver «Orden de trabajo» en
 > Etapas. Las etapas postergadas no están canceladas.
@@ -37,7 +44,8 @@ fuera de git) revisada por Claude Code.
 | Color de CTA | Un solo verde de marca, con tokens de texto, enlace, foco y botón definidos por tema. Sin segundo color. |
 | Curvas de nivel del hero | Se mantienen, con el SVG simplificado (hoy 75 KB) y menor intensidad. |
 | Perfiles | ~~Selector de dos perfiles con `?perfil=`~~ **Descartado (30-11-2026):** un único posicionamiento que integra GIS y desarrollo. Sin selector, sin `?perfil=`, sin persistencia ni contenidos duplicados. Título: «Especialista y desarrollador GIS» (4.1). |
-| Servicios | Sección de servicios en lugar de Workflow: seis categorías más una solución destacada de Servicios GIS integrales (etapa 4.2). Ángel valida el contenido. |
+| Servicios | Sección de servicios en lugar de Workflow: seis servicios más «Soluciones GIS integrales» destacada (etapa 4.2, cerrada). |
+| Anchos y alturas | Se mantiene el ancho máximo de los contenedores (`--content-width: 1200px`); otro ancho para Proyectos solo si su diseño lo justifica. No se fuerza que una sección quepa en una pantalla móvil a costa de la legibilidad. |
 | Proyectos | Una sección con al menos dos tipos (infraestructura GIS; desarrollo web y aplicaciones GIS) y campos opcionales por tipo (etapa 4.3). |
 | Identidad | Recursos aprobados en `geoavila-identidad/06-entregables/`; no se rediseñan. Solo se copian los necesarios, con procedencia y SHA-256 (etapa 3b.5). |
 | Leaflet | Se conserva; se carga solo al abrir un proyecto (después de modularizar). |
@@ -55,7 +63,7 @@ fuera de git) revisada por Claude Code.
 - `CNAME` mientras el sitio siga en GitHub Pages.
 - URL canónica, Open Graph y metadatos de X (`index.html`, `<head>`).
 - IDs y clases que usan HTML, CSS y JS a la vez.
-- Los seis IDs de proyectos de `js/proyectos-data.js`.
+- Los seis IDs de proyectos de `js/datos/proyectos.js`.
 - Rutas del CV y de `images/social-preview.jpg` (sus URL absolutas llevan
   `?v=N` desde la 3b.5). El CV se sirve desde
   `documentos/CV-Angel-Avila-GIS.pdf` (enmendado en la 4.1 con aprobación de
@@ -89,7 +97,7 @@ terminado. Una etapa = un commit.
 
 | Bloque | Etapas |
 |---|---|
-| Completadas | 0, 1a, 1b, 2a, 2b, 3 (3.1–3.4); 3b.1–3b.4.2 en el repositorio de identidad; 3b.5; 4.1; 4.2 |
+| Completadas | 0, 1a, 1b, 2a, 2b, 3 (3.1–3.4); 3b.1–3b.4.2 en el repositorio de identidad; 3b.5; 4.1; 4.2; cierre de Inicio, Sobre mí y Servicios |
 | **Prioritario** | 4.3 → 5 → 9a (publicación) |
 | Posterior | 3b.4.3, 3b.4.4, 3b.4.5 (identidad), 6, 7, 8, 9b |
 
@@ -791,7 +799,8 @@ cambios en todo el bloque.
     distintos de los que identifican controles (≥ 3:1).
   - Hero: nombre en #FFFFFF / #121212 y turquesa reservado a la etiqueta y
     las acciones; h1 desde `clamp(2.75rem, 4vw, 3.75rem)` en escritorio;
-    descripción más ligera; retrato móvil de 140–160 px; primera pantalla
+    descripción más ligera; retrato móvil de 140–160 px (sustituido el
+    02-12-2026: vuelve a `min(55vw, 210px)`, ver «Cierre»); primera pantalla
     de 375 × 667 con nombre, especialidad, propuesta y CTA sin forzar
     alturas; evaluar quitar el marco desplazado; radios unificados en los
     componentes afectados.
@@ -805,7 +814,8 @@ cambios en todo el bloque.
 
 #### 4.2 — Servicios profesionales
 - **Objetivo:** sustituir Workflow por una sección de servicios.
-- **Categorías:** GIS móvil; Bases de datos espaciales; Automatización y
+- **Categorías (nombres iniciales; los vigentes están en «Nombres
+  definitivos»):** GIS móvil; Bases de datos espaciales; Automatización y
   desarrollo GIS; Procesamiento y producción cartográfica; Desarrollo Web
   GIS; Infraestructura y servidores GIS. Más una solución destacada de
   Servicios GIS integrales (Open Source, Esri o híbrida según el caso).
@@ -891,6 +901,38 @@ cambios en todo el bloque.
   - Foto del hero en móvil: recupera el tamaño de `main`,
     `min(55vw, 210px)` (206 px a 375, 176 px a 320), que la 4.1 había
     reducido a 150 px; tratamiento visual y escritorio sin cambios.
+
+#### Cierre de Inicio, Sobre mí y Servicios (02-12-2026)
+Ángel da por cerradas las tres secciones. Resumen de lo vigente (el detalle
+está en 4.1 y 4.2; este bloque prevalece donde difieran):
+
+- **Inicio:** identidad visual de GEOAVILA (3b.5); etiqueta profesional
+  «Especialista y desarrollador GIS»; acciones «Ver proyectos» y
+  «Contactar», enlace «Descargar CV (PDF)» en pestaña nueva y cuatro redes
+  (4.1). Fotografía móvil con las dimensiones de la v2:
+  `min(55vw, 210px)` (206 px a 375, 176 px a 320); escritorio y tratamiento
+  visual sin cambios.
+- **Sobre mí:** tres párrafos definitivos (el primero en negrita: «Soy
+  egresado de Ingeniería Ambiental, especialista y desarrollador GIS.»).
+  Cuatro indicadores: +5 (años de experiencia profesional), 24 (técnicos
+  coordinados en campo), +30k (registros espaciales levantados) y +85k
+  (fotografías gestionadas). Cuatro columnas desde 768 px y dos en móvil;
+  cifra en Righteous centrada sobre la descripción; borde de acento
+  izquierdo; en escritorio cifra de 2,5 rem y tarjetas de ~136 px de alto
+  mínimo; en móvil, tamaños compactos. Se conserva la altura mínima de una
+  pantalla de la sección.
+- **Servicios:** siete servicios con los textos y tecnologías de la 4.2
+  (`js/datos/servicios.js`). Descripción general: «Soluciones geoespaciales
+  adaptadas a las necesidades de cada proyecto.» La tarjeta integral usa su
+  propia `descripcionCorta` («Diseño e implementación de sistemas GIS
+  integrando diferentes herramientas, plataformas y tecnologías.»); el
+  diálogo conserva su `resumen`. Selector «Cómo trabajo» con panel oculto
+  hasta elegir una etapa; diálogo centrado en escritorio y *bottom sheet* en
+  móvil; el CTA preselecciona el asunto del formulario.
+- **Criterios generales:** ancho máximo actual de los contenedores; otro
+  ancho para Proyectos solo si el diseño lo justifica; no forzar que una
+  sección quepa en una pantalla móvil a costa de la legibilidad. Inicio,
+  Sobre mí y Servicios no se reabren salvo petición de Ángel.
 
 #### 4.3 — Proyectos, contenido profesional y CV
 - **Objetivo:** distinguir al menos dos tipos de proyecto sin forzar un
@@ -997,7 +1039,7 @@ cambios en todo el bloque.
 
 ## Pendientes y preguntas abiertas
 
-- Textos de servicios (etapa 4.2) y de Doctor del Agua y NaviFiber (4.3).
+- Textos de Doctor del Agua y NaviFiber (4.3).
 - Validación legal de privacidad y libro de reclamaciones (etapas 5 y 7).
 - Servicio de correo para el libro (etapa 7).
 - Lectura de COG: teselas en Worker o en navegador (etapa 8).
@@ -1042,6 +1084,8 @@ cambios en todo el bloque.
 | 3b.5 | Completada | 2026-11-30 | «Integra la identidad visual de GEOAVILA en la cabecera, el pie, los favicons y la vista previa social» | Codex: logo en línea, tokens, favicons, script Open Graph. Claude: ruta relativa en el script, iteraciones de escala (240 → 220 → 200 px; Ángel fija 180 px, unificado en todos los anchos) y logotipo tipográfico monocromo en el pie (140 px). Verificado: colores por tema, 320–1280 px sin desbordamientos, nombre accesible, `forced-colors`, favicons por esquema del sistema y regresión idéntica fuera de cabecera y pie. |
 | 4.1 | Completada | 2026-12-01 | «Unifica el posicionamiento profesional, la jerarquía de CTA y la paleta oficial del sitio» | Codex: hero, metadatos, paleta, CTA, CV renombrado, redes y pie (tres entregas). Claude: decisiones en PLAN.md y verificación en navegador; sin correcciones de código. Ajustes de Ángel: cuatro redes en el hero y discretas en el pie, sin «Volver al inicio», CV en pestaña nueva. Verificado: 375 × 667 con nombre, propuesta y CTA visibles; contraste 0 fallos (texto y estados); tema 8/8, teclado 9/9, diálogo 8/8, Leaflet 10/10; CV servido y abierto en pestaña nueva. |
 | 4.2 | Completada | 2026-12-02 | «Sustituye Workflow por la sección de servicios con diálogo adaptable y asunto preseleccionado»; foto del hero aparte: «Recupera las dimensiones originales de la fotografía del hero en móvil» | Codex: catálogo, tarjetas, diálogo adaptable, select de asunto, selector «Cómo trabajo» y ajustes finales. Claude: sprite de iconos, CTA al campo del asunto, regla compartida `.descripcion-seccion`, altura del panel y verificación. Verificado: textos exactos de 7 tarjetas y 7 diálogos; preselección de los 7 asuntos; selector con ratón y teclado; 320–1280 en ambos temas sin desbordamiento; diálogo de proyectos 8/8; consola sin errores. |
+| Cierre 4.1–4.2 | Completado | 2026-12-02 | 942252b, c657e81, 8b4181d | Descripción general de Servicios, `descripcionCorta` propia de la tarjeta integral (Claude, cambio menor) y nueva redacción e indicadores de Sobre mí (Codex). Verificado: textos exactos, 4 indicadores uniformes en 1280/375/320, ambos temas, sin desbordamiento, contraste AA. |
+| Documentación | Completada | 2026-12-02 | «Actualiza documentación y contexto de continuidad para la etapa 4.3» | PLAN.md, README.md, AGENTS.md, licencias y CONTEXTO.md al día. |
 | 4.3 | Pendiente | | | |
 | 5 | Pendiente | | | |
 | 9a | Pendiente | | | |
