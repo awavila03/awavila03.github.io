@@ -104,6 +104,7 @@ export const SERVICIOS = [
         id: "integral",
         titulo: "Soluciones GIS integrales",
         icono: "integral",
+        descripcionCorta: "Diseño e implementación de sistemas GIS integrando diferentes herramientas, plataformas y tecnologías.",
         resumen: "Implemento sistemas GIS combinando diferentes herramientas y tecnologías, según los requerimientos del proyecto y los recursos disponibles.",
         alcance: [
             "Sistemas de captura y gestión de información geoespacial.",

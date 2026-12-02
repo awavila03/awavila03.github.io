@@ -68,7 +68,7 @@ export function initServicios() {
         if (servicio.destacado) {
             const resumen = document.createElement("p");
             resumen.className = "servicio-resumen";
-            resumen.textContent = servicio.resumen;
+            resumen.textContent = servicio.descripcionCorta;
             contenido.append(resumen);
         } else {
             const descripcion = document.createElement("p");
