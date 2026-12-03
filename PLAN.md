@@ -24,11 +24,13 @@ fuera de git) revisada por Claude Code.
    reclamaciones y mapas por proyecto con GeoJSON y COG.
 
 > **Estado del repositorio (02-12-2026):** rama de desarrollo
-> `portafolio-v3`; último commit funcional publicado: cierre de la 4.3a; `main`,
+> `portafolio-v3`; último commit funcional publicado: 4.3b-R; `main`,
 > `portafolio-v3` y sus remotas sincronizadas; sitio publicado en
 > https://portafolio.geoavila.work (GitHub Pages, `CNAME`). Inicio, Sobre mí
 > y Servicios están cerrados. La 4.3a (sección Proyectos) está completada
-> y publicada; sigue la 4.3b
+> y publicada. La 4.3b-R (optimización responsive vertical y simplificación
+> de contenidos) está publicada y pendiente de validación en el dispositivo
+> real de Ángel; después sigue la 4.3b
 > (diseño de diálogos). El contexto para retomar el trabajo está en
 > [CONTEXTO.md](CONTEXTO.md).
 
@@ -1019,6 +1021,44 @@ está en 4.1 y 4.2; este bloque prevalece donde difieran):
   - Ningún título ni descripción corta se recorta.
   - La fila de miniaturas no tiene barra nativa y sigue siendo desplazable.
 
+#### 4.3b-R — Optimización responsive vertical y simplificación de contenidos (publicada; pendiente de validación en el dispositivo real)
+Etapa independiente del rediseño de los diálogos, aprobada por Ángel con su
+revisor técnico tras el diagnóstico a 360 × 688. Sustituye las propuestas
+A1–A5 del diagnóstico.
+- **Viewports de referencia** (ancho × alto), en ambos temas: 1440 × 900,
+  1366 × 768, 1280 × 720, 768 × 1024, 390 × 844, 375 × 812, **360 × 688**
+  (móvil prioritario, el dispositivo real de Ángel) y 320 × 568.
+- **Inicio:** sin cambios.
+- **Sobre mí:** nuevos párrafos 2 y 3 (texto literal aprobado), sin cambios
+  de CSS. A 360 × 688 la sección completa, con los cuatro indicadores, cabe
+  en los 616 px útiles.
+- **Servicios:** «Bases de datos espaciales» pasa a «Bases de datos» (tarjeta,
+  diálogo y etiquetas, que salen del catálogo). Sin otros cambios.
+- **Proyectos:** compactación solo en pantallas de poca altura, con dos
+  consultas de medios al final de `proyectos.css`:
+  - `(max-width: 767px) and (max-height: 720px)`: menos espacio vertical e
+    imagen 21:9. A 360 × 688 las flechas y las miniaturas entran en la
+    primera pantalla; el contador queda justo debajo. La 2:1 no bastaba.
+  - `(min-width: 1024px) and (max-height: 800px)`: imagen 2:1 y menos
+    espacio vertical. Con `max-height: 720px`, imagen 21:9. A 1280 × 720 y
+    1366 × 768 entran flechas, miniaturas y contador.
+- **Contacto:**
+  - Sin selector «Asunto»: Nombre, Correo y Mensaje (4 filas,
+    `min-height: 7.5rem`).
+  - Texto: «¿Tienes un proyecto o necesitas una solución tecnológica?
+    Escríbeme.»
+  - Separación móvil entre introducción y formulario: 1.5rem.
+  - El asunto va en el campo oculto `_subject` (`#contact-subject`):
+    «Nueva consulta desde GEOAVILA» por defecto y «Consulta sobre …» desde
+    cada servicio (`asunto` en `js/datos/servicios.js`).
+  - `contacto.js` exporta `fijarAsunto()` y `restablecerAsunto()`. Se
+    restablece tras un envío correcto, al reiniciar el formulario y al
+    entrar por cualquier enlace a `#contact` que no sea el del diálogo de
+    Servicios. Hace falta restablecerlo a mano porque asignar `.value` a un
+    `input hidden` cambia su valor por defecto.
+- **Unidades de viewport:** no se cambia `dvh` por `svh` mientras no haya un
+  problema real en el dispositivo.
+
 #### 4.3b — Diseño de diálogos (siguiente, no iniciada)
 - Los diálogos deberán admitir enlaces opcionales a demostraciones,
   repositorios y sitios web.
@@ -1149,6 +1189,7 @@ está en 4.1 y 4.2; este bloque prevalece donde difieran):
 | Cierre 4.1–4.2 | Completado | 2026-12-02 | 942252b, c657e81, 8b4181d | Descripción general de Servicios, `descripcionCorta` propia de la tarjeta integral (Claude, cambio menor) y nueva redacción e indicadores de Sobre mí (Codex). Verificado: textos exactos, 4 indicadores uniformes en 1280/375/320, ambos temas, sin desbordamiento, contraste AA. |
 | Documentación | Completada | 2026-12-02 | «Actualiza documentación y contexto de continuidad para la etapa 4.3» | PLAN.md, README.md, AGENTS.md, licencias y CONTEXTO.md al día. |
 | 4.3a | Completada | 2026-12-02 | «Implementa el proyecto destacado con miniaturas, filtros y orden cronológico»; «Corrige la altura de las imágenes en los diálogos de proyectos» | Codex: prototipos A y C, refinados, traslado a producción, catálogo, «Interferencias», fechas, orden cronológico y altura de la imagen del diálogo. Claude: correcciones menores (supresión de clic tras arrastre en A, altura de miniaturas, `scroll-snap` de la fila, proporción 4:3 en tablet, orden `srcset`/`src` que evitaba descargar 800 px en móvil), pruebas y documentación. Ajustes finales: sin barra nativa en las miniaturas, reserva de título de 2 líneas y descripciones cortas de Doctor del Agua y NaviFiber. Verificado: 88/88, diálogo 8/8, contraste y estados 0 fallos, Inicio, Sobre mí, Servicios y Contacto idénticos a la base, sin errores de consola. |
+| 4.3b-R | Publicada, pendiente de validación en el dispositivo real | 2026-12-02 | «Optimiza la altura en móvil y simplifica Sobre mí, Servicios y Contacto» | Codex: textos, catálogo de servicios, formulario sin selector y asunto oculto, CSS de Contacto y consultas por altura en Proyectos. Claude: diagnóstico a 360 × 688, simulación de proporciones (2:1 insuficiente en móvil) y verificación. Verificado en 8 viewports y ambos temas: a 360 × 688 caben Sobre mí completa, la tarjeta destacada de Servicios y la navegación de Proyectos; Inicio sin cambios; asunto 34/34 con FormSubmit interceptado; proyectos 88/88; sin títulos recortados ni desbordamiento. |
 | 4.3b | Pendiente | | | Diseño de diálogos. |
 | 4.3 (resto) | Pendiente | | | Revisión editorial de proyectos y CV. |
 | 5 | Pendiente | | | |

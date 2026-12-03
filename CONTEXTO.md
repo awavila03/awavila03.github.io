@@ -1,8 +1,8 @@
 # CONTEXTO.md — Continuidad del portafolio GEOAVILA v3
 
 Resumen para retomar el trabajo en una conversación nueva. Actualizado el
-02-12-2026, al cerrar la **etapa 4.3a — Proyectos** (pendiente del commit
-que autorice Ángel). Para el detalle
+02-12-2026, al cerrar la **etapa 4.3b-R — Optimización responsive vertical
+y simplificación de contenidos**. Para el detalle
 de las decisiones y el registro de etapas, ver [PLAN.md](PLAN.md); para las
 reglas de trabajo, [AGENTS.md](AGENTS.md).
 
@@ -10,9 +10,10 @@ reglas de trabajo, [AGENTS.md](AGENTS.md).
 
 - **Rama de desarrollo:** `portafolio-v3`. Se publica integrando en `main`
   por *fast-forward* cuando Ángel lo autoriza.
-- **Último commit funcional publicado:** «Corrige la altura de las imágenes
-  en los diálogos de proyectos» (cierre de la 4.3a). Después solo hay un
-  commit documental. `main`, `portafolio-v3` y sus remotas están
+- **Último commit funcional publicado:** «Optimiza la altura en móvil y
+  simplifica Sobre mí, Servicios y Contacto» (4.3b-R), publicado y pendiente
+  de validación en el celular de Ángel. No se inicia otra etapa hasta que
+  termine esa comprobación. `main`, `portafolio-v3` y sus remotas están
   sincronizadas.
 - **Sitio publicado:** https://portafolio.geoavila.work (GitHub Pages con
   `CNAME`).
@@ -21,7 +22,8 @@ reglas de trabajo, [AGENTS.md](AGENTS.md).
 - **Etapas completadas:** 0, 1a, 1b, 2a, 2b, 3 (3.1–3.4), 3b.1–3b.4.2 (en el
   repositorio de identidad), 3b.5, 4.1, 4.2, los ajustes de cierre de
   Inicio, Sobre mí y Servicios, y la 4.3a (sección Proyectos con proyecto
-  destacado y filtros; publicada).
+  destacado y filtros) y la 4.3b-R (altura en móvil, textos de Sobre mí,
+  «Bases de datos» y formulario sin selector de asunto). Ver PLAN.md.
 - **Siguiente:** 4.3b (diseño de los diálogos de proyecto) → resto de la 4.3
   (revisión editorial de proyectos y CV) → 5 (política de privacidad) → 9a
   (validación y publicación final).
@@ -198,7 +200,9 @@ tablet).
 ## 6. Pendiente en la 4.3
 
 - **4.3b — Diseño de diálogos:** no iniciada. Los diálogos deberán admitir
-  enlaces opcionales a demostraciones, repositorios y sitios web.
+  enlaces opcionales a demostraciones, repositorios y sitios web. El plan
+  pendiente de aprobar (decisiones D1–D7) está en `auditoria/plan-4.3b.md`.
+  Incluye un criterio de primera pantalla a 360 × 688.
 - **Corregido en la 4.3a (commit propio):** la imagen del diálogo medía
   903 px de alto por debajo de 1024 px; `height: auto` en
   `.project-dialog-image img`.
@@ -233,8 +237,10 @@ tablet).
   3. Tarea a Codex: con la línea de aprobación, los archivos permitidos, los
      textos exactos y el criterio de terminado, lanzada con `< /dev/null`.
   4. Revisión del diff.
-  5. Validación acotada a lo cambiado, con capturas en ambos temas a 1280,
-     375 y 320 px.
+  5. Validación acotada a lo cambiado, en ambos temas y en los 8 viewports
+     de referencia (ancho × alto): 1440 × 900, 1366 × 768, 1280 × 720,
+     768 × 1024, 390 × 844, 375 × 812, **360 × 688** (prioritario) y
+     320 × 568.
   6. Informe breve.
   7. Commit, push y *fast-forward* a `main`, solo con autorización expresa.
 - **Sin ampliar el alcance:** no se repiten auditorías completas, no se
@@ -249,6 +255,11 @@ tablet).
     bajan lo que ocupan sus líneas extra. Además verifica que no se recorte
     ningún texto, que la fila no tenga barra nativa y los ocho diálogos en
     cuatro anchos, con periodo y proporción de la imagen.
+    Desde la 4.3b-R: `responsive43bR.mjs` (medidas y capturas de primera
+    pantalla en los 8 viewports, con versiones `nombre=url`) y
+    `asunto43bR.mjs` (34 pruebas del formulario con FormSubmit
+    interceptado). `cdp.mjs` → `cargar()` fija 900 px de alto: para
+    medir alturas, usar `Emulation.setDeviceMetricsOverride` con el alto.
     Otras herramientas: `proyectos43.mjs` (capturas de la
     sección), `dialogo.mjs` (8 pruebas), `leaflet.mjs`, `contraste.mjs` y
     `estados.mjs`. `teclado.mjs` quedó obsoleto con el carrusel.
