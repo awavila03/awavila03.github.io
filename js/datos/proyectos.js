@@ -200,7 +200,7 @@ export const proyectos = [
 
   {
     id: "defensa-qda-cansas",
-    titulo: "Defensas Ribereñas de la Quebrada Cansas (Paquete Q-03)",
+    titulo: "Defensas Ribereñas de la Qda. Cansas (Paquete Q-03)",
     categoria: "Soluciones Integrales",
     empresa: "Gino Antonio Pigato Rodríguez",
     cliente: "Consorcio S&F",
