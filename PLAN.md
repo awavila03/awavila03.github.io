@@ -23,16 +23,15 @@ fuera de git) revisada por Claude Code.
 6. Después de publicar: identidad pendiente, Cloudflare, libro de
    reclamaciones y mapas por proyecto con GeoJSON y COG.
 
-> **Estado del repositorio (02-12-2026):** rama de desarrollo
+> **Estado del repositorio (03-12-2026):** rama de desarrollo
 > `portafolio-v3`; último commit funcional publicado: 4.3b-R; `main`,
 > `portafolio-v3` y sus remotas sincronizadas; sitio publicado en
 > https://portafolio.geoavila.work (GitHub Pages, `CNAME`). Inicio, Sobre mí
 > y Servicios están cerrados. La 4.3a (sección Proyectos) está completada
 > y publicada. La 4.3b-R (optimización responsive vertical y simplificación
-> de contenidos) está publicada y pendiente de validación en el dispositivo
-> real de Ángel; después sigue la 4.3b
-> (diseño de diálogos). El contexto para retomar el trabajo está en
-> [CONTEXTO.md](CONTEXTO.md).
+> de contenidos) está publicada y cerrada tras la validación de Ángel en su
+> celular; sigue la 4.3b (diseño de diálogos). El contexto para retomar el
+> trabajo está en [CONTEXTO.md](CONTEXTO.md).
 
 > **Reorganización del 30-11-2026 (Ángel):** prioridad a terminar y publicar
 > la v3 en GitHub Pages sin ampliar el alcance. Ver «Orden de trabajo» en
@@ -1021,7 +1020,7 @@ está en 4.1 y 4.2; este bloque prevalece donde difieran):
   - Ningún título ni descripción corta se recorta.
   - La fila de miniaturas no tiene barra nativa y sigue siendo desplazable.
 
-#### 4.3b-R — Optimización responsive vertical y simplificación de contenidos (publicada; pendiente de validación en el dispositivo real)
+#### 4.3b-R — Optimización responsive vertical y simplificación de contenidos (cerrada)
 Etapa independiente del rediseño de los diálogos, aprobada por Ángel con su
 revisor técnico tras el diagnóstico a 360 × 688. Sustituye las propuestas
 A1–A5 del diagnóstico.
@@ -1064,15 +1063,23 @@ A1–A5 del diagnóstico.
   - Móvil de poca altura: título de 1.2rem (19,2 px) con interlineado 1.15, en
     Righteous. La reserva de altura pasa del título y la descripción a la
     tarjeta (`min-height: 11rem`) y «Ver detalle» va al pie. Así se elimina el
-    hueco bajo los títulos de una línea y la navegación queda en la misma
-    posición en 7 de los 8 proyectos. Cansas, con un título de 3 líneas y una
-    descripción de 2, la baja 19 px.
-  - A 360 × 688, las flechas y las miniaturas caben en los 8 proyectos. El
-    contador queda 3 px por debajo, y 23 px en Cansas.
+    hueco bajo los títulos de una línea.
+  - Título de Cansas abreviado: «Defensas Ribereñas de la Qda. Cansas
+    (Paquete Q-03)». Ocupa 2 líneas y la navegación queda en la misma
+    posición en los 8 proyectos.
+  - A 360 × 688, las flechas y las miniaturas caben en los 8 proyectos; el
+    contador queda 3 px por debajo.
   - Contacto: el relleno superior en móvil pasa de 3rem a 1.25rem. El botón
     «Enviar mensaje» queda visible a 360 × 688.
+- **Cierre (03-12-2026):** Ángel validó la versión publicada en su celular y
+  dio la etapa por cerrada. No se hacen más ajustes visuales en las secciones
+  principales.
+- **Reserva para la adecuación legal:** se conserva el espacio actual entre
+  el campo Mensaje y el botón «Enviar mensaje»; ahí irán el aviso de política
+  de privacidad y el consentimiento para el tratamiento de datos personales
+  (etapa 5). No se implementa todavía.
 
-#### 4.3b — Diseño de diálogos (siguiente, no iniciada)
+#### 4.3b — Diseño de diálogos (siguiente; se retoma desde el plan preparado)
 - Los diálogos deberán admitir enlaces opcionales a demostraciones,
   repositorios y sitios web.
 
@@ -1092,6 +1099,9 @@ A1–A5 del diagnóstico.
   su reglamento de 2025).
 - **Archivos:** `privacidad.html`, `index.html` (aviso y enlace junto al
   formulario, enlace en el pie), CSS correspondiente.
+- **Ubicación en el formulario:** el aviso y el consentimiento van en el
+  espacio entre el campo Mensaje y el botón «Enviar mensaje», que se reservó
+  al cerrar la 4.3b-R (no se reduce entretanto).
 - **Contenido:** responsable, finalidad, destinatarios (FormSubmit o el
   servicio que lo reemplace), conservación, derechos ARCO y cómo ejercerlos.
 - **Requiere de Ángel:** validar el texto, idealmente con asesoría local.
@@ -1158,6 +1168,10 @@ A1–A5 del diagnóstico.
 - Revisión editorial, fechas e imágenes definitivas de Doctor del Agua y
   NaviFiber (4.3; primera versión incorporada en la 4.3a).
 - Validación legal de privacidad y libro de reclamaciones (etapas 5 y 7).
+- Adecuación legal del formulario: aviso de privacidad y consentimiento para
+  el tratamiento de datos personales en el espacio reservado entre Mensaje y
+  «Enviar mensaje» (etapa 5; observación de Ángel del 03-12-2026, sin
+  implementar).
 - Servicio de correo para el libro (etapa 7).
 - Lectura de COG: teselas en Worker o en navegador (etapa 8).
 - ¿Existe una versión de mayor resolución de `drenaje-tumbes`? (etapa 3).
@@ -1202,7 +1216,7 @@ A1–A5 del diagnóstico.
 | Cierre 4.1–4.2 | Completado | 2026-12-02 | 942252b, c657e81, 8b4181d | Descripción general de Servicios, `descripcionCorta` propia de la tarjeta integral (Claude, cambio menor) y nueva redacción e indicadores de Sobre mí (Codex). Verificado: textos exactos, 4 indicadores uniformes en 1280/375/320, ambos temas, sin desbordamiento, contraste AA. |
 | Documentación | Completada | 2026-12-02 | «Actualiza documentación y contexto de continuidad para la etapa 4.3» | PLAN.md, README.md, AGENTS.md, licencias y CONTEXTO.md al día. |
 | 4.3a | Completada | 2026-12-02 | «Implementa el proyecto destacado con miniaturas, filtros y orden cronológico»; «Corrige la altura de las imágenes en los diálogos de proyectos» | Codex: prototipos A y C, refinados, traslado a producción, catálogo, «Interferencias», fechas, orden cronológico y altura de la imagen del diálogo. Claude: correcciones menores (supresión de clic tras arrastre en A, altura de miniaturas, `scroll-snap` de la fila, proporción 4:3 en tablet, orden `srcset`/`src` que evitaba descargar 800 px en móvil), pruebas y documentación. Ajustes finales: sin barra nativa en las miniaturas, reserva de título de 2 líneas y descripciones cortas de Doctor del Agua y NaviFiber. Verificado: 88/88, diálogo 8/8, contraste y estados 0 fallos, Inicio, Sobre mí, Servicios y Contacto idénticos a la base, sin errores de consola. |
-| 4.3b-R | Publicada, pendiente de validación en el dispositivo real | 2026-12-02 | «Optimiza la altura en móvil y simplifica Sobre mí, Servicios y Contacto» | Codex: textos, catálogo de servicios, formulario sin selector y asunto oculto, CSS de Contacto y consultas por altura en Proyectos. Claude: diagnóstico a 360 × 688, simulación de proporciones (2:1 insuficiente en móvil) y verificación. Verificado en 8 viewports y ambos temas: a 360 × 688 caben Sobre mí completa, la tarjeta destacada de Servicios y la navegación de Proyectos; Inicio sin cambios; asunto 34/34 con FormSubmit interceptado; proyectos 88/88; sin títulos recortados ni desbordamiento. |
+| 4.3b-R | Cerrada (validada en el celular de Ángel el 2026-12-03) | 2026-12-02 | «Optimiza la altura en móvil y simplifica Sobre mí, Servicios y Contacto»; «Ajusta los títulos de los proyectos de desarrollo y compacta Proyectos y Contacto en móvil»; «Abrevia «Quebrada» en el título del proyecto de Cansas» | Codex: textos, catálogo de servicios, formulario sin selector y asunto oculto, CSS de Contacto y consultas por altura en Proyectos. Claude: diagnóstico a 360 × 688, simulación de proporciones (2:1 insuficiente en móvil) y verificación. Verificado en 8 viewports y ambos temas: a 360 × 688 caben Sobre mí completa, la tarjeta destacada de Servicios y la navegación de Proyectos; Inicio sin cambios; asunto 34/34 con FormSubmit interceptado; proyectos 88/88; sin títulos recortados ni desbordamiento. |
 | 4.3b | Pendiente | | | Diseño de diálogos. |
 | 4.3 (resto) | Pendiente | | | Revisión editorial de proyectos y CV. |
 | 5 | Pendiente | | | |

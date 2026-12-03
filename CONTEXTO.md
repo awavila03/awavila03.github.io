@@ -1,7 +1,7 @@
 # CONTEXTO.md — Continuidad del portafolio GEOAVILA v3
 
 Resumen para retomar el trabajo en una conversación nueva. Actualizado el
-02-12-2026, al cerrar la **etapa 4.3b-R — Optimización responsive vertical
+03-12-2026, al cerrar la **etapa 4.3b-R — Optimización responsive vertical
 y simplificación de contenidos**. Para el detalle
 de las decisiones y el registro de etapas, ver [PLAN.md](PLAN.md); para las
 reglas de trabajo, [AGENTS.md](AGENTS.md).
@@ -10,11 +10,12 @@ reglas de trabajo, [AGENTS.md](AGENTS.md).
 
 - **Rama de desarrollo:** `portafolio-v3`. Se publica integrando en `main`
   por *fast-forward* cuando Ángel lo autoriza.
-- **Último commit funcional publicado:** «Optimiza la altura en móvil y
-  simplifica Sobre mí, Servicios y Contacto» (4.3b-R), publicado y pendiente
-  de validación en el celular de Ángel. No se inicia otra etapa hasta que
-  termine esa comprobación. `main`, `portafolio-v3` y sus remotas están
-  sincronizadas.
+- **Último commit funcional publicado:** «Abrevia «Quebrada» en el título
+  del proyecto de Cansas» (ajuste final de la 4.3b-R). Ángel validó la
+  versión publicada en su celular y cerró la etapa el 03-12-2026. `main`,
+  `portafolio-v3` y sus remotas están sincronizadas.
+- **Sin más ajustes visuales** en las secciones principales salvo petición
+  de Ángel.
 - **Sitio publicado:** https://portafolio.geoavila.work (GitHub Pages con
   `CNAME`).
 - **Secciones cerradas:** Inicio, Sobre mí y Servicios. No se reabren salvo
@@ -199,13 +200,17 @@ tablet).
 
 ## 6. Pendiente en la 4.3
 
-- **4.3b — Diseño de diálogos:** no iniciada. Los diálogos deberán admitir
-  enlaces opcionales a demostraciones, repositorios y sitios web. El plan
+- **4.3b — Diseño de diálogos:** se retoma desde el último plan. Los
+  diálogos deberán admitir enlaces opcionales a demostraciones, repositorios y sitios web. El plan
   pendiente de aprobar (decisiones D1–D7) está en `auditoria/plan-4.3b.md`.
   Incluye un criterio de primera pantalla a 360 × 688.
 - **Corregido en la 4.3a (commit propio):** la imagen del diálogo medía
   903 px de alto por debajo de 1024 px; `height: auto` en
   `.project-dialog-image img`.
+- **Adecuación legal pendiente (etapa 5):** conservar el espacio actual entre
+  el campo Mensaje y el botón «Enviar mensaje»; ahí irán el aviso de política
+  de privacidad y el consentimiento para el tratamiento de datos personales.
+  No se implementa todavía.
 - **Revisión editorial** de los ocho proyectos (Doctor del Agua y NaviFiber
   incluidos: textos, fechas e imágenes definitivas) y actualización del CV.
 - **Imagen de `drenaje-tumbes`:** provisional (794 px).
