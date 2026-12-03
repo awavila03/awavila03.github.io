@@ -513,12 +513,17 @@
 }
 
 @media (max-width: 767px) and (max-height: 720px) {
-    .projects-section { padding-block: 1rem 1.5rem; }
-    .projects-section .projects-filters { margin: .625rem 0; }
+    .projects-section { padding-block: .75rem 1.5rem; }
+    .projects-section .projects-filters { margin: .5rem 0 .375rem; }
     .projects-section .project-image { aspect-ratio: 21 / 9; }
-    .projects-section .project-content { padding: .625rem .875rem .75rem; gap: .3rem; }
-    .projects-section .projects-nav { margin-top: .375rem; }
-    .projects-section .projects-counter { margin-top: .25rem; }
+    /* Reserva fija para título y descripción de hasta 2 líneas: la navegación no se mueve
+       entre proyectos y el hueco sobrante queda sobre «Ver detalle», no bajo el título. */
+    .projects-section .project-content { min-height: 11rem; padding: .75rem; gap: .25rem; }
+    .projects-section .project-title { min-height: 0; font-size: 1.2rem; line-height: 1.15; }
+    .projects-section .project-summary { min-height: 0; margin-top: .25rem; }
+    .projects-section .project-card .accion-detalle { margin-top: auto; }
+    .projects-section .projects-nav { margin-top: .25rem; }
+    .projects-section .projects-counter { margin-top: .125rem; }
 }
 
 @media (min-width: 1024px) and (max-height: 800px) {

@@ -200,6 +200,10 @@
 
 
 
+@media (max-width: 767px) {
+    .contact-section { padding-block-start: 1.25rem; }
+}
+
 @media (min-width: 768px) {
 /* ==================================================
        CONTACT

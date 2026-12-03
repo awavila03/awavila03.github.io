@@ -292,7 +292,7 @@ export const proyectos = [
   // Imágenes provisionales; contenido pendiente de revisión editorial.
   {
     id: "doctor-del-agua",
-    titulo: "Doctor del Agua",
+    titulo: "Aplicaciones web del Doctor del Agua",
     filtro: "desarrollo-gis",
     categoria: "Aplicaciones Web GIS",
     estado: "Entregado",
@@ -324,7 +324,7 @@ export const proyectos = [
   },
   {
     id: "navifiber",
-    titulo: "NaviFiber",
+    titulo: "Landing page de NaviFiber",
     filtro: "desarrollo-web",
     categoria: "Sitio web corporativo",
     estado: "En desarrollo",

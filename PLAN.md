@@ -1058,6 +1058,19 @@ A1–A5 del diagnóstico.
     `input hidden` cambia su valor por defecto.
 - **Unidades de viewport:** no se cambia `dvh` por `svh` mientras no haya un
   problema real en el dispositivo.
+- **Ajustes finales tras la prueba en el celular real (360 × 688):**
+  - Títulos: «Landing page de NaviFiber» y «Aplicaciones web del Doctor del
+    Agua». Los seis de Interferencias no cambian.
+  - Móvil de poca altura: título de 1.2rem (19,2 px) con interlineado 1.15, en
+    Righteous. La reserva de altura pasa del título y la descripción a la
+    tarjeta (`min-height: 11rem`) y «Ver detalle» va al pie. Así se elimina el
+    hueco bajo los títulos de una línea y la navegación queda en la misma
+    posición en 7 de los 8 proyectos. Cansas, con un título de 3 líneas y una
+    descripción de 2, la baja 19 px.
+  - A 360 × 688, las flechas y las miniaturas caben en los 8 proyectos. El
+    contador queda 3 px por debajo, y 23 px en Cansas.
+  - Contacto: el relleno superior en móvil pasa de 3rem a 1.25rem. El botón
+    «Enviar mensaje» queda visible a 360 × 688.
 
 #### 4.3b — Diseño de diálogos (siguiente, no iniciada)
 - Los diálogos deberán admitir enlaces opcionales a demostraciones,
