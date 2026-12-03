@@ -13,7 +13,7 @@
 
 .contact-container {
     display: grid;
-    gap: 2.5rem;
+    gap: 1.5rem;
 
     width: 100%;
     max-width: 70rem;
@@ -77,7 +77,6 @@
 }
 
 .contact-field input,
-.contact-field select,
 .contact-field textarea {
     width: 100%;
     padding: 0.9rem 1rem;
@@ -97,15 +96,8 @@
         box-shadow 180ms ease;
 }
 
-/* Mantener la flecha nativa y la altura de los demás campos. */
-.contact-field select {
-    min-height: 3rem;
-    appearance: auto;
-    cursor: pointer;
-}
-
 .contact-field textarea {
-    min-height: 9rem;
+    min-height: 7.5rem;
 
     resize: none;
 }
@@ -117,13 +109,11 @@
 }
 
 .contact-field input:hover,
-.contact-field select:hover,
 .contact-field textarea:hover {
     border-color: var(--color-accent);
 }
 
 .contact-field input:focus,
-.contact-field select:focus,
 .contact-field textarea:focus {
     border-color: var(--color-accent);
     box-shadow: 0 0 0 0.2rem

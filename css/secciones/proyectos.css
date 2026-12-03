@@ -512,4 +512,25 @@
 
 }
 
+@media (max-width: 767px) and (max-height: 720px) {
+    .projects-section { padding-block: 1rem 1.5rem; }
+    .projects-section .projects-filters { margin: .625rem 0; }
+    .projects-section .project-image { aspect-ratio: 21 / 9; }
+    .projects-section .project-content { padding: .625rem .875rem .75rem; gap: .3rem; }
+    .projects-section .projects-nav { margin-top: .375rem; }
+    .projects-section .projects-counter { margin-top: .25rem; }
+}
+
+@media (min-width: 1024px) and (max-height: 800px) {
+    .projects-section { padding-block: 1.25rem; }
+    .projects-section .projects-filters { margin: .625rem auto .75rem; }
+    .projects-section .project-image { aspect-ratio: 2 / 1; }
+    .projects-section .project-content { gap: .75rem; }
+    .projects-section .projects-nav { margin-top: .5rem; }
+}
+
+@media (min-width: 1024px) and (max-height: 720px) {
+    .projects-section .project-image { aspect-ratio: 21 / 9; }
+}
+
 }

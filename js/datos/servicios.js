@@ -13,12 +13,12 @@ export const SERVICIOS = [
             "Capacitación de los equipos de campo."
         ],
         tecnologias: ["QField", "QFieldCloud", "Mergin Maps", "Survey123", "Field Maps"],
-        asunto: "GIS móvil",
+        asunto: "Consulta sobre GIS móvil",
         destacado: false
     },
     {
         id: "bases-datos",
-        titulo: "Bases de datos espaciales",
+        titulo: "Bases de datos",
         icono: "bases-datos",
         descripcionCorta: "Diseño, implementación y administración de bases de datos geoespaciales.",
         resumen: "Diseño e implemento bases de datos espaciales para organizar, almacenar, consultar y gestionar información geográfica y alfanumérica.",
@@ -31,7 +31,7 @@ export const SERVICIOS = [
             "Gestión de respaldos y recuperación de datos."
         ],
         tecnologias: ["PostgreSQL", "PostGIS", "GeoPackage", "File Geodatabase", "SQL"],
-        asunto: "Bases de datos espaciales",
+        asunto: "Consulta sobre bases de datos",
         destacado: false
     },
     {
@@ -48,7 +48,7 @@ export const SERVICIOS = [
             "Optimización de ortofotos en formato COG para su publicación web."
         ],
         tecnologias: ["Python", "PyQGIS", "ArcPy", "GDAL", "SQL"],
-        asunto: "Automatización GIS",
+        asunto: "Consulta sobre automatización GIS",
         destacado: false
     },
     {
@@ -64,7 +64,7 @@ export const SERVICIOS = [
             "Generación de fichas y reportes por lotes mediante Atlas y Map Series."
         ],
         tecnologias: ["QGIS", "ArcGIS Desktop", "ArcGIS Pro", "GDAL"],
-        asunto: "Producción cartográfica",
+        asunto: "Consulta sobre producción cartográfica",
         destacado: false
     },
     {
@@ -79,7 +79,7 @@ export const SERVICIOS = [
             "Desarrollo de APIs REST y consumo de servicios WMS y WFS."
         ],
         tecnologias: ["HTML", "CSS", "JavaScript", "React", "Astro", "Leaflet", "FastAPI", "ArcGIS Online"],
-        asunto: "Desarrollo Web GIS",
+        asunto: "Consulta sobre desarrollo Web GIS",
         destacado: false
     },
     {
@@ -97,7 +97,7 @@ export const SERVICIOS = [
             "Mantenimiento y respaldo de servicios e infraestructura."
         ],
         tecnologias: ["Linux", "Docker", "Nginx", "GeoServer", "PostGIS", "Mergin Maps CE", "QFieldCloud"],
-        asunto: "Servidores GIS",
+        asunto: "Consulta sobre servidores GIS",
         destacado: false
     },
     {
@@ -114,7 +114,7 @@ export const SERVICIOS = [
         ],
         tecnologias: ["Open Source", "Esri", "Soluciones híbridas"],
         encabezadoTecnologias: "Enfoque tecnológico",
-        asunto: "Soluciones GIS integrales",
+        asunto: "Consulta sobre soluciones GIS integrales",
         destacado: true
     }
 ];

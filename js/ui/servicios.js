@@ -1,4 +1,5 @@
 import { SERVICIOS, PASOS_TRABAJO } from "../datos/servicios.js";
+import { fijarAsunto } from "./contacto.js";
 
 function crearIcono(id, clase = "icono-servicio") {
     const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
@@ -30,20 +31,13 @@ export function initServicios() {
     const proceso = dialog.querySelector(".service-dialog-process");
     const etapas = dialog.querySelector(".etapas-trabajo");
     const panelEtapa = dialog.querySelector("#etapa-panel");
-    const asunto = document.querySelector("#contact-subject");
     const mensaje = document.querySelector("#contact-message");
     const anuncio = document.querySelector("#service-subject-announcement");
-    const contacto = document.querySelector("#contact");
+    const formulario = document.querySelector("#contact-form");
     const porId = new Map(SERVICIOS.map((servicio) => [servicio.id, servicio]));
     let disparador = null;
     let devolverFoco = true;
     let servicioActual = null;
-
-    // El catálogo y las opciones del formulario deben mantenerse sincronizados.
-    const opciones = new Set([...asunto.options].map((opcion) => opcion.textContent));
-    SERVICIOS.forEach(({ asunto: nombre }) => {
-        if (!opciones.has(nombre)) console.warn(`Falta la opción de asunto: ${nombre}`);
-    });
 
     SERVICIOS.forEach((servicio) => {
         const tarjeta = document.createElement("li");
@@ -163,11 +157,9 @@ export function initServicios() {
         if (!servicioActual) return;
         devolverFoco = false;
         dialog.close();
-        asunto.value = servicioActual.asunto;
+        fijarAsunto(servicioActual.asunto);
         anuncio.textContent = `Asunto seleccionado: ${servicioActual.asunto}`;
-        // Se desplaza al campo del asunto (no al inicio de la sección) para que
-        // el asunto elegido y el mensaje queden visibles también en móvil.
-        (asunto.closest(".contact-field") ?? contacto).scrollIntoView({
+        formulario.scrollIntoView({
             block: "start",
             behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"
         });

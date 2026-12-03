@@ -2,6 +2,17 @@
    FORMULARIO DE CONTACTO
    ================================================== */
 
+const ASUNTO_PREDETERMINADO = "Nueva consulta desde GEOAVILA";
+
+export function fijarAsunto(texto) {
+    document.querySelector("#contact-subject").value = texto;
+}
+
+export function restablecerAsunto() {
+    fijarAsunto(ASUNTO_PREDETERMINADO);
+    document.querySelector("#service-subject-announcement").textContent = "";
+}
+
 export function initContacto() {
     const form = document.querySelector("#contact-form");
     const status = document.querySelector("#contact-status");
@@ -11,6 +22,15 @@ export function initContacto() {
     }
 
     const submitButton = form.querySelector(".contact-submit");
+
+    form.addEventListener("reset", restablecerAsunto);
+
+    document.addEventListener("click", (event) => {
+        const enlace = event.target.closest('a[href="#contact"]');
+        if (enlace && !enlace.classList.contains("service-dialog-cta")) {
+            restablecerAsunto();
+        }
+    });
 
     form.addEventListener("submit", async (event) => {
         event.preventDefault();
@@ -35,6 +55,7 @@ export function initContacto() {
             }
 
             form.reset();
+            restablecerAsunto();
             status.classList.remove("is-success", "is-error");
             status.textContent = "Gracias, tu mensaje fue enviado. Te responderé pronto.";
             status.classList.add("is-success");
