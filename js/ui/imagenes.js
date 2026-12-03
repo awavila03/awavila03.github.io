@@ -1,4 +1,4 @@
-export const TARJETA = "(min-width: 1280px) 260px, (min-width: 1024px) 292px, (min-width: 768px) 334px, calc(100vw - 58px)";
+export const DESTACADO = "(min-width: 1280px) 720px, (min-width: 1024px) 60vw, (min-width: 768px) 50vw, calc(100vw - 32px)";
 export const DIALOGO = "(min-width: 1280px) 552px, (min-width: 1024px) 464px, (min-width: 768px) 620px, calc(100vw - 46px)";
 
 export function atributosImagen(imagen, sizes) {

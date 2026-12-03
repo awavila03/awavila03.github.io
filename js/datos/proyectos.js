@@ -287,12 +287,98 @@ export const proyectos = [
     zoom: 9,
     fecha_inicio: "2021-09",
     fecha_final: "2022-10"
+  },
+
+  // Imágenes provisionales; contenido pendiente de revisión editorial.
+  {
+    id: "doctor-del-agua",
+    titulo: "Doctor del Agua",
+    filtro: "desarrollo-gis",
+    categoria: "Aplicaciones Web GIS",
+    estado: "Entregado",
+    imagen: { base: "images/casos/provisional-doctor-del-agua", anchos: [480, 800, 1200], ancho: 1200, alto: 750, provisional: true },
+    descripcionCorta: "Desarrollo de geoportales y detector de fugas.",
+    caseStudy: {
+      tagline: "Diseño, desarrollo e implementación de aplicaciones web geoespaciales y herramientas de análisis de información, integradas al sitio web del cliente mediante una infraestructura tecnológica independiente.",
+      contribution: [
+        "Diseño e implementación de la arquitectura del sistema.",
+        "Diseño y normalización de la base de datos espacial.",
+        "Procesamiento y migración de información geoespacial.",
+        "Desarrollo de APIs REST mediante FastAPI.",
+        "Desarrollo de interfaces web y geoportales interactivos.",
+        "Integración de Gemini API para la extracción de datos de recibos.",
+        "Programación de la lógica de negocio del detector de fugas.",
+        "Configuración y despliegue de aplicaciones en un VPS.",
+        "Integración de las aplicaciones con Wix."
+      ],
+      solution: [
+        "Geoportal de redes: visualización y consulta espacial de redes de agua potable y alcantarillado.",
+        "Geoportal de pozos: visualización y consulta de pozos mediante agrupación dinámica de puntos.",
+        "Detector de fugas: extracción de información de recibos de agua mediante inteligencia artificial y evaluación de los datos mediante reglas de negocio programadas."
+      ],
+      outcome: "Entregado.",
+      technologies: ["HTML", "CSS", "JavaScript", "Leaflet", "Python", "FastAPI", "PostgreSQL", "PostGIS", "Gemini API", "Docker", "Nginx", "Debian", "Wix"]
+    },
+    fecha_inicio: "2026-10-05",
+    fecha_final: "2026-11-24"
+  },
+  {
+    id: "navifiber",
+    titulo: "NaviFiber",
+    filtro: "desarrollo-web",
+    categoria: "Sitio web corporativo",
+    estado: "En desarrollo",
+    imagen: { base: "images/casos/provisional-navifiber", anchos: [480, 800, 1200], ancho: 1200, alto: 750, provisional: true },
+    descripcionCorta: "Diseño y desarrollo de un sitio web corporativo.",
+    caseStudy: {
+      tagline: "Desarrollo de un sitio web corporativo orientado a la presentación de servicios, productos y proyectos de un taller especializado en trabajos de fibra de vidrio y a facilitar el contacto con clientes potenciales.",
+      contribution: [
+        "Diseño de identidad visual.",
+        "Diseño y desarrollo de interfaces adaptables.",
+        "Implementación de un catálogo de servicios y proyectos.",
+        "Implementación de temas claro y oscuro.",
+        "Transiciones fluidas entre páginas.",
+        "Integración de canales de contacto mediante WhatsApp.",
+        "Desarrollo mediante Astro con salida estática."
+      ],
+      outcome: "En desarrollo. El desarrollo está en pausa a la espera del material fotográfico definitivo del cliente.",
+      technologies: ["Astro", "HTML", "CSS", "JavaScript"]
+    },
+    fecha_inicio: "2026-11-11"
   }
 ];
 
+function fechaValida(fecha) {
+    return typeof fecha === "string" && /^\d{4}-(0[1-9]|1[0-2])(?:-(0[1-9]|[12]\d|3[01]))?$/.test(fecha);
+}
+
+// En desarrollo, terminados y sin fechas válidas, en ese orden.
+function grupoProyecto(proyecto) {
+    if (fechaValida(proyecto.fecha_final)) return 1;
+    if (fechaValida(proyecto.fecha_inicio)) return 0;
+    return 2;
+}
+
+function compararFechasDesc(fechaA, fechaB) {
+    if (fechaA === fechaB) return 0;
+    return fechaA > fechaB ? -1 : 1;
+}
+
+// sort es estable: los proyectos sin fechas conservan el orden del catálogo.
+function compararProyectos(proyectoA, proyectoB) {
+    const grupoA = grupoProyecto(proyectoA);
+    const grupoB = grupoProyecto(proyectoB);
+    if (grupoA !== grupoB) return grupoA - grupoB;
+    if (grupoA === 2) return 0;
+    if (grupoA === 0) return compararFechasDesc(proyectoA.fecha_inicio, proyectoB.fecha_inicio);
+
+    const porFinal = compararFechasDesc(proyectoA.fecha_final, proyectoB.fecha_final);
+    if (porFinal !== 0) return porFinal;
+    const inicioA = fechaValida(proyectoA.fecha_inicio) ? proyectoA.fecha_inicio : "";
+    const inicioB = fechaValida(proyectoB.fecha_inicio) ? proyectoB.fecha_inicio : "";
+    return compararFechasDesc(inicioA, inicioB);
+}
+
 export function initProyectos() {
-    return [...proyectos].sort(
-        (projectA, projectB) =>
-            projectB.fecha_final.localeCompare(projectA.fecha_final)
-    );
+    return [...proyectos].sort(compararProyectos);
 }

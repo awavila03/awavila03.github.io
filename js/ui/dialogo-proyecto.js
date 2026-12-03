@@ -39,6 +39,34 @@ export function initDialogoProyecto(sortedProjects) {
         }).format(date);
     }
 
+    function setHidden(element, hidden) {
+        element.hidden = hidden;
+        // Las reglas display del diálogo prevalecen sobre el atributo hidden.
+        element.style.display = hidden ? "none" : "";
+    }
+
+    function hasContent(value) {
+        return Array.isArray(value)
+            ? value.length > 0
+            : typeof value === "string" && value.trim() !== "";
+    }
+
+    function fillList(list, items) {
+        list.replaceChildren();
+        for (const item of items ?? []) {
+            const element = document.createElement("li");
+            element.textContent = item;
+            list.append(element);
+        }
+    }
+
+    function fillTextSection(id, value) {
+        const content = document.querySelector(id);
+        const visible = hasContent(value);
+        content.textContent = visible ? value : "";
+        setHidden(content.closest(".project-case-section"), !visible);
+    }
+
 
     /* Abrir y completar el caso de estudio */
 
@@ -59,10 +87,10 @@ export function initDialogoProyecto(sortedProjects) {
             "#project-dialog-title"
         ).textContent = project.titulo;
 
-        document.querySelector(
-            "#project-dialog-tagline"
-        ).textContent =
-            project.caseStudy.tagline;
+        const caseStudy = project.caseStudy;
+        const tagline = document.querySelector("#project-dialog-tagline");
+        tagline.textContent = caseStudy.tagline ?? "";
+        setHidden(tagline, !hasContent(caseStudy.tagline));
 
         const dialogImage = document.querySelector(
             "#project-dialog-image"
@@ -78,59 +106,59 @@ export function initDialogoProyecto(sortedProjects) {
         dialogImage.alt =
             `Vista del proyecto ${project.titulo}`;
 
-        document.querySelector(
-            "#project-dialog-dates"
-        ).textContent =
-            `${formatProjectDate(
-            project.fecha_inicio
-        )} — ${formatProjectDate(
-            project.fecha_final
-        )}`;
+        const metadata = document.querySelector(".project-case-metadata");
+        const dates = document.querySelector("#project-dialog-dates");
+        const hasDates = hasContent(project.fecha_inicio) && hasContent(project.fecha_final);
+        dates.textContent = hasDates
+            ? `${formatProjectDate(project.fecha_inicio)} — ${formatProjectDate(project.fecha_final)}`
+            : "";
+        setHidden(dates.parentElement, !hasDates);
 
-        document.querySelector(
-            "#project-dialog-client"
-        ).textContent = project.cliente;
+        for (const [id, value] of [
+            ["#project-dialog-client", project.cliente],
+            ["#project-dialog-company", project.empresa],
+            ["#project-dialog-role", caseStudy.role]
+        ]) {
+            const field = document.querySelector(id);
+            field.textContent = value ?? "";
+            setHidden(field.parentElement, !hasContent(value));
+        }
+        setHidden(metadata, ![...metadata.children].some((item) => !item.hidden));
 
-        document.querySelector(
-            "#project-dialog-company"
-        ).textContent = project.empresa;
+        fillTextSection("#project-dialog-challenge", caseStudy.challenge);
+        fillTextSection("#project-dialog-outcome", caseStudy.outcome);
 
-        document.querySelector(
-            "#project-dialog-role"
-        ).textContent =
-            project.caseStudy.role;
+        let contribution = document.querySelector("#project-dialog-contribution");
+        const contributionIsList = Array.isArray(caseStudy.contribution);
+        if (contributionIsList !== (contribution.tagName === "UL")) {
+            const replacement = document.createElement(contributionIsList ? "ul" : "p");
+            replacement.id = "project-dialog-contribution";
+            if (contributionIsList) replacement.className = "project-case-solution";
+            contribution.replaceWith(replacement);
+            contribution = replacement;
+        }
+        if (contributionIsList) {
+            fillList(contribution, caseStudy.contribution);
+        } else {
+            contribution.textContent = caseStudy.contribution ?? "";
+        }
+        setHidden(contribution.closest(".project-case-section"), !hasContent(caseStudy.contribution));
 
-        document.querySelector(
-            "#project-dialog-challenge"
-        ).textContent =
-            project.caseStudy.challenge;
+        const solution = document.querySelector("#project-dialog-solution");
+        fillList(solution, caseStudy.solution);
+        setHidden(solution.closest(".project-case-section"), !hasContent(caseStudy.solution));
 
-        document.querySelector(
-            "#project-dialog-contribution"
-        ).textContent =
-            project.caseStudy.contribution;
+        let sectionNumber = 0;
+        for (const section of document.querySelectorAll(".project-case-narrative .project-case-section")) {
+            if (!section.hidden) {
+                section.querySelector(".project-case-number").textContent =
+                    String(++sectionNumber).padStart(2, "0");
+            }
+        }
 
-        document.querySelector(
-            "#project-dialog-outcome"
-        ).textContent =
-            project.caseStudy.outcome;
-
-        document.querySelector(
-            "#project-dialog-solution"
-        ).innerHTML =
-            project.caseStudy.solution
-                .map((step) => `<li>${step}</li>`)
-                .join("");
-
-        document.querySelector(
-            "#project-dialog-technologies"
-        ).innerHTML =
-            project.caseStudy.technologies
-                .map(
-                    (technology) =>
-                        `<li>${technology}</li>`
-                )
-                .join("");
+        const technologies = document.querySelector("#project-dialog-technologies");
+        fillList(technologies, caseStudy.technologies);
+        setHidden(technologies.closest(".project-case-technologies"), !hasContent(caseStudy.technologies));
 
         /*
          * Primer reinicio antes de abrir. Esto limpia
