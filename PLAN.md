@@ -24,11 +24,13 @@ fuera de git) revisada por Claude Code.
    reclamaciones y mapas por proyecto con GeoJSON y COG.
 
 > **Estado del repositorio (02-12-2026):** rama de desarrollo
-> `portafolio-v3`; último commit funcional publicado `8b4181d`; `main`,
+> `portafolio-v3`; último commit funcional publicado: cierre de la 4.3a; `main`,
 > `portafolio-v3` y sus remotas sincronizadas; sitio publicado en
 > https://portafolio.geoavila.work (GitHub Pages, `CNAME`). Inicio, Sobre mí
-> y Servicios están cerrados; la siguiente etapa es la 4.3 (Proyectos). El
-> contexto para retomar el trabajo está en [CONTEXTO.md](CONTEXTO.md).
+> y Servicios están cerrados. La 4.3a (sección Proyectos) está completada
+> y publicada; sigue la 4.3b
+> (diseño de diálogos). El contexto para retomar el trabajo está en
+> [CONTEXTO.md](CONTEXTO.md).
 
 > **Reorganización del 30-11-2026 (Ángel):** prioridad a terminar y publicar
 > la v3 en GitHub Pages sin ampliar el alcance. Ver «Orden de trabajo» en
@@ -46,7 +48,7 @@ fuera de git) revisada por Claude Code.
 | Perfiles | ~~Selector de dos perfiles con `?perfil=`~~ **Descartado (30-11-2026):** un único posicionamiento que integra GIS y desarrollo. Sin selector, sin `?perfil=`, sin persistencia ni contenidos duplicados. Título: «Especialista y desarrollador GIS» (4.1). |
 | Servicios | Sección de servicios en lugar de Workflow: seis servicios más «Soluciones GIS integrales» destacada (etapa 4.2, cerrada). |
 | Anchos y alturas | Se mantiene el ancho máximo de los contenedores (`--content-width: 1200px`); otro ancho para Proyectos solo si su diseño lo justifica. No se fuerza que una sección quepa en una pantalla móvil a costa de la legibilidad. |
-| Proyectos | Una sección con al menos dos tipos (infraestructura GIS; desarrollo web y aplicaciones GIS) y campos opcionales por tipo (etapa 4.3). |
+| Proyectos | Una sección con al menos dos tipos (infraestructura GIS; desarrollo web y aplicaciones GIS) y campos opcionales por tipo (etapa 4.3). Desde la 4.3a: proyecto destacado con miniaturas y filtros independientes (Interferencias, Desarrollo GIS, Desarrollo web) que solo aparecen si tienen proyectos; `filtro` opcional en el catálogo, `interferencias` por defecto (el trabajo en infraestructura fue la identificación, el inventario y el diagnóstico de interferencias). Orden cronológico automático: en desarrollo primero (por inicio), luego terminados (por fin; empate, por inicio) y sin fechas al final. |
 | Identidad | Recursos aprobados en `geoavila-identidad/06-entregables/`; no se rediseñan. Solo se copian los necesarios, con procedencia y SHA-256 (etapa 3b.5). |
 | Leaflet | Se conserva; se carga solo al abrir un proyecto (después de modularizar). |
 | Imágenes sin uso | Se borran `images/Proyectos/Imagen6.jpg` e `images/ubicacion.png`. |
@@ -971,6 +973,67 @@ está en 4.1 y 4.2; este bloque prevalece donde difieran):
   un hueco desde mayo de 2026). Al sustituirlo se conserva la ruta
   `documentos/CV-Angel-Avila-GIS.pdf`.
 
+#### 4.3a — Sección Proyectos: proyecto destacado y filtros (completada)
+- **Exploración:** prototipos aislados en `auditoria/prototipo-43/` (A,
+  carrusel de tarjetas; C, proyecto destacado). Ángel eligió C y aprobó tres
+  rondas de refinado (filtros compactos, flechas de producción a los lados
+  de las miniaturas, contador, reserva de líneas, 4:3 en tablet).
+- **Producción:** `index.html` (interior de `#projects`),
+  `css/secciones/proyectos.css` (reescrito), `js/ui/proyectos.js` (nuevo;
+  sustituye a `js/ui/carrusel.js`), `js/app.js`, `js/ui/imagenes.js`
+  (`DESTACADO`), `js/datos/proyectos.js` (Doctor del Agua y NaviFiber;
+  fechas reales y orden cronológico automático) y `js/ui/dialogo-proyecto.js`
+  (oculta lo ausente, renumera y usa `textContent`; sin cambios visuales).
+- **Catálogo:** Doctor del Agua (`desarrollo-gis`, «Aplicaciones Web GIS»,
+  2026-10-05 a 2026-11-24, entregado) y NaviFiber (`desarrollo-web`, «Sitio
+  web corporativo», desde 2026-11-11, en desarrollo; sin fecha de fin).
+  Orden resultante: NaviFiber, Doctor del Agua y los seis de interferencias.
+- **Filtro «Interferencias»:** sustituye a «Infraestructura» como filtro e
+  identificador (`interferencias`); las etiquetas específicas y la
+  descripción de la sección no cambian.
+  Imágenes provisionales `images/casos/provisional-{doctor-del-agua,navifiber}-*.webp`.
+- **Diagnóstico del carrusel anterior:** solo «Ver caso» (81×32 px) abría el
+  detalle; `setPointerCapture` sin umbral impedía que un toque sobre la
+  tarjeta llegara a ser clic.
+- **Ajustes finales (aprobados por Ángel):**
+  - La fila de miniaturas no muestra la barra de desplazamiento nativa
+    (`scrollbar-width: none` y `::-webkit-scrollbar`). Se sigue desplazando
+    con gestos, con las flechas y al elegir una miniatura.
+  - La reserva del título por debajo de 1024 px baja a 2 líneas. Los títulos
+    más largos crecen sin truncarse y bajan la navegación unos 26 px por línea
+    extra: Huarmey y Cansas entre 320 y 390 px, y además Tumbes y
+    Chicama-Virú a 320 px. A 768 px la altura la fija la imagen 4:3 y la
+    navegación no se mueve.
+  - Las descripciones cortas pasan a ser «Desarrollo de geoportales y
+    detector de fugas.» (Doctor del Agua) y «Diseño y desarrollo de un sitio
+    web corporativo.» (NaviFiber). Los diálogos no cambian.
+- **Fallo previo corregido (commit propio):** por debajo de 1024 px la
+  imagen del diálogo tomaba la altura del atributo `height` (903 px);
+  `height: auto` en `.project-dialog-image img` en
+  `css/componentes/dialogo-proyecto.css`.
+- **Pruebas:** `auditoria/herramientas/proyectos43a.mjs`, 88/88. Cada
+  ancho comprueba tres cosas:
+  - Los proyectos con títulos de hasta 2 líneas dejan la navegación
+    exactamente en la misma posición; un título más largo solo puede bajarla
+    lo que ocupan sus líneas extra.
+  - Ningún título ni descripción corta se recorta.
+  - La fila de miniaturas no tiene barra nativa y sigue siendo desplazable.
+
+#### 4.3b — Diseño de diálogos (siguiente, no iniciada)
+- Los diálogos deberán admitir enlaces opcionales a demostraciones,
+  repositorios y sitios web.
+
+#### Trabajos futuros de proyectos (documentados, no se implementan aún)
+- **Doctor del Agua:** demo frontend independiente con datos simulados;
+  reconstrucción de interfaces en Penpot para su presentación pública;
+  diagramas técnicos y capturas. No publicar código ni información privada
+  del cliente.
+- **NaviFiber:** capturas definitivas; enlace al repositorio original;
+  enlace al sitio oficial cuando se publique.
+- **Geoportal de monitoreo de agua del río Rímac:** proyecto académico
+  propio; categoría futura Desarrollo GIS; pendiente de mejoras,
+  documentación y publicación. No se incorpora todavía al catálogo.
+
 ### Etapa 5 — Política de privacidad
 - **Objetivo:** informar el tratamiento de datos del formulario (Ley 29733 y
   su reglamento de 2025).
@@ -1039,7 +1102,8 @@ está en 4.1 y 4.2; este bloque prevalece donde difieran):
 
 ## Pendientes y preguntas abiertas
 
-- Textos de Doctor del Agua y NaviFiber (4.3).
+- Revisión editorial, fechas e imágenes definitivas de Doctor del Agua y
+  NaviFiber (4.3; primera versión incorporada en la 4.3a).
 - Validación legal de privacidad y libro de reclamaciones (etapas 5 y 7).
 - Servicio de correo para el libro (etapa 7).
 - Lectura de COG: teselas en Worker o en navegador (etapa 8).
@@ -1048,11 +1112,9 @@ está en 4.1 y 4.2; este bloque prevalece donde difieran):
 - Imagen de `drenaje-tumbes` provisional (captura de 794 px): Ángel
   recuperará una del proyecto y se generarán sus variantes con
   `scripts/imagenes.py`. No bloquea ninguna etapa.
-- Observar en la validación final (9a): la prueba 8 de `teclado.mjs`
-  (`inert` del carrusel 50 ms después de «siguiente» con movimiento
-  reducido) falló una vez de forma intermitente en la 4.2; en 8 repeticiones
-  no se reprodujo, ni con servicios ni sin ellos, y el estado `inert` fue
-  siempre correcto. No se modifica el carrusel.
+- ~~Prueba 8 intermitente de `teclado.mjs` (`inert` del carrusel)~~: deja de
+  aplicar; el carrusel se eliminó en la 4.3a. `teclado.mjs` queda obsoleto y
+  su cobertura de Proyectos pasa a `proyectos43a.mjs` (88 pruebas).
 - Herramientas de auditoría (`auditoria/herramientas/`, fuera de git): se
   conservan para las siguientes etapas; posibilidad de versionarlas más
   adelante en un repositorio privado (sin ampliar el alcance actual).
@@ -1086,7 +1148,9 @@ está en 4.1 y 4.2; este bloque prevalece donde difieran):
 | 4.2 | Completada | 2026-12-02 | «Sustituye Workflow por la sección de servicios con diálogo adaptable y asunto preseleccionado»; foto del hero aparte: «Recupera las dimensiones originales de la fotografía del hero en móvil» | Codex: catálogo, tarjetas, diálogo adaptable, select de asunto, selector «Cómo trabajo» y ajustes finales. Claude: sprite de iconos, CTA al campo del asunto, regla compartida `.descripcion-seccion`, altura del panel y verificación. Verificado: textos exactos de 7 tarjetas y 7 diálogos; preselección de los 7 asuntos; selector con ratón y teclado; 320–1280 en ambos temas sin desbordamiento; diálogo de proyectos 8/8; consola sin errores. |
 | Cierre 4.1–4.2 | Completado | 2026-12-02 | 942252b, c657e81, 8b4181d | Descripción general de Servicios, `descripcionCorta` propia de la tarjeta integral (Claude, cambio menor) y nueva redacción e indicadores de Sobre mí (Codex). Verificado: textos exactos, 4 indicadores uniformes en 1280/375/320, ambos temas, sin desbordamiento, contraste AA. |
 | Documentación | Completada | 2026-12-02 | «Actualiza documentación y contexto de continuidad para la etapa 4.3» | PLAN.md, README.md, AGENTS.md, licencias y CONTEXTO.md al día. |
-| 4.3 | Pendiente | | | |
+| 4.3a | Completada | 2026-12-02 | «Implementa el proyecto destacado con miniaturas, filtros y orden cronológico»; «Corrige la altura de las imágenes en los diálogos de proyectos» | Codex: prototipos A y C, refinados, traslado a producción, catálogo, «Interferencias», fechas, orden cronológico y altura de la imagen del diálogo. Claude: correcciones menores (supresión de clic tras arrastre en A, altura de miniaturas, `scroll-snap` de la fila, proporción 4:3 en tablet, orden `srcset`/`src` que evitaba descargar 800 px en móvil), pruebas y documentación. Ajustes finales: sin barra nativa en las miniaturas, reserva de título de 2 líneas y descripciones cortas de Doctor del Agua y NaviFiber. Verificado: 88/88, diálogo 8/8, contraste y estados 0 fallos, Inicio, Sobre mí, Servicios y Contacto idénticos a la base, sin errores de consola. |
+| 4.3b | Pendiente | | | Diseño de diálogos. |
+| 4.3 (resto) | Pendiente | | | Revisión editorial de proyectos y CV. |
 | 5 | Pendiente | | | |
 | 9a | Pendiente | | | |
 | 3b.4.3–3b.4.5 | Postergadas | | | En el repositorio de identidad. |

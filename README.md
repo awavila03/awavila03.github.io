@@ -23,7 +23,7 @@ El sitio se organiza en cinco secciones:
 - **Diseño responsive** para celulares, tablets y escritorio.
 - **Tema claro y oscuro:** sigue la preferencia del sistema y recuerda la elección del usuario.
 - **Servicios:** siete servicios con un diálogo de detalle adaptable (centrado en escritorio y panel inferior en móvil); cada servicio puede preseleccionar el asunto del formulario de contacto.
-- **Proyectos:** casos de estudio generados desde un catálogo central, ordenados por fecha y presentados en un carrusel con arrastre, flechas e indicadores.
+- **Proyectos:** casos de estudio generados desde un catálogo central, presentados como proyecto destacado con miniaturas, flechas y filtros por tipo (Interferencias, Desarrollo GIS y Desarrollo web) que solo aparecen cuando hay proyectos de esa categoría, en orden cronológico automático (en desarrollo primero).
 - **Diálogo de caso de estudio** con `<dialog>` nativo, gestión de foco y mapa interactivo.
 - **Mapas con Leaflet**, que se cargan solo al abrir un proyecto.
 - **Formulario de contacto** integrado con FormSubmit.
@@ -41,7 +41,7 @@ El sitio se organiza en cinco secciones:
 ├── js/
 │   ├── app.js                            # Punto de entrada (ES modules)
 │   ├── datos/                            # Catálogos de servicios y proyectos
-│   ├── ui/                               # Menú, tema, servicios, carrusel, diálogos y contacto
+│   ├── ui/                               # Menú, tema, servicios, proyectos, diálogos y contacto
 │   ├── mapas/                            # Carga diferida de Leaflet y mapa de cada proyecto
 │   └── vendor/leaflet.js
 ├── fonts/                                # Work Sans y Righteous (WOFF2)

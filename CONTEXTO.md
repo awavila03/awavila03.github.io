@@ -1,7 +1,8 @@
 # CONTEXTO.md — Continuidad del portafolio GEOAVILA v3
 
 Resumen para retomar el trabajo en una conversación nueva. Actualizado el
-02-12-2026, antes de iniciar la **etapa 4.3 — Proyectos**. Para el detalle
+02-12-2026, al cerrar la **etapa 4.3a — Proyectos** (pendiente del commit
+que autorice Ángel). Para el detalle
 de las decisiones y el registro de etapas, ver [PLAN.md](PLAN.md); para las
 reglas de trabajo, [AGENTS.md](AGENTS.md).
 
@@ -9,18 +10,21 @@ reglas de trabajo, [AGENTS.md](AGENTS.md).
 
 - **Rama de desarrollo:** `portafolio-v3`. Se publica integrando en `main`
   por *fast-forward* cuando Ángel lo autoriza.
-- **Último commit funcional publicado:** `8b4181d` («Optimiza el contenido y
-  la distribución de indicadores de Sobre mí»). Después solo hay un commit
-  documental. `main`, `portafolio-v3` y sus remotas están sincronizadas.
+- **Último commit funcional publicado:** «Corrige la altura de las imágenes
+  en los diálogos de proyectos» (cierre de la 4.3a). Después solo hay un
+  commit documental. `main`, `portafolio-v3` y sus remotas están
+  sincronizadas.
 - **Sitio publicado:** https://portafolio.geoavila.work (GitHub Pages con
   `CNAME`).
 - **Secciones cerradas:** Inicio, Sobre mí y Servicios. No se reabren salvo
   que Ángel lo pida.
 - **Etapas completadas:** 0, 1a, 1b, 2a, 2b, 3 (3.1–3.4), 3b.1–3b.4.2 (en el
-  repositorio de identidad), 3b.5, 4.1, 4.2 y los ajustes de cierre de
-  Inicio, Sobre mí y Servicios.
-- **Siguiente:** 4.3 (Proyectos, contenido profesional y CV) → 5 (política
-  de privacidad) → 9a (validación y publicación final).
+  repositorio de identidad), 3b.5, 4.1, 4.2, los ajustes de cierre de
+  Inicio, Sobre mí y Servicios, y la 4.3a (sección Proyectos con proyecto
+  destacado y filtros; publicada).
+- **Siguiente:** 4.3b (diseño de los diálogos de proyecto) → resto de la 4.3
+  (revisión editorial de proyectos y CV) → 5 (política de privacidad) → 9a
+  (validación y publicación final).
 - **Postergadas, no canceladas:** 3b.4.3–3b.4.5, 6 (Cloudflare), 7 (libro de
   reclamaciones), 8 (mapas con GeoJSON y COG) y 9b (auditoría definitiva).
 
@@ -30,7 +34,7 @@ reglas de trabajo, [AGENTS.md](AGENTS.md).
   Rutas relativas. Las librerías se guardan en `js/vendor/` y
   `css/vendor/`; las fuentes Work Sans y Righteous son WOFF2 locales.
 - **JavaScript:** ES modules. `js/app.js` inicia `js/ui/*` (menú, tema,
-  servicios, carrusel, diálogos, contacto e imágenes). Los catálogos están
+  servicios, proyectos, diálogos, contacto e imágenes). Los catálogos están
   en `js/datos/` (`servicios.js`, `proyectos.js`) y los mapas en
   `js/mapas/` (`cargar-leaflet.js`, que carga Leaflet solo al abrir un
   proyecto, y `mapa-proyecto.js`).
@@ -83,66 +87,87 @@ reglas de trabajo, [AGENTS.md](AGENTS.md).
   `body.dialog-open` bloquea el desplazamiento de la página. Se cierra con
   la X, Escape o un clic en el fondo exterior.
 
-## 4. Sección Proyectos: estructura actual
+## 4. Sección Proyectos: estructura actual (desde la 4.3a)
 
 **Marcado** (`index.html`, `<section id="projects">`):
-- Encabezado con «Proyectos» y la descripción: «Estos proyectos muestran
-  cómo he aplicado GIS ante distintos retos de infraestructura, equipos de
-  trabajo y condiciones de campo.»
-- Carrusel (`.projects-carousel`, `#projects-list`) con flechas e
-  indicadores.
+- Encabezado con «Proyectos» y la descripción: «Trabajos que reflejan mi
+  trayectoria profesional en infraestructura, programación y desarrollo
+  tecnológico.»
+- Barra de filtros `#projects-filters` (oculta si solo hay una categoría),
+  proyecto destacado en `#projects-list`, navegación `.projects-nav`
+  (flechas a los lados de la fila `#projects-thumbs` y contador «n / N»
+  debajo) y región viva `#projects-status`.
 - Diálogo `#project-dialog`.
 
-**Datos** (`js/datos/proyectos.js`): seis proyectos profesionales de
-infraestructura, ordenados por `fecha_final` de más reciente a más antiguo.
-Cada proyecto tiene estos campos:
-- `id`, `titulo`, `categoria`, `empresa`, `cliente`, `descripcionCorta`.
-- `imagen`: `base`, `anchos`, `ancho` y `alto`.
-- `caseStudy`: `role`, `tagline`, `challenge`, `contribution`,
-  `solution[]`, `outcome` y `technologies[]`.
-- `capas`, `centro` y `zoom`.
-- `fecha_inicio` y `fecha_final`.
+**Datos** (`js/datos/proyectos.js`): ocho proyectos, ordenados por
+`initProyectos()` de forma automática (el orden del array no importa):
+1. En desarrollo (`fecha_inicio` sin `fecha_final`), por inicio descendente.
+2. Terminados, por `fecha_final` descendente; empate, por inicio.
+3. Sin fechas válidas, al final y en el orden del catálogo.
+Fechas en `AAAA-MM` o `AAAA-MM-DD`. Orden actual: NaviFiber (desde
+2026-11-11, en desarrollo), Doctor del Agua (2026-10-05 a 2026-11-24),
+Rímac, Tumbes, Huarmey, Casma, Cansas y Chicama-Virú. Los filtros conservan
+ese orden. Campos:
+- `id`, `titulo`, `categoria` (etiqueta visible), `descripcionCorta`,
+  `imagen` (`base`, `anchos`, `ancho`, `alto`).
+- `filtro` (opcional): `interferencias` (valor por defecto),
+  `desarrollo-gis` o `desarrollo-web`. «Interferencias» sustituye a
+  «Infraestructura» como filtro porque el trabajo en esos proyectos fue la
+  identificación, el inventario y el diagnóstico de interferencias; las
+  etiquetas `categoria` («Infraestructura Vial», etc.) no cambian.
+- Opcionales: `empresa`, `cliente`, `estado`, `fecha_inicio`,
+  `fecha_final`, `capas`, `centro`, `zoom`.
+- `caseStudy`: `tagline`, `role`, `challenge`, `contribution` (texto o
+  lista), `solution[]`, `outcome`, `technologies[]`; todos opcionales.
 
-Los seis IDs son: `defensa-rio-rimac`, `drenaje-tumbes`,
-`via-huarmey-salaverry-viru`, `via-casma`, `defensa-qda-cansas` y
-`defensa-rio-chicama-viru`.
+IDs: `defensa-rio-rimac`, `drenaje-tumbes`, `via-huarmey-salaverry-viru`,
+`via-casma`, `defensa-qda-cansas`, `defensa-rio-chicama-viru`,
+`doctor-del-agua` y `navifiber`. Las imágenes de los dos últimos son
+provisionales (`images/casos/provisional-<id>-*.webp`).
 
-**Tarjeta** (`js/ui/carrusel.js`):
-- Muestra imagen, número, categoría, título, descripción corta y el botón
-  «Ver caso →».
-- Se genera con plantillas `innerHTML` a partir del catálogo local.
-- El carrusel muestra 1, 2, 3 o 4 tarjetas según el ancho (4 desde
-  1280 px). Funciona con arrastre, flechas e indicadores, y usa `inert`
-  para las tarjetas no visibles.
+**Sección** (`js/ui/proyectos.js`, sustituye a `carrusel.js`):
+- Filtros fijos (Todos, Interferencias, Desarrollo GIS, Desarrollo web);
+  solo se muestran los que tienen proyectos y la barra se oculta con una
+  sola categoría. Al cambiar de filtro se destaca el primer resultado.
+- Destacado: un único control, `button.project-link` estirado sobre la
+  tarjeta (`aria-haspopup="dialog"`), con la pastilla «Ver detalle».
+- Miniaturas: botones que solo cambian el destacado (`aria-current`),
+  imagen de 480 px, fila con `scroll-snap` y desplazamiento propio que
+  mantiene visible la activa sin mover la página.
+- La fila de miniaturas no muestra barra nativa. Se desplaza con gestos, con
+  las flechas y al elegir una miniatura.
+- Por debajo de 1024 px se reservan 2 líneas de título y 2 de descripción.
+  Los títulos más largos crecen sin truncarse y bajan la navegación unos
+  26 px por línea extra: Huarmey y Cansas en móvil, y además Tumbes y
+  Chicama-Virú a 320 px. Es un movimiento aceptado por Ángel.
+- DOM con `createElement`/`textContent`; `src` se asigna después de
+  `srcset` y `sizes` para no descargar la variante de 800 px en móvil.
 
-**Diálogo** (`js/ui/dialogo-proyecto.js`):
-- Muestra el `tagline` y el rol, y las secciones de reto, aporte, solución,
-  resultado y tecnologías.
-- Incluye un mapa de Leaflet (`renderProjectMap`), que se carga de forma
-  diferida.
+**Diálogo** (`js/ui/dialogo-proyecto.js`): oculta tagline, metadatos y
+secciones sin datos, renumera las visibles y genera las listas con
+`textContent`. El periodo solo se muestra con inicio y fin (NaviFiber no lo
+muestra). El mapa solo aparece con `centro`; sin él no se descarga Leaflet.
+Diseño sin cambios (el rediseño es la 4.3b). La imagen del diálogo ya no se
+estira por debajo de 1024 px (`height: auto`; 4:3 en móvil, 16:9 en
+tablet).
 
-**Archivos relacionados:**
-- `index.html` (sección y diálogo)
-- `js/datos/proyectos.js`
-- `js/ui/carrusel.js`
-- `js/ui/dialogo-proyecto.js`
-- `js/ui/imagenes.js`
-- `js/mapas/cargar-leaflet.js`
-- `js/mapas/mapa-proyecto.js`
-- `css/secciones/proyectos.css`
-- `css/componentes/dialogo-proyecto.css`
-- `images/casos/`
-- `scripts/imagenes.py`
-- `documentos/CV-Angel-Avila-GIS.pdf`
+**Archivos relacionados:** `index.html`, `js/datos/proyectos.js`,
+`js/ui/proyectos.js`, `js/ui/dialogo-proyecto.js`, `js/ui/imagenes.js`
+(`DESTACADO`, `DIALOGO`), `js/mapas/*`, `css/secciones/proyectos.css`,
+`css/componentes/dialogo-proyecto.css`, `images/casos/`,
+`scripts/imagenes.py`, `documentos/CV-Angel-Avila-GIS.pdf`.
 
 ## 5. Decisiones aprobadas para la 4.3
 
 - **Tipos de proyecto:** al menos dos, sin forzar un mismo esquema:
   - A) Infraestructura GIS (los proyectos profesionales actuales).
   - B) Desarrollo web y aplicaciones GIS.
-- **Arquitectura:** se reutilizan los datos, el carrusel y el diálogo
-  actuales. No se duplican sistemas ni se refactoriza todo sin
-  justificarlo.
+- **Distribución (4.3a):** prototipo C, «proyecto destacado», elegido
+  frente al carrusel de tarjetas tras comparar ambos en
+  `auditoria/prototipo-43/`. Una sola sección con filtros por tipo,
+  independientes entre sí; se mantiene `--content-width: 1200px`.
+- **Arquitectura:** se reutilizan los datos y el diálogo; el carrusel se
+  sustituyó por `js/ui/proyectos.js`. No se duplican sistemas.
 - **Campos del tipo A:** empresa y cliente, periodo y responsabilidades,
   metodología y resultados, fotografías, tecnologías y mapa cuando
   corresponda.
@@ -170,32 +195,29 @@ Los seis IDs son: `defensa-rio-rimac`, `drenaje-tumbes`,
   desde mayo de 2026) y conserva la ruta
   `documentos/CV-Angel-Avila-GIS.pdf`.
 
-## 6. Propuestas y decisiones pendientes para la 4.3
+## 6. Pendiente en la 4.3
 
-Nada de esta sección está aprobado todavía.
-
-- **Distribución:**
-  - Opciones: catálogo con categorías y filtros, dos grupos en una misma
-    sección (preferencia inicial: una sola sección) u otra distribución con
-    ventajas claras.
-  - Hay que evaluar el comportamiento responsive, la exploración y la
-    claridad.
-- **Ancho de la sección:** decidir si Proyectos necesita un ancho distinto
-  de 1200 px. Solo si el diseño lo justifica.
-- **Carrusel:** decidir si se mantiene, y cómo, con dos tipos de proyecto.
-- **Esquema de datos:** cómo representar los campos del tipo B sin romper
-  los seis IDs ni el diálogo actual.
-- **Contenido de los proyectos nuevos:** textos, capturas y enlaces
-  definitivos de Doctor del Agua y NaviFiber, que debe aportar Ángel.
-- **Descripción de la sección:** el texto actual habla solo de
-  infraestructura; habría que revisarlo si se incorporan desarrollos.
-- **Imagen de `drenaje-tumbes`:** es provisional (794 px). Ángel aportará
-  una mejor, a la que se aplicará `scripts/imagenes.py`.
-- **Riesgo técnico a considerar, sin decisión tomada:**
-  - Las tarjetas se generan con `innerHTML`, y los *popups* del mapa
-    interpolan atributos GeoJSON. Esto último debe corregirse en la etapa 8.
-  - Si la 4.3 añade enlaces o textos externos, conviene generarlos con
-    `textContent` o atributos asignados por DOM.
+- **4.3b — Diseño de diálogos:** no iniciada. Los diálogos deberán admitir
+  enlaces opcionales a demostraciones, repositorios y sitios web.
+- **Corregido en la 4.3a (commit propio):** la imagen del diálogo medía
+  903 px de alto por debajo de 1024 px; `height: auto` en
+  `.project-dialog-image img`.
+- **Revisión editorial** de los ocho proyectos (Doctor del Agua y NaviFiber
+  incluidos: textos, fechas e imágenes definitivas) y actualización del CV.
+- **Imagen de `drenaje-tumbes`:** provisional (794 px).
+- **Trabajos futuros documentados (no se implementan aún):**
+  - Doctor del Agua: demo frontend independiente con datos simulados;
+    reconstrucción de interfaces en Penpot para su presentación pública;
+    diagramas técnicos y capturas. No publicar código ni información
+    privada del cliente.
+  - NaviFiber: capturas definitivas, enlace al repositorio original y al
+    sitio oficial cuando se publique. Penpot solo se usó en la etapa
+    inicial; no presentar un prototipado completo como entregable.
+  - Geoportal de monitoreo de agua del río Rímac: proyecto académico
+    propio, futura categoría Desarrollo GIS; pendiente de mejoras,
+    documentación y publicación. No se incorpora todavía al catálogo.
+- **Riesgo técnico:** los *popups* del mapa interpolan atributos GeoJSON
+  (corregir en la etapa 8).
 
 ## 7. Metodología y restricciones
 
@@ -220,11 +242,20 @@ Nada de esta sección está aprobado todavía.
   pida.
 - **Herramientas de verificación:** están en `auditoria/herramientas/`,
   fuera de git: Chrome sin interfaz controlado por CDP, sin dependencias.
-  - Útiles para la 4.3: `dialogo.mjs` (8 pruebas del diálogo de proyecto),
-    `teclado.mjs`, `leaflet.mjs`, `contraste.mjs` y `estados.mjs`.
+  - Útiles para Proyectos: `proyectos43a.mjs` (88 pruebas). Cubre filtros
+    y clasificación, orden cronológico, destacado, miniaturas, gestos,
+    teclado, imágenes y Leaflet diferido. Comprueba también la estabilidad:
+    los títulos de hasta 2 líneas fijan la posición y los más largos solo la
+    bajan lo que ocupan sus líneas extra. Además verifica que no se recorte
+    ningún texto, que la fila no tenga barra nativa y los ocho diálogos en
+    cuatro anchos, con periodo y proporción de la imagen.
+    Otras herramientas: `proyectos43.mjs` (capturas de la
+    sección), `dialogo.mjs` (8 pruebas), `leaflet.mjs`, `contraste.mjs` y
+    `estados.mjs`. `teclado.mjs` quedó obsoleto con el carrusel.
+  - Para validar cambios sin commit, servir una copia del árbol de trabajo
+    en `auditoria/` (no la raíz del repositorio).
   - Se sirven con `python3 -m http.server`. Las copias base se sacan con
     `git archive HEAD | tar -x -C auditoria/base-X`.
   - Antes de medir, hay que forzar `scrollBehavior = 'auto'`.
-- **Observación abierta para la 9a:** la prueba 8 de `teclado.mjs` (`inert`
-  del carrusel con movimiento reducido) falló una vez de forma
-  intermitente. No se ha reproducido.
+- **Observación cerrada:** la prueba 8 intermitente de `teclado.mjs`
+  (`inert` del carrusel) deja de aplicar: el carrusel se eliminó en la 4.3a.
