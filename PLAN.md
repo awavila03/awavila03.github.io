@@ -1079,128 +1079,89 @@ A1–A5 del diagnóstico.
   de privacidad y el consentimiento para el tratamiento de datos personales
   (etapa 5). No se implementa todavía.
 
-#### 4.3b — Diseño de diálogos (prototipo 4.3b-1 terminado; pendiente de aprobación)
-- **Plan:** `auditoria/plan-4.3b.md`. Si alguna parte contradice su §13,
-  prevalece la §13. Fases:
-  - **4.3b-1:** prototipo aislado. Hecho.
-  - **4.3b-2:** traslado a producción, documentación y publicación en una
-    sola entrega, con autorización previa.
+#### 4.3b — Diseño de diálogos (completada y publicada el 04-12-2026)
+- **Plan:** `auditoria/plan-4.3b.md` (prevalece su §13). Informe del prototipo:
+  `auditoria/informe-4.3b-1.md`.
 - **Decisiones aprobadas (03-12-2026):**
-  - **D1:** la lista de la solución se titula «Componentes del sistema» y
-    se puede cambiar por proyecto (p. ej. «Funcionalidades»).
-  - **D2:** títulos de apartado «El reto», «Mi aporte», «Solución GIS»,
-    «Resultados» y «Tecnologías». En Desarrollo web, «Características» en
-    lugar de «Solución GIS». Cada proyecto puede cambiarlos con
-    `caseStudy.encabezados`.
-  - **D3:** tres estados, `en-desarrollo`, `entregado` y `finalizado`, con
-    etiquetas fijas. Por ahora Interferencias no muestra estado.
-  - **D4:** el botón de cierre reproduce el de Servicios, sin tocar
-    Servicios.
-  - **D5:** la lógica de miniaturas pasa a un módulo compartido, en un
-    commit propio con pruebas de regresión. **Hay que reevaluarla por la
-    4.3c.**
-  - **D6:** «Recursos del proyecto». Se prueba con datos simulados y no se
-    publican enlaces ficticios.
+  - **D1:** la lista de la solución se titula «Componentes del sistema» en
+    Desarrollo GIS y se puede cambiar por proyecto (p. ej. «Funcionalidades»).
+  - **D2:** títulos «El reto», «Mi aporte», «Solución GIS», «Resultados» y
+    «Tecnologías»; en Desarrollo web, «Características». Cada proyecto puede
+    cambiarlos con `caseStudy.encabezados`.
+  - **D3:** estados `en-desarrollo`, `entregado` y `finalizado` con etiquetas
+    fijas; Interferencias sin estado por ahora.
+  - **D4:** el botón de cierre reproduce el de Servicios, sin tocar Servicios.
+  - **D5 (revisada por la 4.3c):** sin módulo compartido. `mostrarMiniatura`
+    es una función privada de `js/ui/galeria.js`; `fila-miniaturas.js` no
+    llegó a producción.
+  - **D6:** «Recursos del proyecto», solo con enlaces `https:` reales.
   - **D7:** periodo abierto «noviembre de 2026 — actualidad».
-- **Precisiones aprobadas:**
-  - El título de la galería es visible y los pies de imagen crecen con
-    naturalidad.
-  - A 360 px, el periodo y el estado van en dos columnas cuando caben.
-  - Normalizar el estado no altera el orden cronológico.
-  - La altura se compara con contenido equivalente, sin galerías
-    temporales.
-  - El 20 % de reducción es orientativo.
-  - Las imágenes no se recortan ni se deforman.
-  - La portada es estática.
-  - Se conservan los mapas de contexto, sin geoportales embebidos.
-- **Prototipo:** `auditoria/prototipo-43b/`, copia de `6a665fe` fuera de git.
-  - Datos temporales en `js/datos/temporales-43b.js`, desactivables con
-    `?sin-temporales`.
-  - Estos recursos temporales no pasan a producción: ese módulo, el gancho
-    de `js/app.js`, `images/temporales/` y `scripts/temporales-43b.py`.
-- **Rondas de revisión (2 de 2 consumidas):**
-  1. Se restauró la tipografía publicada y se alineó el texto del proyecto
-     con el resto de bloques.
-  2. Los controles de la galería van entre el marco y el pie, para que no
-     se muevan.
-- **Pruebas:**
-  - Diálogo nuevo: 44/44 en los 8 viewports.
-  - Proyectos: 88/88 con datos temporales y 88/88 sin ellos.
-  - Cierre del diálogo 8/8 y Leaflet 10/10.
-  - Contraste y foco sin fallos.
-  - Secciones y diálogo de Servicios idénticos a la base.
-  - Sin errores de consola.
-- **Reducción de altura** (media de los 8 proyectos): −18,9 % a
+- **Producción** (commit «Rediseña los diálogos de proyectos con estado,
+  galería opcional y enlaces»): `index.html` (diálogo y enlace a
+  `galeria.css`), `css/componentes/dialogo-proyecto.css` (reescrito),
+  `css/componentes/galeria.css` (nuevo), `js/ui/dialogo-proyecto.js`,
+  `js/ui/galeria.js` (nuevo), `js/ui/imagenes.js` (`GALERIA`,
+  `atributosMiniatura`) y `js/datos/proyectos.js` (solo `estado`
+  normalizado).
+- **Sin galería ni enlaces en producción:** ningún proyecto los tiene hasta
+  que haya recursos reales; sus bloques quedan ocultos. Los recursos
+  temporales del prototipo (`temporales-43b.js`, el gancho de `app.js`,
+  `images/temporales/`, `scripts/temporales-43b.py`) no se trasladaron.
+- **Pruebas:** diálogo 44/44 en los 8 viewports, cierre 8/8, Leaflet 10/10,
+  contraste y foco sin fallos; reducción media de altura −18,9 % a
   1280 × 720 y −12,9 % a 360 × 688.
-- **Observaciones:**
-  - Las capturas verticales quedan estrechas en móvil, de unos 91 px.
-  - NaviFiber no muestra «Características» porque no tiene `solution`.
-- **Detalle:** `auditoria/informe-4.3b-1.md`.
-- **Comparación visual:** `auditoria/capturas-43b/comparacion.html`.
-- **Pendiente:** que Ángel apruebe el prototipo. Los diálogos se conservan
-  aunque cambie el catálogo (4.3c), porque la galería interna no se
-  descarta.
+- **Abierto para la revisión editorial:** capturas verticales (en móvil
+  quedan de unos 91 px de ancho; se recomienda agruparlas en una imagen
+  horizontal) y NaviFiber sin `solution` («Características» oculto).
 
-#### 4.3c — Catálogo de Proyectos: carrusel de tarjetas con puntos (decidida el 03-12-2026; sin plan)
-- **Motivo:** en una prueba de navegación con una persona que no conocía el
-  portafolio, las miniaturas del catálogo no resultaron intuitivas en móvil.
-  Ángel decide volver al carrusel de tarjetas anterior a la 4.3a, con puntos
-  indicadores. Reabre la sección Proyectos solo para este cambio.
-- **Dirección:**
-  - Carrusel horizontal de tarjetas, con puntos en lugar de miniaturas.
-  - Se mantienen las flechas circulares actuales.
-  - Navegación táctil.
-  - Se conservan los filtros, el orden cronológico, los títulos completos,
-    la identidad visual, la accesibilidad y la optimización de imágenes.
-  - No afecta a la galería de los diálogos ni descarta el prototipo
-    4.3b-1.
-- **Referencias del historial:**
-  - **Último commit con el carrusel de puntos:** `46a0e30` («Actualiza
-    documentación y contexto de continuidad para la etapa 4.3»). El
-    siguiente, `abead1f`, borró `js/ui/carrusel.js` (544 líneas).
-  - **Archivos relevantes en `46a0e30`:**
-    - `js/ui/carrusel.js`, con `initCarrusel(sortedProjects)`.
-    - `index.html`, líneas 495–565: `.projects-carousel`,
-      `#projects-list`, `#projects-previous`, `#projects-pagination`,
-      `#projects-next` y `#projects-status`.
-    - `css/secciones/proyectos.css`, 288 líneas; los puntos
-      `.projects-dot` empiezan en la 218.
-    - `js/app.js`, que llama a `initCarrusel`.
-    - `js/ui/imagenes.js`, con `TARJETA`.
-  - **Comportamiento de aquel carrusel:**
-    - Páginas de 4, 3, 2 o 1 tarjetas según el ancho (1280, 1024 y 768 px).
-    - Un punto por página, con `aria-current`.
-    - Arrastre con *pointer events*, `inert` en las tarjetas fuera de
-      página, transición de 250 ms y respeto a `prefers-reduced-motion`.
-  - **Sus fallos (diagnóstico de la 4.3a):**
-    - No tenía filtros.
-    - Solo «Ver caso» (81 × 32 px) abría el detalle.
-    - `setPointerCapture` sin umbral impedía que un toque llegara a ser
-      clic.
-  - **Otra referencia:** el prototipo A de la 4.3a
-    (`auditoria/prototipo-43/prototipo-a.html`).
-    - Código en `js/prototipo/carrusel-a.js` y
-      `css/prototipo/proyectos-a.css`.
-    - Ya combinaba carrusel, puntos y filtros.
-    - Capturaba el puntero solo tras 8 px de arrastre y suprimía el clic
-      posterior.
-- **Afecta a:**
-  - La reevaluación de D5. Si el catálogo ya no tiene miniaturas, la
-    galería sería el único usuario de `fila-miniaturas.js`.
-  - Las pruebas `proyectos43a.mjs` y `proyectos43b.mjs`, que hay que
-    adaptar.
-  - La compactación por altura de la 4.3b-R, que hay que volver a medir:
-    hoy a 360 × 688 caben las flechas y las miniaturas.
-- **Recomendaciones del revisor técnico (03-12-2026), aceptadas por Ángel:**
-  - Tomar el prototipo A de la 4.3a como referencia preferente, sin
-    restaurar archivos antiguos sin criterio.
-  - D5: si la lógica de miniaturas solo la usa la galería interna, va
-    dentro de `galeria.js` y se prescinde del módulo compartido.
-  - Prototipar primero el carrusel con puntos e integrarlo con los nuevos
-    diálogos. Después se trasladan ambos a producción.
-  - No se reinician las rondas de revisión del prototipo de los diálogos.
-- **No se implementa todavía.** No se restaura ningún archivo hasta que Ángel
-  apruebe un plan.
+#### 4.3c — Catálogo de Proyectos: carrusel de tarjetas con puntos (completada y publicada el 04-12-2026)
+- **Motivo:** en una prueba con una persona que no conocía el portafolio,
+  las miniaturas no resultaron intuitivas en móvil.
+- **Prototipo:** `auditoria/prototipo-43c/` (desde `prototipo-43b/`).
+  Informe: `auditoria/informe-4.3c-1.md`. Referencia: el prototipo A de la
+  4.3a; `46a0e30` solo se consultó.
+- **Comportamiento publicado:**
+  - Tarjetas verticales: 1 por página por debajo de 768 px, 2 entre 768 y
+    1023 px y 3 desde 1024 px. Todas en una fila flex, así que miden lo
+    mismo y la navegación no se mueve entre páginas. Títulos y descripciones
+    completos, sin `line-clamp`.
+  - Controles centrados: anterior · puntos · siguiente, 0,75 rem entre
+    controles (0,25 rem por debajo de 360 px). Puntos de 24 × 24 px fijos,
+    el activo más ancho y con `aria-current`; etiquetas «Proyecto n de N:
+    {título}» o «Página n de N, proyectos a a b». El contador «n / N» solo
+    aparece si los puntos no caben.
+  - Sin navegación circular: anterior deshabilitada en la primera página y
+    siguiente en la última (opacidad 0,4). Si el foco estaba en la flecha
+    que se deshabilita, pasa al punto activo.
+  - El diálogo se abre **solo con «Ver detalle»** (decisión de Ángel del
+    04-12-2026): es el único botón de la tarjeta (`button.project-link
+    .accion-detalle`, nombre «Ver detalle de {título}», área táctil ampliada
+    a unos 44 px sin cambiar su tamaño visual). Imagen, título y descripción
+    no abren.
+  - Gestos: arrastre tras 8 px horizontales dominantes; más de 40 px cambia
+    de página, limitado a los extremos con resistencia; se suprime solo el
+    clic posterior a un arrastre; `pointercancel` devuelve la página.
+  - `inert`, anuncios y etiquetas usan el rango realmente visible (la última
+    página se alinea al final y puede repetir tarjetas).
+  - Filtros, orden cronológico e identidad visual sin cambios.
+  - Compactación por altura de la 4.3b-R rehecha; se conserva
+    `min-height: 11rem` (quitarlo solo ahorraba 2 px).
+- **Producción** (commit «Sustituye las miniaturas de Proyectos por un
+  carrusel de tarjetas con puntos»): `index.html` (interior de `#projects`),
+  `css/secciones/proyectos.css`, `js/ui/proyectos.js`
+  (`initCarruselProyectos`), `js/ui/imagenes.js` (`TARJETA` sustituye a
+  `DESTACADO`) y `js/app.js` (nombre importado).
+- **Correcciones de Claude en la revisión:** el foco se perdía al cambiar de
+  página (se movía antes de quitar `inert`) y el deslizamiento táctil se
+  cancelaba por el `lostpointercapture` de la captura implícita del hijo.
+- **Pruebas:** `carrusel43c.mjs` 165/165 (prototipo con y sin datos
+  temporales y copia de producción), cierre 8/8, Leaflet 10/10, contraste y
+  foco sin fallos, contraste de los puntos ≥ 5,7:1. Primera pantalla a
+  360 × 688: la navegación termina en el px 659 de 688 en todas las páginas
+  y filtros; también caben a 1280 × 720 y 1366 × 768.
+- **Imágenes:** nada del catálogo antes de llegar a Proyectos; en móvil
+  nunca la variante de 800 px. Chrome precarga 1 o 2 tarjetas contiguas
+  (480 px) por su propio `loading="lazy"`; no se añadió lógica propia.
 
 #### Trabajos futuros de proyectos (documentados, no se implementan aún)
 - **Doctor del Agua:** demo frontend independiente con datos simulados;
@@ -1340,9 +1301,9 @@ A1–A5 del diagnóstico.
 | Documentación | Completada | 2026-12-02 | «Actualiza documentación y contexto de continuidad para la etapa 4.3» | PLAN.md, README.md, AGENTS.md, licencias y CONTEXTO.md al día. |
 | 4.3a | Completada | 2026-12-02 | «Implementa el proyecto destacado con miniaturas, filtros y orden cronológico»; «Corrige la altura de las imágenes en los diálogos de proyectos» | Codex: prototipos A y C, refinados, traslado a producción, catálogo, «Interferencias», fechas, orden cronológico y altura de la imagen del diálogo. Claude: correcciones menores (supresión de clic tras arrastre en A, altura de miniaturas, `scroll-snap` de la fila, proporción 4:3 en tablet, orden `srcset`/`src` que evitaba descargar 800 px en móvil), pruebas y documentación. Ajustes finales: sin barra nativa en las miniaturas, reserva de título de 2 líneas y descripciones cortas de Doctor del Agua y NaviFiber. Verificado: 88/88, diálogo 8/8, contraste y estados 0 fallos, Inicio, Sobre mí, Servicios y Contacto idénticos a la base, sin errores de consola. |
 | 4.3b-R | Cerrada (validada en el celular de Ángel el 2026-12-03) | 2026-12-02 | «Optimiza la altura en móvil y simplifica Sobre mí, Servicios y Contacto»; «Ajusta los títulos de los proyectos de desarrollo y compacta Proyectos y Contacto en móvil»; «Abrevia «Quebrada» en el título del proyecto de Cansas» | Codex: textos, catálogo de servicios, formulario sin selector y asunto oculto, CSS de Contacto y consultas por altura en Proyectos. Claude: diagnóstico a 360 × 688, simulación de proporciones (2:1 insuficiente en móvil) y verificación. Verificado en 8 viewports y ambos temas: a 360 × 688 caben Sobre mí completa, la tarjeta destacada de Servicios y la navegación de Proyectos; Inicio sin cambios; asunto 34/34 con FormSubmit interceptado; proyectos 88/88; sin títulos recortados ni desbordamiento. |
-| 4.3b | Prototipo 4.3b-1 terminado (pendiente de aprobación) | 2026-12-03 | — (sin commit; prototipo en `auditoria/prototipo-43b/`) | Codex construyó el prototipo y aplicó dos rondas de corrección (tipografía y alineación; controles fijos de la galería). Claude verificó: diálogo 44/44 en 8 viewports, Proyectos 88/88 con y sin datos temporales, cierre 8/8, Leaflet 10/10, contraste y foco sin fallos, secciones idénticas a la base. Detalle en `auditoria/informe-4.3b-1.md`. |
-| 4.3c | Decidida (sin plan) | 2026-12-03 | — | Carrusel de tarjetas con puntos en lugar de miniaturas. Referencias: `46a0e30` y el prototipo A de la 4.3a. Obliga a reevaluar D5. |
-| 4.3 (resto) | Pendiente | | | Revisión editorial de proyectos y CV. |
+| 4.3b | Completada y publicada | 2026-12-04 | «Rediseña los diálogos de proyectos con estado, galería opcional y enlaces» | Codex construyó el prototipo con dos rondas (tipografía y alineación; controles fijos de la galería). Claude: verificación y traslado. D5 sin módulo compartido. Verificado: diálogo 44/44 en 8 viewports, cierre 8/8, Leaflet 10/10, contraste y foco sin fallos, sin recursos temporales en producción. |
+| 4.3c | Completada y publicada | 2026-12-04 | «Sustituye las miniaturas de Proyectos por un carrusel de tarjetas con puntos» | Codex: prototipo y dos rondas (controles centrados y sin vuelta circular; apertura solo con «Ver detalle»). Claude: correcciones de foco y de captura táctil, pruebas y traslado. Verificado: carrusel 165/165, cierre 8/8, Leaflet 10/10, contraste y foco sin fallos; a 360 × 688 la navegación cabe en todas las páginas y filtros. |
+| 4.3 (resto) | Pendiente | | | Contenido de las fichas de proyecto (descripciones, imágenes, galerías, tecnologías y enlaces reales) y CV. Ver CONTEXTO.md §8. |
 | 5 | Pendiente | | | |
 | 9a | Pendiente | | | |
 | 3b.4.3–3b.4.5 | Postergadas | | | En el repositorio de identidad. |

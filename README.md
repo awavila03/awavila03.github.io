@@ -23,8 +23,8 @@ El sitio se organiza en cinco secciones:
 - **Diseño responsive** para celulares, tablets y escritorio.
 - **Tema claro y oscuro:** sigue la preferencia del sistema y recuerda la elección del usuario.
 - **Servicios:** siete servicios con un diálogo de detalle adaptable (centrado en escritorio y panel inferior en móvil); cada servicio puede preseleccionar el asunto del formulario de contacto.
-- **Proyectos:** casos de estudio generados desde un catálogo central, presentados como proyecto destacado con miniaturas, flechas y filtros por tipo (Interferencias, Desarrollo GIS y Desarrollo web) que solo aparecen cuando hay proyectos de esa categoría, en orden cronológico automático (en desarrollo primero).
-- **Diálogo de caso de estudio** con `<dialog>` nativo, gestión de foco y mapa interactivo.
+- **Proyectos:** casos de estudio generados desde un catálogo central, presentados en un carrusel de tarjetas (1, 2 o 3 por página según el ancho) con puntos de paginación, flechas que se detienen en los extremos, deslizamiento táctil y filtros por tipo (Interferencias, Desarrollo GIS y Desarrollo web) que solo aparecen cuando hay proyectos de esa categoría, en orden cronológico automático (en desarrollo primero). Cada tarjeta se abre con «Ver detalle».
+- **Diálogo de caso de estudio** con `<dialog>` nativo y gestión de foco: estado y periodo, apartados con títulos configurables, tecnologías, mapa interactivo opcional, galería de imágenes opcional y «Recursos del proyecto» (solo enlaces `https:`); cada bloque se muestra solo si el proyecto tiene datos.
 - **Mapas con Leaflet**, que se cargan solo al abrir un proyecto.
 - **Formulario de contacto** integrado con FormSubmit.
 - **Rendimiento:** imágenes WebP responsivas, fuentes e iconos locales y ninguna petición a terceros en la carga inicial.
