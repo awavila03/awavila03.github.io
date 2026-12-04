@@ -1,279 +1,225 @@
 import { renderProjectMap, removeProjectMap } from "../mapas/mapa-proyecto.js";
 import { atributosImagen, DIALOGO } from "./imagenes.js";
+import { crearGaleria } from "./galeria.js";
+
+const ENCABEZADOS = {
+    challenge: "El reto",
+    contribution: "Mi aporte",
+    solution: {
+        interferencias: "Solución GIS",
+        "desarrollo-gis": "Componentes del sistema",
+        "desarrollo-web": "Características"
+    },
+    outcome: "Resultados"
+};
+const ESTADOS = {
+    "en-desarrollo": "En desarrollo",
+    entregado: "Entregado",
+    finalizado: "Finalizado"
+};
+const ENLACES = {
+    demo: "Demo interactiva",
+    repositorio: "Repositorio",
+    sitio: "Sitio web",
+    prototipo: "Prototipo de diseño"
+};
+
+function setHidden(element, oculto) {
+    element.hidden = oculto;
+    element.style.display = oculto ? "none" : "";
+}
+
+function hasContent(value) {
+    return Array.isArray(value)
+        ? value.length > 0
+        : typeof value === "string" && value.trim() !== "";
+}
+
+function fechaLegible(value) {
+    if (typeof value !== "string" || !/^\d{4}-(0[1-9]|1[0-2])(?:-(0[1-9]|[12]\d|3[01]))?$/.test(value)) return "";
+    const [year, month] = value.split("-").map(Number);
+    return new Intl.DateTimeFormat("es-PE", { month: "long", year: "numeric" })
+        .format(new Date(year, month - 1, 1));
+}
+
+function completarLista(lista, valores) {
+    lista.replaceChildren();
+    for (const valor of valores ?? []) {
+        const item = document.createElement("li");
+        item.textContent = valor;
+        lista.append(item);
+    }
+}
+
+function completarSeccion(id, value) {
+    const elemento = document.querySelector(id);
+    const visible = hasContent(value);
+    elemento.textContent = visible ? value : "";
+    setHidden(elemento.closest(".project-case-section"), !visible);
+}
+
+function completarEnlaces(proyecto) {
+    const seccion = document.querySelector(".project-case-links");
+    const lista = document.querySelector("#project-dialog-links");
+    lista.replaceChildren();
+    for (const enlace of proyecto.enlaces ?? []) {
+        let url;
+        try {
+            url = new URL(enlace.url);
+        } catch {
+            console.warn("URL de recurso inválida:", enlace);
+            continue;
+        }
+        if (url.protocol !== "https:" || !Object.hasOwn(ENLACES, enlace.tipo)) {
+            console.warn("Recurso no admitido:", enlace);
+            continue;
+        }
+        const item = document.createElement("li");
+        const ancla = document.createElement("a");
+        ancla.href = url.href;
+        ancla.target = "_blank";
+        ancla.rel = "noopener noreferrer";
+        ancla.append(document.createTextNode(ENLACES[enlace.tipo]));
+        const aviso = document.createElement("span");
+        aviso.className = "visually-hidden";
+        aviso.textContent = " (se abre en una pestaña nueva)";
+        const icono = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+        icono.setAttribute("viewBox", "0 0 24 24");
+        icono.setAttribute("aria-hidden", "true");
+        const trazo = document.createElementNS("http://www.w3.org/2000/svg", "path");
+        trazo.setAttribute("d", "M14 4h6v6m0-6-9 9m7 1v5H5V6h5");
+        trazo.setAttribute("fill", "none");
+        trazo.setAttribute("stroke", "currentColor");
+        trazo.setAttribute("stroke-width", "2");
+        trazo.setAttribute("stroke-linecap", "round");
+        trazo.setAttribute("stroke-linejoin", "round");
+        icono.append(trazo);
+        ancla.append(icono, aviso);
+        item.append(ancla);
+        lista.append(item);
+    }
+    setHidden(seccion, lista.children.length === 0);
+}
 
 export function initDialogoProyecto(sortedProjects) {
-    /* ==================================================
-       DETALLE NARRATIVO DEL PROYECTO
-       ================================================== */
-
     const projectsList = document.querySelector("#projects-list");
+    const projectDialog = document.querySelector("#project-dialog");
+    const container = document.querySelector(".project-dialog-container");
+    const close = document.querySelector("#project-dialog-close");
+    const gallerySection = document.querySelector(".project-gallery");
+    const gallery = crearGaleria(gallerySection);
+    let trigger = null;
 
-    const projectDialog = document.querySelector(
-        "#project-dialog"
-    );
-
-    const projectDialogContainer = document.querySelector(
-        ".project-dialog-container"
-    );
-
-    const projectDialogClose = document.querySelector(
-        "#project-dialog-close"
-    );
-
-    let projectDialogTrigger = null;
-
-
-    /* Formatear fechas YYYY-MM */
-
-    function formatProjectDate(dateString) {
-        const [year, month] = dateString.split("-");
-
-        const date = new Date(
-            Number(year),
-            Number(month) - 1
-        );
-
-        return new Intl.DateTimeFormat("es-PE", {
-            month: "long",
-            year: "numeric"
-        }).format(date);
-    }
-
-    function setHidden(element, hidden) {
-        element.hidden = hidden;
-        // Las reglas display del diálogo prevalecen sobre el atributo hidden.
-        element.style.display = hidden ? "none" : "";
-    }
-
-    function hasContent(value) {
-        return Array.isArray(value)
-            ? value.length > 0
-            : typeof value === "string" && value.trim() !== "";
-    }
-
-    function fillList(list, items) {
-        list.replaceChildren();
-        for (const item of items ?? []) {
-            const element = document.createElement("li");
-            element.textContent = item;
-            list.append(element);
-        }
-    }
-
-    function fillTextSection(id, value) {
-        const content = document.querySelector(id);
-        const visible = hasContent(value);
-        content.textContent = visible ? value : "";
-        setHidden(content.closest(".project-case-section"), !visible);
-    }
-
-
-    /* Abrir y completar el caso de estudio */
-
-    function openProjectDialog(projectId) {
-        const project = sortedProjects.find(
-            (item) => item.id === projectId
-        );
-
-        if (!project || !project.caseStudy) {
-            return;
-        }
-
-        document.querySelector(
-            "#project-dialog-category"
-        ).textContent = project.categoria;
-
-        document.querySelector(
-            "#project-dialog-title"
-        ).textContent = project.titulo;
-
+    function abrir(id) {
+        const project = sortedProjects.find((item) => item.id === id);
+        if (!project?.caseStudy) return;
         const caseStudy = project.caseStudy;
+        document.querySelector("#project-dialog-category").textContent = project.categoria;
+        document.querySelector("#project-dialog-title").textContent = project.titulo;
         const tagline = document.querySelector("#project-dialog-tagline");
         tagline.textContent = caseStudy.tagline ?? "";
         setHidden(tagline, !hasContent(caseStudy.tagline));
+        if (hasContent(caseStudy.tagline)) projectDialog.setAttribute("aria-describedby", tagline.id);
+        else projectDialog.removeAttribute("aria-describedby");
 
-        const dialogImage = document.querySelector(
-            "#project-dialog-image"
-        );
+        const dialogImage = document.querySelector("#project-dialog-image");
+        const { src, ...imageAttributes } = atributosImagen(project.imagen, DIALOGO);
+        Object.assign(dialogImage, imageAttributes);
+        dialogImage.alt = `Vista del proyecto ${project.titulo}`;
+        dialogImage.src = src;
 
-        const imagen = atributosImagen(project.imagen, DIALOGO);
-
-        dialogImage.sizes = imagen.sizes;
-        dialogImage.srcset = imagen.srcset;
-        dialogImage.width = imagen.width;
-        dialogImage.height = imagen.height;
-        dialogImage.src = imagen.src;
-        dialogImage.alt =
-            `Vista del proyecto ${project.titulo}`;
-
-        const metadata = document.querySelector(".project-case-metadata");
-        const dates = document.querySelector("#project-dialog-dates");
-        const hasDates = hasContent(project.fecha_inicio) && hasContent(project.fecha_final);
-        dates.textContent = hasDates
-            ? `${formatProjectDate(project.fecha_inicio)} — ${formatProjectDate(project.fecha_final)}`
-            : "";
-        setHidden(dates.parentElement, !hasDates);
-
-        for (const [id, value] of [
+        const inicio = fechaLegible(project.fecha_inicio);
+        const fin = fechaLegible(project.fecha_final);
+        const periodo = inicio && fin ? `${inicio} — ${fin}`
+            : inicio && !project.fecha_final && project.estado === "en-desarrollo"
+                ? `${inicio} — actualidad` : "";
+        const estado = project.estado ? ESTADOS[project.estado] : "";
+        if (project.estado && !estado) console.warn("Estado de proyecto desconocido:", project.estado, project.id);
+        for (const [idCampo, valor] of [
+            ["#project-dialog-dates", periodo],
+            ["#project-dialog-state", estado],
             ["#project-dialog-client", project.cliente],
             ["#project-dialog-company", project.empresa],
             ["#project-dialog-role", caseStudy.role]
         ]) {
-            const field = document.querySelector(id);
-            field.textContent = value ?? "";
-            setHidden(field.parentElement, !hasContent(value));
+            const campo = document.querySelector(idCampo);
+            campo.textContent = valor ?? "";
+            setHidden(campo.parentElement, !hasContent(valor));
         }
+        const metadata = document.querySelector(".project-case-metadata");
         setHidden(metadata, ![...metadata.children].some((item) => !item.hidden));
 
-        fillTextSection("#project-dialog-challenge", caseStudy.challenge);
-        fillTextSection("#project-dialog-outcome", caseStudy.outcome);
-
+        const filtro = project.filtro ?? "interferencias";
+        for (const key of ["challenge", "contribution", "solution", "outcome"]) {
+            const general = ENCABEZADOS[key];
+            document.querySelector(`#project-dialog-${key}-title`).textContent =
+                caseStudy.encabezados?.[key] ?? (typeof general === "string" ? general : general[filtro] ?? general.interferencias);
+        }
+        completarSeccion("#project-dialog-challenge", caseStudy.challenge);
+        completarSeccion("#project-dialog-outcome", caseStudy.outcome);
         let contribution = document.querySelector("#project-dialog-contribution");
-        const contributionIsList = Array.isArray(caseStudy.contribution);
-        if (contributionIsList !== (contribution.tagName === "UL")) {
-            const replacement = document.createElement(contributionIsList ? "ul" : "p");
-            replacement.id = "project-dialog-contribution";
-            if (contributionIsList) replacement.className = "project-case-solution";
+        const isList = Array.isArray(caseStudy.contribution);
+        if (isList !== (contribution.tagName === "UL")) {
+            const replacement = document.createElement(isList ? "ul" : "p");
+            replacement.id = contribution.id;
+            if (isList) replacement.className = "project-case-solution";
             contribution.replaceWith(replacement);
             contribution = replacement;
         }
-        if (contributionIsList) {
-            fillList(contribution, caseStudy.contribution);
-        } else {
-            contribution.textContent = caseStudy.contribution ?? "";
-        }
+        if (isList) completarLista(contribution, caseStudy.contribution);
+        else contribution.textContent = caseStudy.contribution ?? "";
         setHidden(contribution.closest(".project-case-section"), !hasContent(caseStudy.contribution));
-
         const solution = document.querySelector("#project-dialog-solution");
-        fillList(solution, caseStudy.solution);
+        completarLista(solution, caseStudy.solution);
         setHidden(solution.closest(".project-case-section"), !hasContent(caseStudy.solution));
-
-        let sectionNumber = 0;
-        for (const section of document.querySelectorAll(".project-case-narrative .project-case-section")) {
-            if (!section.hidden) {
-                section.querySelector(".project-case-number").textContent =
-                    String(++sectionNumber).padStart(2, "0");
-            }
-        }
-
+        const narrative = document.querySelector(".project-case-narrative");
+        setHidden(narrative, ![...narrative.children].some((item) => !item.hidden));
         const technologies = document.querySelector("#project-dialog-technologies");
-        fillList(technologies, caseStudy.technologies);
+        completarLista(technologies, caseStudy.technologies);
         setHidden(technologies.closest(".project-case-technologies"), !hasContent(caseStudy.technologies));
+        completarEnlaces(project);
 
-        /*
-         * Primer reinicio antes de abrir. Esto limpia
-         * cualquier posición que conserve el contenedor.
-         */
+        const tieneMapa = Array.isArray(project.centro) && project.centro.length === 2;
+        const contenido = document.querySelector(".project-dialog-content");
+        contenido.insertBefore(gallerySection, tieneMapa
+            ? document.querySelector(".project-case-technologies")
+            : narrative);
+        gallery.mostrar(project.galeria, project.titulo, tieneMapa);
+
         projectDialog.scrollTop = 0;
-        projectDialogContainer.scrollTop = 0;
-
+        container.scrollTop = 0;
         projectDialog.showModal();
-
-        document.body.classList.add(
-            "dialog-open"
-        );
-
-        /*
-         * Segundo reinicio cuando el diálogo ya está
-         * visible y el navegador calculó su distribución.
-         */
+        document.body.classList.add("dialog-open");
         requestAnimationFrame(() => {
             projectDialog.scrollTop = 0;
-            projectDialogContainer.scrollTop = 0;
-
-            projectDialogClose.focus({
-                preventScroll: true
-            });
-
+            container.scrollTop = 0;
+            close.focus({ preventScroll: true });
             renderProjectMap(project);
         });
     }
 
-
-    /* Abrir desde el botón Ver caso */
-
     projectsList.addEventListener("click", (event) => {
-        const projectLink = event.target.closest(
-            ".project-link"
-        );
-
-        if (!projectLink) {
-            return;
-        }
-
-        projectDialogTrigger = projectLink;
-
-        openProjectDialog(
-            projectLink.dataset.projectId
-        );
+        const link = event.target.closest(".project-link");
+        if (!link) return;
+        trigger = link;
+        abrir(link.dataset.projectId);
     });
-
-
-    /* Cerrar desde el botón */
-
-    projectDialogClose.addEventListener(
-        "click",
-        () => {
-            projectDialog.close();
+    close.addEventListener("click", () => projectDialog.close());
+    projectDialog.addEventListener("click", (event) => {
+        if (event.target !== projectDialog) return;
+        const bounds = projectDialog.getBoundingClientRect();
+        if (event.clientX < bounds.left || event.clientX > bounds.right ||
+            event.clientY < bounds.top || event.clientY > bounds.bottom) projectDialog.close();
+    });
+    projectDialog.addEventListener("close", () => {
+        document.body.classList.remove("dialog-open");
+        removeProjectMap();
+        gallery.vaciar();
+        projectDialog.scrollTop = 0;
+        container.scrollTop = 0;
+        if (trigger) {
+            trigger.focus({ preventScroll: true });
+            trigger = null;
         }
-    );
-
-
-    /* Cerrar al pulsar el fondo exterior */
-
-    projectDialog.addEventListener(
-        "click",
-        (event) => {
-            /*
-             * Solo un clic sobre el propio <dialog> (su fondo) puede
-             * cerrarlo. Los clics generados al activar controles con el
-             * teclado llegan con coordenadas (0, 0) y su destino es el
-             * control, no el diálogo.
-             */
-            if (event.target !== projectDialog) {
-                return;
-            }
-
-            const dialogBounds =
-                projectDialog.getBoundingClientRect();
-
-            const clickedOutside =
-                event.clientX < dialogBounds.left ||
-                event.clientX > dialogBounds.right ||
-                event.clientY < dialogBounds.top ||
-                event.clientY > dialogBounds.bottom;
-
-            if (clickedOutside) {
-                projectDialog.close();
-            }
-        }
-    );
-
-
-    /* Restaurar la página después del cierre */
-
-    projectDialog.addEventListener(
-        "close",
-        () => {
-            document.body.classList.remove(
-                "dialog-open"
-            );
-
-            removeProjectMap();
-
-            /*
-             * Dejar también el diálogo preparado para
-             * la siguiente apertura.
-             */
-            projectDialog.scrollTop = 0;
-            projectDialogContainer.scrollTop = 0;
-
-            if (projectDialogTrigger) {
-                projectDialogTrigger.focus({
-                    preventScroll: true
-                });
-
-                projectDialogTrigger = null;
-            }
-        }
-);}
+    });
+}

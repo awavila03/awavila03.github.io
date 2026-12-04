@@ -146,6 +146,7 @@
     <link rel="stylesheet" href="css/componentes/dialogo-servicio.css">
     <link rel="stylesheet" href="css/secciones/proyectos.css">
     <link rel="stylesheet" href="css/componentes/dialogo-proyecto.css">
+    <link rel="stylesheet" href="css/componentes/galeria.css">
     <link rel="stylesheet" href="css/secciones/contacto.css">
     <link rel="stylesheet" href="css/componentes/pie.css">
 
@@ -569,7 +570,7 @@
                     type="button"
                     aria-label="Cerrar detalle del proyecto"
                 >
-                    <svg class="icono" aria-hidden="true" focusable="false" fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.1.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M310.6 361.4c12.5 12.5 12.5 32.75 0 45.25C304.4 412.9 296.2 416 288 416s-16.38-3.125-22.62-9.375L160 301.3L54.63 406.6C48.38 412.9 40.19 416 32 416S15.63 412.9 9.375 406.6c-12.5-12.5-12.5-32.75 0-45.25l105.4-105.4L9.375 150.6c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0L160 210.8l105.4-105.4c12.5-12.5 32.75-12.5 45.25 0s12.5 32.75 0 45.25l-105.4 105.4L310.6 361.4z"/></svg>
+                    ×
                 </button>
 
                 <!-- Contenido narrativo del caso -->
@@ -610,6 +611,11 @@
                         <div>
                             <dt>Periodo</dt>
                             <dd id="project-dialog-dates"></dd>
+                        </div>
+
+                        <div>
+                            <dt>Estado</dt>
+                            <dd id="project-dialog-state"></dd>
                         </div>
 
                         <div>
@@ -654,38 +660,28 @@
                         ></div>
                     </section>
 
+                    <section class="project-gallery" aria-label="Galería del proyecto" hidden></section>
+
                     <!-- Narrativa del proyecto -->
                     <div class="project-case-narrative">
 
                         <section class="project-case-section">
-                            <p class="project-case-number" aria-hidden="true">
-                                01
-                            </p>
-
                             <div>
-                                <h3>El reto</h3>
+                                <h3 id="project-dialog-challenge-title"></h3>
                                 <p id="project-dialog-challenge"></p>
                             </div>
                         </section>
 
                         <section class="project-case-section">
-                            <p class="project-case-number" aria-hidden="true">
-                                02
-                            </p>
-
                             <div>
-                                <h3>Mi aporte</h3>
+                                <h3 id="project-dialog-contribution-title"></h3>
                                 <p id="project-dialog-contribution"></p>
                             </div>
                         </section>
 
                         <section class="project-case-section">
-                            <p class="project-case-number" aria-hidden="true">
-                                03
-                            </p>
-
                             <div>
-                                <h3>La solución GIS</h3>
+                                <h3 id="project-dialog-solution-title"></h3>
                                 <ul
                                     class="project-case-solution"
                                     id="project-dialog-solution"
@@ -694,23 +690,24 @@
                         </section>
 
                         <section class="project-case-section">
-                            <p class="project-case-number" aria-hidden="true">
-                                04
-                            </p>
-
                             <div>
-                                <h3>El resultado</h3>
+                                <h3 id="project-dialog-outcome-title"></h3>
                                 <p id="project-dialog-outcome"></p>
                             </div>
                         </section>
 
                     </div>
 
-                    <!-- Tecnologías aplicadas -->
+                    <!-- Tecnologías -->
                     <section class="project-case-technologies">
-                        <h3>Tecnologías aplicadas</h3>
+                        <h3>Tecnologías</h3>
 
                         <ul id="project-dialog-technologies"></ul>
+                    </section>
+
+                    <section class="project-case-links" hidden>
+                        <h3>Recursos del proyecto</h3>
+                        <ul id="project-dialog-links"></ul>
                     </section>
 
                 </article>

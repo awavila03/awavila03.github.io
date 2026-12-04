@@ -295,7 +295,7 @@ export const proyectos = [
     titulo: "Aplicaciones web del Doctor del Agua",
     filtro: "desarrollo-gis",
     categoria: "Aplicaciones Web GIS",
-    estado: "Entregado",
+    estado: "entregado",
     imagen: { base: "images/casos/provisional-doctor-del-agua", anchos: [480, 800, 1200], ancho: 1200, alto: 750, provisional: true },
     descripcionCorta: "Desarrollo de geoportales y detector de fugas.",
     caseStudy: {
@@ -327,7 +327,7 @@ export const proyectos = [
     titulo: "Landing page de NaviFiber",
     filtro: "desarrollo-web",
     categoria: "Sitio web corporativo",
-    estado: "En desarrollo",
+    estado: "en-desarrollo",
     imagen: { base: "images/casos/provisional-navifiber", anchos: [480, 800, 1200], ancho: 1200, alto: 750, provisional: true },
     descripcionCorta: "Diseño y desarrollo de un sitio web corporativo.",
     caseStudy: {

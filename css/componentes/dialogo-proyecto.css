@@ -1,31 +1,29 @@
 @layer componentes {
-/* ==================================================
-   PROJECT DIALOG
-   ================================================== */
-
+/* Diálogo y desplazamiento */
 body.dialog-open {
     overflow: hidden;
 }
 
 .project-dialog {
+    --dialogo-bloque: 24px;
+    --dialogo-apartado: 24px;
+    --dialogo-titulo: 8px;
     width: calc(100% - 1rem);
     max-width: 70rem;
     max-height: calc(100dvh - 1rem);
     margin: auto;
     padding: 0;
     overflow: hidden;
-
     color: var(--color-text);
-    background-color: var(--color-surface);
+    background: var(--color-surface);
     border: 2px solid var(--color-card-border, var(--color-border));
     border-radius: 1rem;
-
-    box-shadow: 0 1.5rem 4rem rgba(0, 0, 0, 0.35);
+    box-shadow: 0 1.5rem 4rem rgba(0, 0, 0, .35);
 }
 
 .project-dialog::backdrop {
-    background-color: rgba(5, 15, 13, 0.78);
-    backdrop-filter: blur(0.25rem);
+    background: rgba(5, 15, 13, .78);
+    backdrop-filter: blur(.25rem);
 }
 
 .project-dialog[open] {
@@ -38,209 +36,170 @@ body.dialog-open {
     overflow-y: auto;
     overscroll-behavior: contain;
     scrollbar-gutter: stable;
-
-    background-color: var(--color-surface);
+    background: var(--color-surface);
 }
 
+/* Valores del botón de Servicios: css/componentes/dialogo-servicio.css. */
 .project-dialog-close {
     position: sticky;
-    top: 1rem;
+    top: .75rem;
     z-index: 10;
-
     display: grid;
     place-items: center;
-
-    width: 2.75rem;
-    height: 2.75rem;
-    margin: 1rem 1rem -3.75rem auto;
+    flex: none;
+    width: 44px;
+    height: 44px;
+    margin: .75rem .75rem -3.5rem auto;
     padding: 0;
-
-    color: var(--color-heading);
-    background-color: var(--color-surface-alt);
+    color: var(--color-text);
+    background: var(--color-surface-alt);
     border: 1px solid var(--color-border);
     border-radius: 50%;
-
     font: inherit;
-    font-size: 1.4rem;
+    font-size: 1.5rem;
     line-height: 1;
-
     cursor: pointer;
-
-    transition:
-        color 180ms ease,
-        background-color 180ms ease,
-        border-color 180ms ease,
-        transform 180ms ease;
 }
 
 .project-dialog-close:hover {
-    color: var(--color-accent);
     border-color: var(--color-accent);
-    transform: rotate(6deg);
 }
 
 .project-dialog-close:focus-visible {
-    outline: 0.2rem solid var(--color-focus);
-    outline-offset: 0.2rem;
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
 }
 
 @keyframes project-dialog-enter {
-    from {
-        opacity: 0;
-        transform: translateY(1rem) scale(0.985);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-    }
+    from { opacity: 0; transform: translateY(1rem) scale(.985); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
 }
 
-/* Accesibilidad: no corresponde a un breakpoint de pantalla. */
-@media (prefers-reduced-motion: reduce) {
-    .project-dialog[open] {
-        animation: none;
-    }
-
-    .project-dialog-close {
-        transition: none;
-    }
-}
-
-/* ==================================================
-   PROJECT CASE HEADER
-   ================================================== */
-
+/* Columna de bloques y cabecera */
 .project-dialog-content {
-    padding: 0.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: var(--dialogo-bloque);
+    padding: .75rem;
+}
+
+.project-dialog-content > * {
+    min-width: 0;
+}
+
+/* El filete queda a mitad del espacio entre bloques. */
+.project-dialog-content > :not(:first-child):not([hidden]) {
+    margin-top: calc(var(--dialogo-bloque) / -2);
+    padding-top: calc(var(--dialogo-bloque) / 2);
 }
 
 .project-case-header {
     display: grid;
-    gap: 1rem;
-    padding-bottom: 1rem;
-    border-bottom: 1px solid var(--color-border);
+    gap: .75rem;
 }
 
 .project-case-heading {
-    padding-top: 0.25rem;
-    padding-right: 3.75rem;
+    padding-right: 3.5rem;
 }
 
 .project-dialog-category {
-    margin-bottom: 0.35rem;
-
+    margin: 0 0 .25rem;
     color: var(--color-accent);
-
-    font-size: 0.75rem;
+    font-size: .75rem;
     font-weight: 700;
     line-height: 1.2;
-    letter-spacing: 0.08em;
+    letter-spacing: .08em;
     text-transform: uppercase;
 }
 
 .project-dialog-title {
     margin: 0;
-
     color: var(--color-heading);
-
-    font-family: var(--font-title);
-    font-size: clamp(1.75rem, 7.2vw, 2.25rem);
-    font-weight: 400;
-    line-height: 1.08;
+    font: 400 clamp(1.75rem, 7.2vw, 2.25rem)/1.08 var(--font-title);
 }
 
 .project-dialog-tagline {
     max-width: 38rem;
-    margin-top: 0.75rem;
-
+    margin: .5rem 0 0;
     color: var(--color-text-muted);
-
-    font-size: 0.95rem;
+    font-size: .95rem;
     line-height: 1.5;
 }
 
 .project-dialog-image {
     width: 100%;
+    max-height: 30svh;
+    aspect-ratio: 4 / 3;
     margin: 0;
     overflow: hidden;
-
-    background-color: var(--color-surface-alt);
+    background: var(--color-surface-alt);
     border: 1px solid var(--color-border);
-    border-radius: 0.875rem;
+    border-radius: .875rem;
 }
 
 .project-dialog-image img {
     display: block;
-
     width: 100%;
-    height: auto;
-    aspect-ratio: 4 / 3;
-
+    height: 100%;
     object-fit: cover;
-    object-position: center;
 }
 
-/* ==================================================
-   PROJECT CASE METADATA
-   ================================================== */
-
+/* Metadatos */
 .project-case-metadata {
     display: grid;
-    gap: 0.875rem;
-
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .75rem;
     margin: 0;
-    padding-block: 1rem;
-
-    border-bottom: 1px solid var(--color-border);
+    padding: 0;
+    border-top: 1px solid var(--color-border);
 }
 
 .project-case-metadata > div {
     min-width: 0;
-    padding-left: 0.875rem;
+    padding-left: .7rem;
     border-left: 2px solid var(--color-primary);
+}
+
+.project-case-metadata > div:nth-child(3),
+.project-case-metadata > div:nth-child(4) {
+    grid-column: 1 / -1;
 }
 
 .project-case-metadata dt {
     color: var(--color-text-muted);
-
-    font-size: 0.7rem;
+    font-size: .7rem;
     font-weight: 700;
     line-height: 1.2;
-    letter-spacing: 0.08em;
+    letter-spacing: .08em;
     text-transform: uppercase;
 }
 
 .project-case-metadata dd {
-    margin: 0.2rem 0 0;
-
+    margin: .2rem 0 0;
     color: var(--color-heading);
-
-    font-size: 0.9rem;
+    font-size: .9rem;
     font-weight: 600;
     line-height: 1.35;
-
     overflow-wrap: anywhere;
 }
 
-/* ==================================================
-   PROJECT CASE MAP
-   ================================================== */
-
-.project-case-map {
-    padding-block: 1.5rem;
-    border-bottom: 1px solid var(--color-border);
+/* Mapa: se conservan sus controles y tamaño */
+.project-case-map,
+.project-case-narrative,
+.project-case-technologies,
+.project-case-links {
+    border-top: 1px solid var(--color-border);
 }
 
-/* Leaflet trae #0078A8 (3,34:1) y el anillo de foco del navegador (1,27:1). */
+.project-case-map[hidden] {
+    display: none;
+}
+
 .project-case-map .leaflet-control-attribution a {
     color: #005A80;
 }
-
-/* Anillo de dos tonos (técnica WCAG C40, ≥9:1 entre ambos): los controles
-   quedan sobre teselas claras u oscuras. */
 .project-case-map .leaflet-control a:focus-visible {
-    outline: 2px solid #FFFFFF;
+    outline: 2px solid #fff;
     outline-offset: 0;
     box-shadow: 0 0 0 4px #071512;
 }
@@ -248,431 +207,229 @@ body.dialog-open {
 .project-case-map-header {
     margin-bottom: 1rem;
 }
-
-.project-case-map-header h3 {
-    margin: 0;
-
+.project-case-map-header h3,
+.project-case-technologies h3,
+.project-case-links h3 {
+    margin: 0 0 var(--dialogo-titulo);
     color: var(--color-heading);
-
-    font-family: var(--font-title);
-    font-size: 1.4rem;
-    font-weight: 400;
-    line-height: 1.2;
+    font: 400 1.4rem/1.25 var(--font-title);
 }
-
 .project-case-map-header p {
-    margin-top: 0.35rem;
-
+    margin: .35rem 0 0;
     color: var(--color-text-muted);
-
-    font-size: 0.9rem;
+    font-size: .9rem;
     line-height: 1.5;
 }
-
 .project-map-status {
     margin: 0 0 1rem;
     color: var(--color-text-muted);
-    font-size: 0.9rem;
+    font-size: .9rem;
     line-height: 1.5;
 }
-
 .project-map-status:empty {
     margin: 0;
 }
-
 .project-map-retry {
     min-height: 44px;
     margin-bottom: 1rem;
-    padding: 0.625rem 1rem;
-
+    padding: .625rem 1rem;
     color: var(--color-accent);
     background: transparent;
     border: 1px solid var(--color-input-border);
-    border-radius: 0.5rem;
-
+    border-radius: .5rem;
     font: inherit;
     cursor: pointer;
 }
-
 .project-map-retry[hidden] {
     display: none;
 }
-
 .project-map-retry[aria-disabled="true"] {
     cursor: wait;
 }
-
 .project-map-retry:focus-visible {
-    outline: 0.2rem solid var(--color-focus);
-    outline-offset: 0.2rem;
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
 }
-
-@media (prefers-reduced-motion: reduce) {
-    .project-dialog-close:hover {
-        transform: none;
-    }
-}
-
 .project-dialog-map {
     position: relative;
     z-index: 0;
     isolation: isolate;
-
     width: 100%;
     height: 18rem;
     overflow: hidden;
-
-    background-color: var(--color-surface-alt);
+    background: var(--color-surface-alt);
     border: 1px solid var(--color-border);
-    border-radius: 0.875rem;
+    border-radius: .875rem;
 }
 
-/* ==================================================
-   PROJECT CASE NARRATIVE
-   ================================================== */
-
+/* Narrativa */
 .project-case-narrative {
-    max-width: 52rem;
-    margin-inline: auto;
-    padding-block: 1.5rem;
-}
-
-.project-case-section {
     display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
-    align-items: baseline;
-    column-gap: 0.75rem;
-    row-gap: 0.75rem;
-
-    padding-block: 1.5rem;
+    gap: 0;
+    width: 100%;
+    margin-inline: 0;
 }
-
-/*
-   En móvil permite que el número, el título y el texto
-   participen directamente en la cuadrícula.
-*/
+.project-case-section {
+    min-width: 0;
+}
+.project-case-section:not([hidden]) ~ .project-case-section:not([hidden]) {
+    margin-top: calc(var(--dialogo-apartado) / 2);
+    padding-top: calc(var(--dialogo-apartado) / 2);
+    border-top: 1px solid var(--color-border);
+}
 .project-case-section > div {
-    display: contents;
+    min-width: 0;
 }
-
-.project-case-section:not(:last-child) {
-    border-bottom: 1px solid var(--color-border);
-}
-
-.project-case-number {
-    align-self: baseline;
-
-    margin: 0;
-    padding: 0;
-
-    color: var(--color-accent);
-
-    font-family: var(--font-title);
-    font-size: 1.1rem;
-    line-height: 1.25;
-}
-
 .project-case-section h3 {
-    grid-column: 2;
-    align-self: baseline;
-
-    margin: 0;
-
+    margin: 0 0 var(--dialogo-titulo);
     color: var(--color-heading);
-
-    font-family: var(--font-title);
-    font-size: 1.4rem;
-    font-weight: 400;
-    line-height: 1.25;
+    font: 400 1.4rem/1.25 var(--font-title);
 }
-
-/*
-   En móvil, el párrafo y la lista utilizan todo
-   el ancho disponible, sin sangría lateral.
-*/
-.project-case-section p:not(.project-case-number),
-.project-case-solution {
-    grid-column: 1 / -1;
-}
-
-.project-case-section p:not(.project-case-number) {
+.project-case-section p {
+    max-width: 70ch;
     margin: 0;
-
     color: var(--color-text);
-
-    font-size: 0.95rem;
+    font-size: .95rem;
     line-height: 1.7;
 }
-
 .project-case-solution {
     display: grid;
-    gap: 0.75rem;
-
+    gap: .65rem;
+    max-width: 70ch;
     margin: 0;
     padding: 0;
-
     list-style: none;
 }
-
 .project-case-solution li {
     position: relative;
-
     padding-left: 1.25rem;
-
-    color: var(--color-text);
-
-    font-size: 0.95rem;
+    font-size: .95rem;
     line-height: 1.7;
 }
-
 .project-case-solution li::before {
     content: "";
-
     position: absolute;
-    top: 0.7em;
+    top: .7em;
     left: 0;
-
-    width: 0.5rem;
-    height: 0.125rem;
-
-    background-color: var(--color-primary);
+    width: .5rem;
+    height: .125rem;
+    background: var(--color-primary);
     border-radius: 999px;
 }
 
-/* ==================================================
-   PROJECT CASE TECHNOLOGIES
-   ================================================== */
-
-.project-case-technologies {
-    display: grid;
-    gap: 1rem;
-
-    max-width: 52rem;
-    margin: 0 auto 1rem;
-    padding: 1.5rem;
-
-    background-color: var(--color-surface-alt);
-    border: 1px solid var(--color-border);
-    border-radius: 0.875rem;
+/* Tecnologías y recursos */
+.project-case-technologies,
+.project-case-links {
+    width: 100%;
+    margin-inline: 0;
 }
-
-.project-case-technologies h3 {
-    margin: 0;
-
-    color: var(--color-heading);
-
-    font-family: var(--font-title);
-    font-size: 1.3rem;
-    font-weight: 400;
-    line-height: 1.25;
-}
-
-.project-case-technologies ul {
+.project-case-technologies ul,
+.project-case-links ul {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.625rem;
-
+    gap: .4rem;
     margin: 0;
     padding: 0;
-
     list-style: none;
 }
-
 .project-case-technologies li {
-    padding: 0.5rem 0.75rem;
-
-    color: var(--color-accent);
-    background-color: var(--color-surface);
+    padding: .3rem .6rem;
+    color: var(--color-text);
+    background: var(--color-surface-alt);
     border: 1px solid var(--color-border);
-    border-radius: 999px;
-
-    font-size: 0.8rem;
-    font-weight: 700;
-    line-height: 1.2;
+    border-radius: var(--radius-small);
+    font-size: .8rem;
+}
+.project-case-links a {
+    display: inline-flex;
+    align-items: center;
+    gap: .35rem;
+    min-height: 44px;
+    padding: .5rem .75rem;
+    color: var(--color-accent);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-small);
+    text-decoration: none;
+}
+.project-case-links a:hover {
+    border-color: var(--color-accent);
+}
+.project-case-links a:focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+}
+.project-case-links svg {
+    width: 1rem;
+    height: 1rem;
 }
 
-
 @media (min-width: 768px) {
-/* ========================
-       PROJECT DIALOG
-       ======================== */
-.project-dialog {
+    .project-dialog {
+        --dialogo-bloque: 32px;
+        --dialogo-apartado: 28px;
+        --dialogo-titulo: 12px;
         width: calc(100% - 4rem);
         max-height: calc(100dvh - 4rem);
         border-radius: 1.5rem;
     }
-
-.project-dialog-container {
+    .project-dialog-container {
         max-height: calc(100dvh - 4rem);
     }
-
-.project-dialog-close {
+    .project-dialog-close {
         top: 1.5rem;
-        margin:
-            1.5rem
-            1.5rem
-            -4.25rem
-            auto;
+        margin: 1.5rem 1.5rem -4.25rem auto;
     }
-
-/* ==================================================
-       PROJECT CASE HEADER
-       ================================================== */
-.project-dialog-content {
-        padding: 2rem;
+    .project-dialog-content {
+        padding: 1.5rem;
     }
-
-.project-dialog-title {
-        font-size: clamp(2.1rem, 5vw, 2.75rem);
+    .project-dialog-title {
+        font-size: clamp(2.1rem, 4vw, 2.75rem);
     }
-
-.project-case-header {
-        gap: 2rem;
-        padding-bottom: 2rem;
-    }
-
-.project-case-heading {
-        padding-top: 0.5rem;
-        padding-right: 4rem;
-    }
-
-.project-dialog-image img {
+    .project-dialog-image {
+        max-height: 45svh;
         aspect-ratio: 16 / 9;
     }
-
-/* ==================================================
-       PROJECT CASE METADATA
-       ================================================== */
-.project-case-metadata {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 1.5rem 2rem;
-        padding-block: 2rem;
+    .project-case-metadata {
+        grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+        gap: 1rem;
     }
-
-/* ==================================================
-       PROJECT CASE MAP
-       ================================================== */
-.project-case-map {
-        padding-block: 2rem;
+    .project-case-metadata > div:nth-child(3),
+    .project-case-metadata > div:nth-child(4) {
+        grid-column: auto;
     }
-
-.project-case-map-header {
-        margin-bottom: 1.25rem;
-    }
-
-.project-dialog-map {
+    .project-dialog-map {
         height: 24rem;
     }
-
-/* ==================================================
-       PROJECT CASE NARRATIVE
-       ================================================== */
-.project-case-narrative {
-        padding-block: 2rem;
-    }
-
-.project-case-section {
-        grid-template-columns: 3.5rem minmax(0, 1fr);
-        align-items: start;
-        gap: 1.5rem;
-
-        padding-block: 2rem;
-    }
-
-/*
-    Desde tablet se restaura el contenedor interno,
-    recuperando la sangría editorial.
-    */
-.project-case-section > div {
-        display: block;
-        min-width: 0;
-    }
-
-.project-case-number {
-        align-self: start;
-
-        padding-top: 0.2rem;
-
-        font-size: 1.25rem;
-    }
-
-.project-case-section h3 {
-        grid-column: auto;
-        align-self: auto;
-
-        margin: 0 0 0.75rem;
-
+    .project-case-section h3 {
         font-size: 1.6rem;
     }
-
-.project-case-section p:not(.project-case-number),
-    .project-case-solution {
-        grid-column: auto;
-    }
-
-.project-case-section p:not(.project-case-number),
+    .project-case-section p,
     .project-case-solution li {
         font-size: 1rem;
     }
-
-/* ==================================================
-       PROJECT CASE TECHNOLOGIES
-       ================================================== */
-.project-case-technologies {
-        grid-template-columns: minmax(10rem, 0.3fr) minmax(0, 1fr);
-        align-items: center;
-        gap: 2rem;
-
-        padding: 2rem;
-    }
-
-.project-case-technologies ul {
-        justify-content: center;
-    }
-
 }
-
 @media (min-width: 1024px) {
-/* PROJECT CASE HEADER */
-.project-case-header {
-        grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-        align-items: stretch;
-    }
-
-.project-case-heading {
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-
-        padding-right: 0;
-    }
-
-.project-dialog-title {
-        font-size: clamp(2.25rem, 3.5vw, 3.25rem);
-    }
-
-.project-dialog-tagline {
+    .project-dialog-tagline {
         font-size: 1.075rem;
     }
-
-.project-dialog-image {
-        min-height: 25rem;
+    .project-case-header {
+        grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+        align-items: center;
+        gap: 1.5rem;
     }
-
-.project-dialog-image img {
-        height: 100%;
-        aspect-ratio: auto;
+    .project-case-heading {
+        padding-right: 0;
     }
-
-/* PROJECT CASE METADATA */
-.project-case-metadata {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
+    .project-dialog-image {
+        aspect-ratio: 4 / 3;
     }
-
-/* PROJECT CASE MAP */
-.project-dialog-map {
+    .project-dialog-map {
         height: 28rem;
     }
-
+}
+@media (prefers-reduced-motion: reduce) {
+    .project-dialog[open] {
+        animation: none;
+    }
 }
 }
