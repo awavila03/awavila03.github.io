@@ -1,8 +1,9 @@
 # CONTEXTO.md — Continuidad del portafolio GEOAVILA v3
 
 Resumen para retomar el trabajo en una conversación nueva. Actualizado el
-03-12-2026, al cerrar la **etapa 4.3b-R — Optimización responsive vertical
-y simplificación de contenidos**. Para el detalle
+03-12-2026, al terminar el **prototipo 4.3b-1 (diálogos de proyecto)** y
+registrar la **decisión de volver al carrusel de tarjetas con puntos
+(4.3c)**. Para el detalle
 de las decisiones y el registro de etapas, ver [PLAN.md](PLAN.md); para las
 reglas de trabajo, [AGENTS.md](AGENTS.md).
 
@@ -25,7 +26,14 @@ reglas de trabajo, [AGENTS.md](AGENTS.md).
   Inicio, Sobre mí y Servicios, y la 4.3a (sección Proyectos con proyecto
   destacado y filtros) y la 4.3b-R (altura en móvil, textos de Sobre mí,
   «Bases de datos» y formulario sin selector de asunto). Ver PLAN.md.
-- **Siguiente:** 4.3b (diseño de los diálogos de proyecto) → resto de la 4.3
+- **En curso:** 4.3b. El prototipo 4.3b-1 está terminado y auditado, con las
+  dos rondas de revisión consumidas. Falta la aprobación de Ángel y **no se
+  ha trasladado a producción**. No hay cambios sin commit en el
+  repositorio: todo está en `auditoria/`, fuera de git.
+- **Decidido sin plan:** 4.3c, que sustituye las miniaturas del catálogo por
+  un carrusel de tarjetas con puntos (sección 6).
+- **Siguiente:** cerrar la 4.3b y planificar la 4.3c (el orden lo decide
+  Ángel) → resto de la 4.3
   (revisión editorial de proyectos y CV) → 5 (política de privacidad) → 9a
   (validación y publicación final).
 - **Postergadas, no canceladas:** 3b.4.3–3b.4.5, 6 (Cloudflare), 7 (libro de
@@ -167,7 +175,8 @@ tablet).
   - B) Desarrollo web y aplicaciones GIS.
 - **Distribución (4.3a):** prototipo C, «proyecto destacado», elegido
   frente al carrusel de tarjetas tras comparar ambos en
-  `auditoria/prototipo-43/`. Una sola sección con filtros por tipo,
+  `auditoria/prototipo-43/`. **Revisada el 03-12-2026 (4.3c):** se vuelve a
+  un carrusel de tarjetas con puntos. Una sola sección con filtros por tipo,
   independientes entre sí; se mantiene `--content-width: 1200px`.
 - **Arquitectura:** se reutilizan los datos y el diálogo; el carrusel se
   sustituyó por `js/ui/proyectos.js`. No se duplican sistemas.
@@ -200,10 +209,74 @@ tablet).
 
 ## 6. Pendiente en la 4.3
 
-- **4.3b — Diseño de diálogos:** se retoma desde el último plan. Los
-  diálogos deberán admitir enlaces opcionales a demostraciones, repositorios y sitios web. El plan
-  pendiente de aprobar (decisiones D1–D7) está en `auditoria/plan-4.3b.md`.
-  Incluye un criterio de primera pantalla a 360 × 688.
+- **4.3b — Diseño de diálogos (prototipo 4.3b-1 terminado):**
+  - **Plan:** `auditoria/plan-4.3b.md`. Si alguna parte contradice su §13,
+    prevalece la §13.
+  - **Informe:** `auditoria/informe-4.3b-1.md`, con decisiones, archivos,
+    rondas, pruebas, medidas y observaciones.
+  - **Decisiones aprobadas:**
+    - D1: «Componentes del sistema», personalizable.
+    - D2: títulos de apartado por filtro; «Características» en Desarrollo
+      web; cambiables con `caseStudy.encabezados`.
+    - D3: estados `en-desarrollo`, `entregado` y `finalizado`; Interferencias
+      sin estado.
+    - D4: cierre idéntico al de Servicios.
+    - D5: módulo compartido de miniaturas (**reevaluar**).
+    - D6: «Recursos del proyecto», solo con enlaces `https:` reales.
+    - D7: «noviembre de 2026 — actualidad».
+  - **Pruebas:**
+    - Diálogo 44/44 en los 8 viewports.
+    - Proyectos 88/88 con y sin datos temporales.
+    - Cierre 8/8 y Leaflet 10/10.
+    - Contraste y foco sin fallos.
+    - Secciones idénticas a la base.
+  - **Reducción de altura:** −18,9 % a 1280 × 720 y −12,9 % a 360 × 688.
+  - **Sin cerrar:** la aprobación de Ángel y la decisión sobre las capturas
+    verticales, que en móvil quedan de unos 91 px de ancho.
+  - **Al trasladar:**
+    - No pasan los recursos temporales: `js/datos/temporales-43b.js`, el
+      gancho de `js/app.js`, `images/temporales/` y
+      `scripts/temporales-43b.py`.
+    - En producción ningún proyecto tendrá galería ni enlaces hasta que
+      existan recursos reales.
+    - Traslado, documentación y publicación van en una sola entrega, con
+      autorización previa.
+- **4.3c — Carrusel de tarjetas con puntos (decidido el 03-12-2026, sin
+  plan):**
+  - **Motivo:** una persona que no conocía el portafolio no entendió las
+    miniaturas en móvil.
+  - **Dirección:**
+    - Carrusel horizontal de tarjetas con puntos, conservando las flechas
+      circulares actuales.
+    - Navegación táctil.
+    - Se mantienen los filtros, el orden cronológico, los títulos
+      completos, la identidad visual, la accesibilidad y la optimización
+      de imágenes.
+    - La galería de los diálogos se conserva.
+  - **Referencias:**
+    - Último commit con el carrusel de puntos: `46a0e30`, con
+      `js/ui/carrusel.js`, `index.html` (líneas 495–565),
+      `css/secciones/proyectos.css` (`.projects-dot`), `js/app.js` y
+      `js/ui/imagenes.js` (`TARJETA`). Se eliminó en `abead1f`.
+    - Prototipo A de la 4.3a, en `auditoria/prototipo-43/prototipo-a.html`,
+      con `js/prototipo/carrusel-a.js`. Ya tenía filtros, puntos y un
+      umbral de arrastre de 8 px.
+  - **Fallos del carrusel antiguo que no deben volver:**
+    - Solo «Ver caso» abría el detalle.
+    - El puntero se capturaba sin umbral.
+    - No tenía filtros.
+  - **Reevaluar D5:** sin miniaturas en el catálogo, quizá no haga falta
+    compartir `fila-miniaturas.js` con la galería.
+  - **Volver a medir** la compactación por altura de la 4.3b-R.
+  - **Recomendaciones del revisor (aceptadas):**
+    - Usar como referencia preferente el prototipo A, sin restaurar
+      archivos antiguos sin criterio.
+    - D5: la lógica de miniaturas va dentro de `galeria.js`, sin módulo
+      compartido, si solo la usa la galería.
+    - Prototipar primero el carrusel e integrarlo con los diálogos. Después
+      se trasladan ambos a producción.
+    - No se reinician las rondas de revisión de los diálogos.
+  - **No se implementa ni se restaura nada todavía.**
 - **Corregido en la 4.3a (commit propio):** la imagen del diálogo medía
   903 px de alto por debajo de 1024 px; `height: auto` en
   `.project-dialog-image img`.
@@ -273,5 +346,35 @@ tablet).
   - Se sirven con `python3 -m http.server`. Las copias base se sacan con
     `git archive HEAD | tar -x -C auditoria/base-X`.
   - Antes de medir, hay que forzar `scrollBehavior = 'auto'`.
+- **Herramientas de la 4.3b** (en `auditoria/herramientas/`; uso en la
+  §7 de `auditoria/informe-4.3b-1.md`):
+  - `dialogo43b.mjs`: 44 pruebas del diálogo.
+  - `proyectos43b.mjs`: las 88 de Proyectos; con `QUERY=?sin-temporales`,
+    sin datos temporales.
+  - `dialogo-cierre43b.mjs` y `leaflet43b.mjs`: sustituyen a `dialogo.mjs` y
+    `leaflet.mjs`, que quedaron obsoletos porque abren la tarjeta
+    destacada, NaviFiber, que no tiene mapa.
+  - `medidas43b.mjs` y `unir-tramos.py`: alturas, primera pantalla y
+    capturas por tramos unidas.
+  - `galeria43b.mjs`: capturas y medidas de la galería.
+  - `secciones43b.mjs`: secciones y diálogo de Servicios, píxel a píxel.
+  - `comparacion43b.py`: genera `capturas-43b/comparacion.html`.
+  - En pruebas, esperar tras `dialog.close()` antes de reabrir, porque el
+    evento `close` es asíncrono.
+- **Recursos de la 4.3b** (fuera de git; no se borran):
+  - `auditoria/prototipo-43b/`: el prototipo.
+  - `auditoria/base-43b/`: la base `6a665fe`.
+  - `auditoria/capturas-43b/`: capturas, medidas JSON,
+    `pruebas-finales.txt`, `comparacion.html` y `rondas/` (versiones
+    intermedias).
+  - `auditoria/plan-4.3b.md`, `auditoria/informe-4.3b-inventario.md` y
+    `auditoria/informe-4.3b-1.md`.
+  - `auditoria/tarea-etapa4.3b-1{,-r1,-r2}.md` y
+    `auditoria/codex-etapa4.3b-1{,-r1,-r2}-log.txt`.
+  - `auditoria/prompt-continuidad-4.3b.md`.
+  - Copia comprimida: `auditoria/respaldos/43b-<fecha>.tar.gz`, con su
+    `.sha256`.
+  - **No ejecutar `git clean -x`:** `auditoria/` está ignorada y se
+    borraría entera.
 - **Observación cerrada:** la prueba 8 intermitente de `teclado.mjs`
   (`inert` del carrusel) deja de aplicar: el carrusel se eliminó en la 4.3a.
