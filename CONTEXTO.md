@@ -20,7 +20,10 @@ trabajo, [AGENTS.md](AGENTS.md).
 - **Pendiente de Ángel:** la última comprobación de altura y distribución en
   su celular sobre la página publicada.
 - **Sitio publicado:** https://portafolio.geoavila.work (GitHub Pages con
-  `CNAME`).
+  `CNAME`). Desde el 14-12-2026 tiene `robots.txt`, `sitemap.xml` (solo la
+  URL canónica; actualizar `lastmod` y el `dateModified` del JSON-LD con
+  cada cambio significativo de contenido) y JSON-LD con `sameAs`. Ángel
+  configura Search Console y Bing Webmaster Tools.
 - **Secciones cerradas:** Inicio, Sobre mí, Servicios y Contacto. La sección
   Proyectos (catálogo y diálogo) queda cerrada en estructura y diseño; lo
   que sigue es contenido.
