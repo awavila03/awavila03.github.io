@@ -286,7 +286,6 @@ body.dialog-open {
     font: 400 1.4rem/1.25 var(--font-title);
 }
 .project-case-section p {
-    max-width: 70ch;
     margin: 0;
     color: var(--color-text);
     font-size: .95rem;
@@ -295,7 +294,6 @@ body.dialog-open {
 .project-case-solution {
     display: grid;
     gap: .65rem;
-    max-width: 70ch;
     margin: 0;
     padding: 0;
     list-style: none;
