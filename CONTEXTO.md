@@ -31,6 +31,10 @@ trabajo, [AGENTS.md](AGENTS.md).
   móvil y escritorio; LCP 1,1 s móvil y 0,3 s escritorio; CLS ≤ 0,005.
   Corregido después el contraste de «Ver detalle» en tema claro y
   recomprimida `drenaje-tumbes` (calidad 82).
+- **Referencia definitiva previa a Google Analytics (14-12-2026, commit
+  28484ee):** 100/100 en rendimiento, accesibilidad, prácticas
+  recomendadas y SEO, y navegación agéntica 2/2, en móvil y escritorio.
+  Etapa de optimización y accesibilidad cerrada.
 - **Secciones cerradas:** Inicio, Sobre mí, Servicios y Contacto. La sección
   Proyectos (catálogo y diálogo) queda cerrada en estructura y diseño; lo
   que sigue es contenido.
