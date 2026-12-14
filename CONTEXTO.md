@@ -26,6 +26,11 @@ trabajo, [AGENTS.md](AGENTS.md).
   con hora y zona, tomada de ese commit con `git log -1 --format=%cI`) y
   JSON-LD con `sameAs`. Ángel
   configura Search Console y Bing Webmaster Tools.
+- **PageSpeed Insights (14-12-2026, referencia previa a Google Analytics):**
+  100 / 96 / 100 / 100 (rendimiento, accesibilidad, prácticas, SEO) en
+  móvil y escritorio; LCP 1,1 s móvil y 0,3 s escritorio; CLS ≤ 0,005.
+  Corregido después el contraste de «Ver detalle» en tema claro y
+  recomprimida `drenaje-tumbes` (calidad 82).
 - **Secciones cerradas:** Inicio, Sobre mí, Servicios y Contacto. La sección
   Proyectos (catálogo y diálogo) queda cerrada en estructura y diseño; lo
   que sigue es contenido.
