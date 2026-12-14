@@ -51,7 +51,7 @@ RAIZ = Path(__file__).resolve().parent.parent
 # Correspondencia verificada con los campos imagen de js/datos/proyectos.js.
 IMAGENES = [
     {"id": "defensa-rio-rimac", "original": "images/Proyectos/defensa-rimac.JPG", "tipo": "foto", "calidad": 82, "anchos": [480, 800, 1200], "salida": "images/casos", "sin_perdida": False},
-    {"id": "drenaje-tumbes", "original": "images/Proyectos/drenaje-tumbes.jpg", "tipo": "captura", "calidad": 92, "anchos": [480, 800, 1200], "salida": "images/casos", "sin_perdida": False},
+    {"id": "drenaje-tumbes", "original": "images/Proyectos/drenaje-tumbes.jpg", "tipo": "foto", "calidad": 82, "anchos": [480, 800, 1200], "salida": "images/casos", "sin_perdida": False},
     {"id": "via-huarmey-salaverry-viru", "original": "images/Proyectos/Imagen3.jpg", "tipo": "foto", "calidad": 82, "anchos": [480, 800, 1200], "salida": "images/casos", "sin_perdida": False},
     {"id": "via-casma", "original": "images/Proyectos/Imagen5.jpg", "tipo": "foto-texto", "calidad": 85, "anchos": [480, 800, 1200], "salida": "images/casos", "sin_perdida": False},
     {"id": "defensa-qda-cansas", "original": "images/Proyectos/Imagen7.jpg", "tipo": "foto-texto", "calidad": 85, "anchos": [480, 800, 1200], "salida": "images/casos", "sin_perdida": False},
