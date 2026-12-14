@@ -15,8 +15,8 @@ trabajo, [AGENTS.md](AGENTS.md).
   Agua (textos, portada, galería de 8 imágenes y enlaces) y textos del
   diálogo a todo el ancho disponible. Antes (04-12-2026): 4.3b y 4.3c.
   `main`, `portafolio-v3` y sus remotas sincronizadas.
-- **Única mejora pendiente de Doctor del Agua:** sustituir la portada 16:9
-  por una imagen 4:3 que proporcionará Ángel (no bloquea la publicación).
+- **Doctor del Agua:** completa. La portada 4:3 definitiva sustituyó a la
+  16:9 el 14-12-2026 (sin mejoras pendientes).
 - **Pendiente de Ángel:** la última comprobación de altura y distribución en
   su celular sobre la página publicada.
 - **Sitio publicado:** https://portafolio.geoavila.work (GitHub Pages con
@@ -134,7 +134,8 @@ opcionales se ocultan si faltan):
 - **Tarjeta:** `id`, `titulo`, `categoria` (etiqueta visible),
   `descripcionCorta`, `imagen` (`base`, `anchos`, `ancho`, `alto` y
   opcional `encuadre: "contain"` para ver completa la portada del diálogo,
-  que por defecto recorta con `cover`) y `filtro`
+  que por defecto recorta con `cover`; hoy no lo usa ningún proyecto) y
+  `filtro`
   (`interferencias` por defecto, `desarrollo-gis` o `desarrollo-web`).
 - **Metadatos:** `fecha_inicio`, `fecha_final` (`AAAA-MM` o `AAAA-MM-DD`; se
   muestran como mes y año; sin `fecha_final` y con `estado: "en-desarrollo"`
@@ -152,7 +153,9 @@ opcionales se ocultan si faltan):
   `base`, `anchos`, `ancho`, `alto`, `alt` (obligatorio; sin él se descarta)
   y opcionales `pie` y `encuadre` (`contain` por defecto; `cover` solo para
   fotografías). Va antes del reto si no hay mapa y después de Resultados si
-  lo hay. Marco 16:10 de altura fija; con una sola imagen no hay controles.
+  lo hay. Marco 16:9 de altura fija con `contain`; pie centrado bajo la
+  imagen y, debajo, miniaturas y contador; con una sola imagen no hay
+  controles.
 - **Recursos del proyecto** (`enlaces[]`, solo Doctor del Agua por ahora):
   `{ tipo, url, etiqueta? }` con `tipo` `demo` | `repositorio` | `sitio` |
   `prototipo` («Demo interactiva», «Repositorio», «Sitio web», «Prototipo de
@@ -160,6 +163,11 @@ opcionales se ocultan si faltan):
   otra pestaña. `notaEnlaces` (opcional) añade una nota bajo los enlaces.
 - **Textos del diálogo:** párrafos, listas y nota ocupan todo el ancho
   interior (sin el límite de 70 caracteres desde el 14-12-2026).
+- **Geometría del diálogo (cerrada el 14-12-2026):** radio del diálogo
+  16 px en móvil y 36 px desde 768 px; portada con `--radius-large`
+  (28 px); botón de cierre circular de 44 × 44 px, retraído 6 px de los
+  bordes superior y derecho (concéntrico con la portada desde 1024 px) y
+  fijo durante el desplazamiento.
 
 **Imágenes:** WebP en `images/casos/<base>-<ancho>.webp` a 480, 800 y 1200
 px, generadas con `scripts/imagenes.py` (originales fuera del repositorio,
@@ -220,7 +228,7 @@ calidad 92, fuera de `scripts/imagenes.py`.
 ## 6. Pendiente en la 4.3
 
 - **Contenido de las fichas de proyecto:** siguiente conversación (sección
-  8). Doctor del Agua está completa salvo la portada 4:3 pendiente.
+  8). Doctor del Agua está completa.
 - **Actualización del CV:** falta Doctor del Agua y NaviFiber y hay un hueco
   desde mayo de 2026; conserva la ruta `documentos/CV-Angel-Avila-GIS.pdf`.
 - **Adecuación legal (etapa 5):** se conserva el espacio entre el campo
@@ -321,8 +329,7 @@ carrusel y del diálogo y el código no se reabren salvo error.
 - Metadatos: cliente, empresa, fechas y `estado` (decidir si Interferencias
   lo lleva).
 - Imagen de portada definitiva: sustituir las provisionales de NaviFiber,
-  `drenaje-tumbes` (y la 4:3 de Doctor del Agua cuando Ángel la entregue);
-  variantes 480/800/1200 con `scripts/imagenes.py`.
+  `drenaje-tumbes`; variantes 480/800/1200 con `scripts/imagenes.py`.
 - Galerías reales (`galeria[]`): `alt` obligatorio, pies opcionales,
   `encuadre: "cover"` solo para fotos. Las capturas móviles verticales
   conviene agruparlas en una imagen horizontal (en móvil quedan de unos
