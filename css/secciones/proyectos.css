@@ -188,6 +188,11 @@
     background: color-mix(in srgb, var(--color-accent) 16%, transparent);
 }
 
+/* Sobre --color-surface-alt claro, --color-accent no llega a 4,5:1. */
+:root.light-theme .projects-section .project-card .accion-detalle {
+    color: var(--color-primary-hover);
+}
+
 .projects-section .project-link:focus-visible {
     outline: 2px solid var(--color-focus);
     outline-offset: 2px;
