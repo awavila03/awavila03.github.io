@@ -296,7 +296,7 @@ export const proyectos = [
     categoria: "Aplicaciones Web GIS",
     estado: "entregado",
     cliente: "Doctor del Agua",
-    imagen: { base: "images/casos/doctor-del-agua", anchos: [480, 800, 1200, 1920], ancho: 1920, alto: 1080, encuadre: "contain" },
+    imagen: { base: "images/casos/doctor-del-agua", anchos: [480, 800, 1200, 1920], ancho: 1920, alto: 1440 },
     descripcionCorta: "Geoportales hídricos y análisis de recibos con IA.",
     caseStudy: {
       role: "Desarrollador Full Stack",

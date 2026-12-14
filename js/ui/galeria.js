@@ -117,8 +117,8 @@ export function crearGaleria(seccion) {
         navegacion.append(fila, contador);
         navegacion.hidden = validas.length === 1;
         navegacion.style.display = navegacion.hidden ? "none" : "";
-        figura.append(marco, navegacion, pie);
-        seccion.append(titulo, figura, estado);
+        figura.append(marco, pie);
+        seccion.append(titulo, figura, navegacion, estado);
         seccion.hidden = false;
         seccion.style.display = "";
         seleccionar(0, false, false);
