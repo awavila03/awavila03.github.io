@@ -61,6 +61,7 @@ function completarSeccion(id, value) {
 function completarEnlaces(proyecto) {
     const seccion = document.querySelector(".project-case-links");
     const lista = document.querySelector("#project-dialog-links");
+    const nota = document.querySelector("#project-dialog-links-note");
     lista.replaceChildren();
     for (const enlace of proyecto.enlaces ?? []) {
         let url;
@@ -79,7 +80,11 @@ function completarEnlaces(proyecto) {
         ancla.href = url.href;
         ancla.target = "_blank";
         ancla.rel = "noopener noreferrer";
-        ancla.append(document.createTextNode(ENLACES[enlace.tipo]));
+        ancla.append(document.createTextNode(
+            typeof enlace.etiqueta === "string" && enlace.etiqueta.trim()
+                ? enlace.etiqueta.trim()
+                : ENLACES[enlace.tipo]
+        ));
         const aviso = document.createElement("span");
         aviso.className = "visually-hidden";
         aviso.textContent = " (se abre en una pestaña nueva)";
@@ -98,6 +103,8 @@ function completarEnlaces(proyecto) {
         item.append(ancla);
         lista.append(item);
     }
+    nota.textContent = hasContent(proyecto.notaEnlaces) ? proyecto.notaEnlaces : "";
+    setHidden(nota, !hasContent(proyecto.notaEnlaces));
     setHidden(seccion, lista.children.length === 0);
 }
 
@@ -125,6 +132,7 @@ export function initDialogoProyecto(sortedProjects) {
         const dialogImage = document.querySelector("#project-dialog-image");
         const { src, ...imageAttributes } = atributosImagen(project.imagen, DIALOGO);
         Object.assign(dialogImage, imageAttributes);
+        dialogImage.style.objectFit = project.imagen.encuadre === "contain" ? "contain" : "";
         dialogImage.alt = `Vista del proyecto ${project.titulo}`;
         dialogImage.src = src;
 
@@ -179,8 +187,8 @@ export function initDialogoProyecto(sortedProjects) {
         setHidden(technologies.closest(".project-case-technologies"), !hasContent(caseStudy.technologies));
         completarEnlaces(project);
 
-        const tieneMapa = Array.isArray(project.centro) && project.centro.length === 2;
         const contenido = document.querySelector(".project-dialog-content");
+        const tieneMapa = Array.isArray(project.centro) && project.centro.length === 2;
         contenido.insertBefore(gallerySection, tieneMapa
             ? document.querySelector(".project-case-technologies")
             : narrative);

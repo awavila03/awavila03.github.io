@@ -362,6 +362,12 @@ body.dialog-open {
     width: 1rem;
     height: 1rem;
 }
+.project-case-links-note {
+    margin: .75rem 0 0;
+    color: var(--color-text-muted);
+    font-size: .85rem;
+    line-height: 1.6;
+}
 
 @media (min-width: 768px) {
     .project-dialog {

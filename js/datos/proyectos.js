@@ -289,39 +289,57 @@ export const proyectos = [
     fecha_final: "2022-10"
   },
 
-  // Imágenes provisionales; contenido pendiente de revisión editorial.
   {
     id: "doctor-del-agua",
     titulo: "Aplicaciones web del Doctor del Agua",
     filtro: "desarrollo-gis",
     categoria: "Aplicaciones Web GIS",
     estado: "entregado",
-    imagen: { base: "images/casos/provisional-doctor-del-agua", anchos: [480, 800, 1200], ancho: 1200, alto: 750, provisional: true },
-    descripcionCorta: "Desarrollo de geoportales y detector de fugas.",
+    cliente: "Doctor del Agua",
+    imagen: { base: "images/casos/doctor-del-agua", anchos: [480, 800, 1200, 1920], ancho: 1920, alto: 1080, encuadre: "contain" },
+    descripcionCorta: "Geoportales hídricos y análisis de recibos con IA.",
     caseStudy: {
-      tagline: "Diseño, desarrollo e implementación de aplicaciones web geoespaciales y herramientas de análisis de información, integradas al sitio web del cliente mediante una infraestructura tecnológica independiente.",
-      contribution: [
-        "Diseño e implementación de la arquitectura del sistema.",
-        "Diseño y normalización de la base de datos espacial.",
-        "Procesamiento y migración de información geoespacial.",
-        "Desarrollo de APIs REST mediante FastAPI.",
-        "Desarrollo de interfaces web y geoportales interactivos.",
-        "Integración de Gemini API para la extracción de datos de recibos.",
-        "Programación de la lógica de negocio del detector de fugas.",
-        "Configuración y despliegue de aplicaciones en un VPS.",
-        "Integración de las aplicaciones con Wix."
-      ],
+      role: "Desarrollador Full Stack",
+      tagline:
+        "Desarrollo de geoportales hídricos y un analizador de recibos con inteligencia artificial, integrados al sitio web del cliente mediante una infraestructura independiente.",
+      challenge:
+        "Mi primera contratación como desarrollador Full Stack implicó gestionar grandes volúmenes de información geoespacial, integrar inteligencia artificial para interpretar recibos de agua y resolver las limitaciones de navegación y adaptación responsive de las aplicaciones incrustadas en Wix.",
+      contribution:
+        "Asumí el desarrollo integral de las tres aplicaciones, desde la obtención y normalización de los datos hasta su despliegue. Diseñé el flujo del analizador de recibos, separando la extracción de información mediante inteligencia artificial de la evaluación del consumo mediante reglas de negocio programadas.",
+      encabezados: { solution: "Solución tecnológica" },
       solution: [
-        "Geoportal de redes: visualización y consulta espacial de redes de agua potable y alcantarillado.",
-        "Geoportal de pozos: visualización y consulta de pozos mediante agrupación dinámica de puntos.",
-        "Detector de fugas: extracción de información de recibos de agua mediante inteligencia artificial y evaluación de los datos mediante reglas de negocio programadas."
+        "Extraje información mediante ArcGIS REST y QGIS, reconstruyendo los catálogos de atributos.",
+        "Diseñé y normalicé la base de datos espacial en PostgreSQL/PostGIS.",
+        "Optimicé los geoportales mediante visibilidad por escalas y agrupación dinámica de pozos.",
+        "Implementé consultas espaciales, filtros territoriales y navegación adaptada a aplicaciones incrustadas.",
+        "Integré Gemini API para extraer datos en formato JSON y estimar el historial de consumo.",
+        "Programé las reglas de evaluación de consumo y generación de alertas.",
+        "Desplegué las aplicaciones en un VPS mediante FastAPI, Docker y Nginx, integrándolas con Wix."
       ],
-      outcome: "Entregado.",
-      technologies: ["HTML", "CSS", "JavaScript", "Leaflet", "Python", "FastAPI", "PostgreSQL", "PostGIS", "Gemini API", "Docker", "Nginx", "Debian", "Wix"]
+      outcome:
+        "Entregué tres aplicaciones web responsivas que permiten consultar más de 900 mil tramos de tuberías, aproximadamente 30 mil kilómetros de redes en Lima y Callao, y más de 52 mil pozos a nivel nacional. El analizador permite identificar consumos anómalos mediante reglas programadas, utilizando la IA exclusivamente para interpretar los recibos.",
+      technologies: ["QGIS", "ArcGIS REST", "PostgreSQL", "PostGIS", "Leaflet", "HTML", "CSS", "JavaScript", "Python", "FastAPI", "Gemini API", "Debian", "Docker", "Nginx", "Wix"]
     },
+    galeria: [
+      { base: "images/casos/doctor-del-agua-pozos-general", anchos: [480, 800, 1200, 1920], ancho: 1920, alto: 1080, pie: "Inventario nacional de pozos", alt: "Geoportal de pozos en escritorio y móvil, con agrupaciones numeradas de pozos sobre el mapa del Perú y filtros por departamento, provincia y distrito." },
+      { base: "images/casos/doctor-del-agua-pozos-consulta", anchos: [480, 800, 1200, 1920], ancho: 1920, alto: 1080, pie: "Consulta espacial de pozos", alt: "Consulta en el geoportal de pozos: radio de búsqueda de 5 km en Ica con los pozos encontrados y la ficha técnica del pozo seleccionado." },
+      { base: "images/casos/doctor-del-agua-redes-general", anchos: [480, 800, 1200, 1920], ancho: 1920, alto: 1080, pie: "Cobertura de redes de agua y desagüe", alt: "Geoportal de redes en escritorio y móvil, con los límites distritales de Lima Metropolitana y Callao y el panel de información de la red." },
+      { base: "images/casos/doctor-del-agua-redes-consulta", anchos: [480, 800, 1200, 1920], ancho: 1920, alto: 1080, pie: "Consulta de infraestructura cercana", alt: "Consulta en el geoportal de redes: tramos de agua y desagüe sobre manzanas y lotes, con el diámetro, el material y la distancia de la red más cercana al punto marcado." },
+      { base: "images/casos/doctor-del-agua-analizador-flujo", anchos: [480, 800, 1200, 1920], ancho: 1920, alto: 1080, pie: "Flujo de análisis de recibos", alt: "Flujo del analizador de recibos en móvil: carga del recibo mediante foto o archivo y resultado con una alerta de consumo superior al límite del hogar." },
+      { base: "images/casos/doctor-del-agua-analizador-resultados", anchos: [480, 800, 1200, 1920], ancho: 1920, alto: 1080, pie: "Historial de consumo y resultados", alt: "Resultados del analizador en escritorio y móvil: gráfico de consumo mensual frente al promedio, datos del recibo y recomendaciones." },
+      { base: "images/casos/doctor-del-agua-analizador-movil", anchos: [480, 800, 1200, 1920], ancho: 1920, alto: 1080, pie: "Experiencia de usuario en dispositivos móviles", alt: "Analizador de recibos en tres pantallas móviles con la alerta de consumo, el historial mensual y las recomendaciones." },
+      { base: "images/casos/doctor-del-agua-arquitectura", anchos: [480, 800, 1200, 1920], ancho: 1920, alto: 1080, pie: "Arquitectura tecnológica del sistema", alt: "Diagrama de arquitectura: el sitio en Wix integra mediante iframe las aplicaciones servidas por Nginx en un VPS, con FastAPI y PostgreSQL/PostGIS en Docker y un servicio externo de inteligencia artificial." }
+    ],
+    enlaces: [
+      { tipo: "sitio", etiqueta: "Geoportal de redes de agua y desagüe", url: "https://app.doctordelagua.com/geoportalredes/" },
+      { tipo: "sitio", etiqueta: "Geoportal de pozos", url: "https://app.doctordelagua.com/geoportalpozos/" },
+      { tipo: "sitio", etiqueta: "Analizador de recibos", url: "https://app.doctordelagua.com/analizadorrecibos/" }
+    ],
+    notaEnlaces: "El código fuente no se publica por motivos de confidencialidad. Las aplicaciones enlazadas están actualmente bajo la administración del cliente y pueden incluir modificaciones posteriores a mi entrega.",
     fecha_inicio: "2026-10-05",
-    fecha_final: "2026-11-24"
+    fecha_final: "2026-11-17"
   },
+  // Imágenes provisionales; contenido pendiente de revisión editorial.
   {
     id: "navifiber",
     titulo: "Landing page de NaviFiber",
