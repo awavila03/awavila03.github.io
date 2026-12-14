@@ -1245,8 +1245,10 @@ A1–A5 del diagnóstico.
 
 ## Pendientes y preguntas abiertas
 
-- Revisión editorial, fechas e imágenes definitivas de Doctor del Agua y
-  NaviFiber (4.3; primera versión incorporada en la 4.3a).
+- Revisión editorial, fechas e imágenes definitivas de NaviFiber (4.3;
+  primera versión incorporada en la 4.3a). Doctor del Agua quedó completa el
+  14-12-2026; su única mejora pendiente es sustituir la portada 16:9 por una
+  imagen 4:3 que proporcionará Ángel.
 - Validación legal de privacidad y libro de reclamaciones (etapas 5 y 7).
 - Adecuación legal del formulario: aviso de privacidad y consentimiento para
   el tratamiento de datos personales en el espacio reservado entre Mensaje y
@@ -1303,6 +1305,7 @@ A1–A5 del diagnóstico.
 | 4.3b-R | Cerrada (validada en el celular de Ángel el 2026-12-03) | 2026-12-02 | «Optimiza la altura en móvil y simplifica Sobre mí, Servicios y Contacto»; «Ajusta los títulos de los proyectos de desarrollo y compacta Proyectos y Contacto en móvil»; «Abrevia «Quebrada» en el título del proyecto de Cansas» | Codex: textos, catálogo de servicios, formulario sin selector y asunto oculto, CSS de Contacto y consultas por altura en Proyectos. Claude: diagnóstico a 360 × 688, simulación de proporciones (2:1 insuficiente en móvil) y verificación. Verificado en 8 viewports y ambos temas: a 360 × 688 caben Sobre mí completa, la tarjeta destacada de Servicios y la navegación de Proyectos; Inicio sin cambios; asunto 34/34 con FormSubmit interceptado; proyectos 88/88; sin títulos recortados ni desbordamiento. |
 | 4.3b | Completada y publicada | 2026-12-04 | «Rediseña los diálogos de proyectos con estado, galería opcional y enlaces» | Codex construyó el prototipo con dos rondas (tipografía y alineación; controles fijos de la galería). Claude: verificación y traslado. D5 sin módulo compartido. Verificado: diálogo 44/44 en 8 viewports, cierre 8/8, Leaflet 10/10, contraste y foco sin fallos, sin recursos temporales en producción. |
 | 4.3c | Completada y publicada | 2026-12-04 | «Sustituye las miniaturas de Proyectos por un carrusel de tarjetas con puntos» | Codex: prototipo y dos rondas (controles centrados y sin vuelta circular; apertura solo con «Ver detalle»). Claude: correcciones de foco y de captura táctil, pruebas y traslado. Verificado: carrusel 165/165, cierre 8/8, Leaflet 10/10, contraste y foco sin fallos; a 360 × 688 la navegación cabe en todas las páginas y filtros. |
+| 4.3 Doctor del Agua | Completada y publicada | 2026-12-14 | «Completa la ficha de Doctor del Agua con textos, portada, galería y enlaces»; «Amplía los textos del diálogo de proyectos a todo el ancho disponible» | Ángel aprobó los textos y la revisión visual. Claude: imágenes (1920 px copia del original; 480/800/1200 a calidad 92), revisión y ajustes menores (posición de la galería, `encuadre` de la portada, textos reducidos, ancho de los textos). Codex: datos de la ficha, `etiqueta` de enlaces y `notaEnlaces`. Verificado en navegador a 360 y 1280: orden de secciones, metadatos, enlaces, nota, galería 8/8, Rímac sin cambios, sin errores de consola. Pendiente: portada 4:3. |
 | 4.3 (resto) | Pendiente | | | Contenido de las fichas de proyecto (descripciones, imágenes, galerías, tecnologías y enlaces reales) y CV. Ver CONTEXTO.md §8. |
 | 5 | Pendiente | | | |
 | 9a | Pendiente | | | |

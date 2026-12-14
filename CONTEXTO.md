@@ -1,9 +1,9 @@
 # CONTEXTO.md — Continuidad del portafolio GEOAVILA v3
 
 Resumen para retomar el trabajo en una conversación nueva. Actualizado el
-04-12-2026, al **publicar los nuevos diálogos de proyecto (4.3b) y el
-carrusel de tarjetas con puntos (4.3c)**. La siguiente conversación se dedica
-al **contenido de las fichas de proyecto** (sección 8). Para el detalle de las
+14-12-2026, al **publicar la ficha completa de Doctor del Agua** y el ajuste
+de ancho de los textos del diálogo. Sigue el **contenido de las demás fichas
+de proyecto** (sección 8). Para el detalle de las
 decisiones y el registro de etapas, ver [PLAN.md](PLAN.md); para las reglas de
 trabajo, [AGENTS.md](AGENTS.md).
 
@@ -11,10 +11,12 @@ trabajo, [AGENTS.md](AGENTS.md).
 
 - **Rama de desarrollo:** `portafolio-v3`. Se publica integrando en `main`
   por *fast-forward* cuando Ángel lo autoriza.
-- **Último trabajo publicado (04-12-2026):** 4.3b («Rediseña los diálogos de
-  proyectos con estado, galería opcional y enlaces») y 4.3c («Sustituye las
-  miniaturas de Proyectos por un carrusel de tarjetas con puntos»), más la
-  documentación. `main`, `portafolio-v3` y sus remotas sincronizadas.
+- **Último trabajo publicado (14-12-2026):** ficha completa de Doctor del
+  Agua (textos, portada, galería de 8 imágenes y enlaces) y textos del
+  diálogo a todo el ancho disponible. Antes (04-12-2026): 4.3b y 4.3c.
+  `main`, `portafolio-v3` y sus remotas sincronizadas.
+- **Única mejora pendiente de Doctor del Agua:** sustituir la portada 16:9
+  por una imagen 4:3 que proporcionará Ángel (no bloquea la publicación).
 - **Pendiente de Ángel:** la última comprobación de altura y distribución en
   su celular sobre la página publicada.
 - **Sitio publicado:** https://portafolio.geoavila.work (GitHub Pages con
@@ -130,7 +132,9 @@ IDs: `navifiber`, `doctor-del-agua`, `defensa-rio-rimac`, `drenaje-tumbes`,
 `defensa-rio-chicama-viru`. Campos que usa hoy el sitio (todos los
 opcionales se ocultan si faltan):
 - **Tarjeta:** `id`, `titulo`, `categoria` (etiqueta visible),
-  `descripcionCorta`, `imagen` (`base`, `anchos`, `ancho`, `alto`) y `filtro`
+  `descripcionCorta`, `imagen` (`base`, `anchos`, `ancho`, `alto` y
+  opcional `encuadre: "contain"` para ver completa la portada del diálogo,
+  que por defecto recorta con `cover`) y `filtro`
   (`interferencias` por defecto, `desarrollo-gis` o `desarrollo-web`).
 - **Metadatos:** `fecha_inicio`, `fecha_final` (`AAAA-MM` o `AAAA-MM-DD`; se
   muestran como mes y año; sin `fecha_final` y con `estado: "en-desarrollo"`
@@ -144,22 +148,28 @@ opcionales se ocultan si faltan):
   sistema» (Desarrollo GIS) / «Características» (Desarrollo web),
   «Resultados» y «Tecnologías».
 - **Mapa:** `centro`, `zoom` y `capas`; sin `centro` no se descarga Leaflet.
-- **Galería** (`galeria[]`, ninguna en producción todavía): cada imagen con
+- **Galería** (`galeria[]`, solo Doctor del Agua por ahora): cada imagen con
   `base`, `anchos`, `ancho`, `alto`, `alt` (obligatorio; sin él se descarta)
   y opcionales `pie` y `encuadre` (`contain` por defecto; `cover` solo para
   fotografías). Va antes del reto si no hay mapa y después de Resultados si
   lo hay. Marco 16:10 de altura fija; con una sola imagen no hay controles.
-- **Recursos del proyecto** (`enlaces[]`, ninguno en producción todavía):
-  `{ tipo, url }` con `tipo` `demo` | `repositorio` | `sitio` | `prototipo`
-  («Demo interactiva», «Repositorio», «Sitio web», «Prototipo de diseño»);
-  solo URL `https:`; se abren en otra pestaña.
+- **Recursos del proyecto** (`enlaces[]`, solo Doctor del Agua por ahora):
+  `{ tipo, url, etiqueta? }` con `tipo` `demo` | `repositorio` | `sitio` |
+  `prototipo` («Demo interactiva», «Repositorio», «Sitio web», «Prototipo de
+  diseño»; `etiqueta` sustituye ese texto); solo URL `https:`; se abren en
+  otra pestaña. `notaEnlaces` (opcional) añade una nota bajo los enlaces.
+- **Textos del diálogo:** párrafos, listas y nota ocupan todo el ancho
+  interior (sin el límite de 70 caracteres desde el 14-12-2026).
 
 **Imágenes:** WebP en `images/casos/<base>-<ancho>.webp` a 480, 800 y 1200
 px, generadas con `scripts/imagenes.py` (originales fuera del repositorio,
-en `~/Respaldos/geoavila-imagenes-originales-2026-11-29/`). Las de
-`navifiber` y `doctor-del-agua` son provisionales
-(`images/casos/provisional-<id>-*.webp`) y la de `drenaje-tumbes` también
-(794 px).
+en `~/Respaldos/geoavila-imagenes-originales-2026-11-29/`). La de
+`navifiber` es provisional (`images/casos/provisional-navifiber-*.webp`) y
+la de `drenaje-tumbes` también (794 px). Doctor del Agua (portada y
+galería) tiene además la variante 1920 px, copia exacta del WebP original
+(originales en `~/Proyectos/portafolio-capturas/doctor-del-agua/salida/
+redisenio-final/portafolio/final/`); 480/800/1200 se derivaron de él con
+calidad 92, fuera de `scripts/imagenes.py`.
 
 **Archivos:** `index.html`, `js/datos/proyectos.js`, `js/ui/proyectos.js`,
 `js/ui/dialogo-proyecto.js`, `js/ui/galeria.js`, `js/ui/imagenes.js`
@@ -210,7 +220,7 @@ en `~/Respaldos/geoavila-imagenes-originales-2026-11-29/`). Las de
 ## 6. Pendiente en la 4.3
 
 - **Contenido de las fichas de proyecto:** siguiente conversación (sección
-  8).
+  8). Doctor del Agua está completa salvo la portada 4:3 pendiente.
 - **Actualización del CV:** falta Doctor del Agua y NaviFiber y hay un hueco
   desde mayo de 2026; conserva la ruta `documentos/CV-Angel-Avila-GIS.pdf`.
 - **Adecuación legal (etapa 5):** se conserva el espacio entre el campo
@@ -311,8 +321,8 @@ carrusel y del diálogo y el código no se reabren salvo error.
 - Metadatos: cliente, empresa, fechas y `estado` (decidir si Interferencias
   lo lleva).
 - Imagen de portada definitiva: sustituir las provisionales de NaviFiber,
-  Doctor del Agua y `drenaje-tumbes`; variantes 480/800/1200 con
-  `scripts/imagenes.py`.
+  `drenaje-tumbes` (y la 4:3 de Doctor del Agua cuando Ángel la entregue);
+  variantes 480/800/1200 con `scripts/imagenes.py`.
 - Galerías reales (`galeria[]`): `alt` obligatorio, pies opcionales,
   `encuadre: "cover"` solo para fotos. Las capturas móviles verticales
   conviene agruparlas en una imagen horizontal (en móvil quedan de unos
@@ -320,8 +330,8 @@ carrusel y del diálogo y el código no se reabren salvo error.
 - Tecnologías (`technologies[]`) y, en NaviFiber, «Características»
   (`solution`), hoy vacío.
 - Enlaces reales (`enlaces[]`, solo `https:`): repositorio y sitio de
-  NaviFiber cuando estén publicados; nada de Doctor del Agua salvo una demo
-  propia con datos simulados.
+  NaviFiber cuando estén publicados. Doctor del Agua enlaza las tres
+  aplicaciones públicas del cliente, con nota de confidencialidad.
 
 **Restricciones:**
 - Doctor del Agua: acuerdo de privacidad. No publicar código, datos,
