@@ -42,14 +42,14 @@ body.dialog-open {
 /* Valores del botón de Servicios: css/componentes/dialogo-servicio.css. */
 .project-dialog-close {
     position: sticky;
-    top: .75rem;
+    top: calc(.75rem + 6px);
     z-index: 10;
     display: grid;
     place-items: center;
     flex: none;
     width: 44px;
     height: 44px;
-    margin: .75rem .75rem -3.5rem auto;
+    margin: calc(.75rem + 6px) calc(.75rem + 6px) calc(-3.5rem - 6px) auto;
     padding: 0;
     color: var(--color-text);
     background: var(--color-surface-alt);
@@ -134,7 +134,7 @@ body.dialog-open {
     overflow: hidden;
     background: var(--color-surface-alt);
     border: 1px solid var(--color-border);
-    border-radius: .875rem;
+    border-radius: var(--radius-large);
 }
 
 .project-dialog-image img {
@@ -374,14 +374,14 @@ body.dialog-open {
         --dialogo-titulo: 12px;
         width: calc(100% - 4rem);
         max-height: calc(100dvh - 4rem);
-        border-radius: 1.5rem;
+        border-radius: 36px;
     }
     .project-dialog-container {
         max-height: calc(100dvh - 4rem);
     }
     .project-dialog-close {
-        top: 1.5rem;
-        margin: 1.5rem 1.5rem -4.25rem auto;
+        top: calc(1.5rem + 6px);
+        margin: calc(1.5rem + 6px) calc(1.5rem + 6px) calc(-4.25rem - 6px) auto;
     }
     .project-dialog-content {
         padding: 1.5rem;
