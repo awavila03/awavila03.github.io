@@ -14,17 +14,37 @@
 .footer-container {
     display: grid;
     justify-items: center;
-    gap: 1rem;
+    gap: 0.75rem;
 
     width: min(calc(100% - 2rem), var(--content-width));
     margin-inline: auto;
-    padding-block: 2rem;
+    padding-block: 1.5rem;
 
     text-align: center;
 }
 
+.pie-identidad,
+.pie-enlaces {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.pie-identidad {
+    gap: 0.25rem;
+}
+
+.pie-enlaces {
+    gap: 0.5rem;
+}
+
 .footer-logo {
     width: 140px;
+}
+
+.footer-logo:focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 3px;
 }
 
 /* Logotipo tipográfico oficial en un solo color, acentos incluidos. */
@@ -53,16 +73,54 @@
     color: var(--color-text-muted);
 
     font-size: 0.85rem;
+    line-height: 1.4;
+}
+
+.footer-copy span {
+    display: block;
+}
+
+.pie-legal-lista {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap;
+}
+
+.pie-legal-lista li + li::before {
+    content: "·";
+    margin-inline: 0.5rem;
+    color: var(--color-text-muted);
+}
+
+.footer-legal a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 24px;
+    color: var(--color-text-muted);
+    font-size: 0.85rem;
     line-height: 1.5;
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+}
+
+.footer-legal a:hover,
+.footer-legal a:focus-visible {
+    color: var(--color-accent);
+}
+
+.footer-legal a:focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 3px;
 }
 
 .footer-socials {
     display: flex;
     align-items: center;
     justify-content: center;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     column-gap: 0.75rem;
-    row-gap: 0.25rem;
+    white-space: nowrap;
 }
 
 .footer-socials a {
@@ -94,22 +152,32 @@
     border-radius: var(--radius-small);
 }
 
+@media (max-width: 360px) {
+    .footer-socials {
+        column-gap: 0.625rem;
+    }
+
+    .footer-socials a {
+        gap: 0.25rem;
+        font-size: 0.8rem;
+    }
+}
+
 @media (min-width: 768px) {
     .footer-container {
-        grid-template-columns: 140px minmax(0, 1fr) auto;
+        grid-template-columns: auto 1fr;
         align-items: center;
-        gap: 0.75rem;
+        gap: 1.5rem;
 
         text-align: left;
     }
 
-    .footer-copy {
-        justify-self: start;
+    .pie-identidad {
+        align-items: flex-start;
     }
 
-    .footer-socials {
+    .pie-enlaces {
         justify-self: end;
-        flex-wrap: nowrap;
     }
 }
 
@@ -120,7 +188,7 @@
 
     .footer-container {
         height: 100%;
-        padding-block: 1.5rem;
+        padding-block: 1rem;
     }
 }
 }

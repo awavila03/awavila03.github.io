@@ -1,0 +1,134 @@
+@layer secciones {
+.privacy-return {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    min-height: 24px;
+    margin-inline-end: 0.75rem;
+    color: var(--color-accent);
+    font-size: 0.85rem;
+    line-height: 1.25;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.privacy-return-texto {
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+}
+
+.privacy-return:focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 3px;
+}
+
+.politica {
+    width: min(calc(100% - 2rem), 46rem);
+    margin-inline: auto;
+    padding-block: 3rem 4rem;
+    color: var(--color-text);
+    font-family: var(--font-body);
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+.politica h1,
+.politica h2 {
+    color: var(--color-heading);
+    font-family: var(--font-title);
+    font-weight: 400;
+    line-height: 1.25;
+}
+
+.politica h1 {
+    font-size: clamp(2rem, 5vw, 2.75rem);
+}
+
+.politica h2 {
+    margin-block: 2.5rem 1rem;
+    font-size: clamp(1.45rem, 3vw, 1.8rem);
+}
+
+.politica p,
+.politica ul {
+    margin-block: 0 1rem;
+}
+
+.politica-version {
+    color: var(--color-text-muted);
+    font-size: 0.9rem;
+}
+
+.politica ul {
+    padding-left: 1.5rem;
+    list-style: disc;
+}
+
+.politica li + li {
+    margin-top: 0.5rem;
+}
+
+.politica a {
+    color: var(--color-accent);
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+}
+
+.politica a:focus-visible,
+.politica-tabla:focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 3px;
+}
+
+.politica code {
+    font-size: 0.9em;
+}
+
+.politica-tabla {
+    max-width: 100%;
+    margin-bottom: 1.5rem;
+    overflow-x: auto;
+}
+
+.politica table {
+    width: 100%;
+    min-width: 44rem;
+    border-collapse: collapse;
+    overflow-wrap: normal;
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+.politica caption {
+    padding-bottom: 0.75rem;
+    color: var(--color-text);
+    font-weight: 700;
+    text-align: left;
+}
+
+.politica th,
+.politica td {
+    padding: 0.75rem;
+    border: 1px solid var(--color-border);
+    text-align: left;
+    vertical-align: top;
+}
+
+.politica thead th {
+    background-color: var(--color-surface-alt);
+}
+
+.politica tbody th {
+    background-color: var(--color-surface);
+}
+
+@media (max-width: 480px) {
+    .politica {
+        padding-block: 2rem 3rem;
+    }
+
+    .site-logo {
+        width: 120px;
+    }
+}
+}

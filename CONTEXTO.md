@@ -1,11 +1,15 @@
 # CONTEXTO.md — Continuidad del portafolio GEOAVILA v3
 
 Resumen para retomar el trabajo en una conversación nueva. Actualizado el
-14-12-2026, al **publicar la ficha completa de Doctor del Agua** y el ajuste
-de ancho de los textos del diálogo. Sigue el **contenido de las demás fichas
-de proyecto** (sección 8). Para el detalle de las
-decisiones y el registro de etapas, ver [PLAN.md](PLAN.md); para las reglas de
-trabajo, [AGENTS.md](AGENTS.md).
+15-12-2026: **5.1–5.2 cerradas en local, pendientes de publicación**
+(política de privacidad, consentimiento y migración del formulario a
+Web3Forms). Sigue **preparar la migración de la versión estable de GitHub
+Pages a Cloudflare Workers con Static Assets**; la 5.3 (gestor de
+consentimiento de analítica) se retoma después de validar el cambio de
+alojamiento. El contenido de las demás fichas de proyecto (sección 8) sigue
+pendiente.
+Para el detalle de las decisiones y el registro de etapas, ver
+[PLAN.md](PLAN.md); para las reglas de trabajo, [AGENTS.md](AGENTS.md).
 
 ## 1. Estado actual
 
@@ -35,15 +39,34 @@ trabajo, [AGENTS.md](AGENTS.md).
   28484ee):** 100/100 en rendimiento, accesibilidad, prácticas
   recomendadas y SEO, y navegación agéntica 2/2, en móvil y escritorio.
   Etapa de optimización y accesibilidad cerrada.
+- **Etapa 5: 5.1–5.2 cerradas en local, pendientes de publicación,** con
+  `privacidad.html`, casilla de consentimiento obligatoria y desmarcada,
+  evidencia `consentimiento=Aceptado` y `version_politica`, y enlace en el
+  pie. El formulario usa Web3Forms (`api.web3forms.com/submit`, `access_key`
+  pública en el HTML) en lugar de FormSubmit. Verificado con 49 pruebas
+  simuladas y un envío real desde Live Server: entrega en Gmail, Reply-To
+  correcto, registro en Submissions y ambos campos de consentimiento. El
+  envío real usó el asunto general; el asunto por servicio solo se verificó
+  en simulación. El tiempo de respuesta no se midió.
+- **Antes de publicar el formulario:** sustituir la fecha provisional de
+  la política («[fecha de publicación pendiente]», también en
+  `version_politica`) y aclarar el alcance de la retención de 30 días
+  configurada en Web3Forms (comentario pendiente en `privacidad.html`).
+  Después de publicar el formulario, comprobar en el dominio público el
+  retorno a Contacto sin JavaScript.
 - **Secciones cerradas:** Inicio, Sobre mí, Servicios y Contacto. La sección
   Proyectos (catálogo y diálogo) queda cerrada en estructura y diseño; lo
   que sigue es contenido.
 - **Etapas completadas:** 0, 1a, 1b, 2a, 2b, 3 (3.1–3.4), 3b.1–3b.4.2 (en el
   repositorio de identidad), 3b.5, 4.1, 4.2, cierre de Inicio, Sobre mí y
-  Servicios, 4.3a, 4.3b-R, 4.3b y 4.3c. Ver PLAN.md.
-- **Siguiente:** contenido de las fichas de proyecto (sección 8) → CV → 5
-  (política de privacidad) → 9a (validación y publicación final).
-- **Postergadas, no canceladas:** 3b.4.3–3b.4.5, 6 (Cloudflare), 7 (libro de
+  Servicios, 4.3a, 4.3b-R, 4.3b y 4.3c; 5.1–5.2 cerradas en local,
+  pendientes de publicación. Ver PLAN.md.
+- **Siguiente:** preparar la migración de la versión estable de GitHub Pages
+  a Cloudflare Workers con Static Assets (etapa 6). La 5.3 (gestor de
+  consentimiento de analítica) sigue pendiente y se retoma después de
+  validar el cambio de alojamiento. Luego: contenido de las fichas de
+  proyecto (sección 8) → CV → 9a (validación y publicación final).
+- **Postergadas, no canceladas:** 3b.4.3–3b.4.5, 7 (libro de
   reclamaciones), 8 (mapas con GeoJSON y COG) y 9b (auditoría definitiva).
 
 ## 2. Arquitectura técnica vigente
@@ -66,6 +89,9 @@ trabajo, [AGENTS.md](AGENTS.md).
   (`geoavila-theme`), sin parpadeo al cargar.
 - **Movimiento:** animaciones sobrias; se respeta `prefers-reduced-motion`.
 - **Accesibilidad:** contraste mínimo WCAG AA y foco visible.
+- **Formulario:** `js/ui/contacto.js` envía a Web3Forms con `fetch` (JSON,
+  límite de 15 s, sin reintentos) y distingue éxito, rechazo y envío sin
+  confirmar; sin JS queda el POST HTML del `action`.
 - **Imágenes:** WebP responsivas generadas con `scripts/imagenes.py`, a 480,
   800 y 1200 px.
 - **Iconos:** Font Awesome Free 6.1.2 locales, en línea o en el sprite
@@ -245,9 +271,9 @@ calidad 92, fuera de `scripts/imagenes.py`.
   8). Doctor del Agua está completa.
 - **Actualización del CV:** falta Doctor del Agua y NaviFiber y hay un hueco
   desde mayo de 2026; conserva la ruta `documentos/CV-Angel-Avila-GIS.pdf`.
-- **Adecuación legal (etapa 5):** se conserva el espacio entre el campo
-  Mensaje y «Enviar mensaje» para el aviso de privacidad y el
-  consentimiento. No se implementa todavía.
+- **Adecuación legal (etapa 5):** 5.1–5.2 cerradas en local, pendientes de
+  publicación (ver sección 1); el aviso y la casilla ocupan el espacio entre Mensaje y
+  «Enviar mensaje».
 - **Trabajos futuros documentados (no se implementan aún):**
   - Doctor del Agua: demo frontend independiente con datos simulados;
     reconstrucción de interfaces en Penpot para su presentación pública;
@@ -303,7 +329,9 @@ calidad 92, fuera de `scripts/imagenes.py`.
     capturas), `medidas43b.mjs`, `galeria43b.mjs` y `secciones43b.mjs`
     (secciones y diálogo de Servicios píxel a píxel).
   - **Generales:** `contraste.mjs`, `estados.mjs`, `responsive43bR.mjs`,
-    `asunto43bR.mjs` (formulario). `cdp.mjs` → `cargar()` admite
+    `asunto43bR.mjs` (asunto del formulario, aún con FormSubmit) y
+    `web3forms.mjs` (49 pruebas del envío con respuestas simuladas y POST
+    nativo sin JS). `cdp.mjs` → `cargar()` admite
     `{ alto }`; para medir alturas, fijar siempre el alto.
   - **Obsoletas (historial):** `proyectos43a.mjs`, `proyectos43b.mjs`,
     `dialogo.mjs`, `leaflet.mjs`, `teclado.mjs`. Originales de las
@@ -360,8 +388,8 @@ carrusel y del diálogo y el código no se reabren salvo error.
 - NaviFiber: no presentar como terminadas funciones pendientes; Penpot solo
   se usó al inicio.
 - No hay enlaces ficticios ni recursos temporales en producción.
-- Inicio, Sobre mí, Servicios y Contacto cerrados. Política de privacidad
-  (etapa 5) aún no.
+- Inicio, Sobre mí, Servicios y Contacto cerrados. Política de privacidad:
+  5.1–5.2 cerradas en local, pendientes de publicación.
 - Flujo de AGENTS.md: plan → OK de Ángel → Codex → revisión → commit solo
   cuando Ángel lo pida.
 

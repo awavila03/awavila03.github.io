@@ -736,17 +736,21 @@
                 <form
                     id="contact-form"
                     class="contact-form"
-                    action="https://formsubmit.co/bf54c5277eda66fef7679e9c1ba77e51"
+                    action="https://api.web3forms.com/submit"
                     method="POST"
                 >
+                    <!-- Clave pública de Web3Forms -->
+                    <input type="hidden" name="access_key" value="564a019b-8817-4e2c-9001-716aaf4b2f50">
                     <input
                         type="hidden"
-                        name="_subject"
+                        name="subject"
                         id="contact-subject"
                         value="Nueva consulta desde GEOAVILA"
                     >
-                    <input type="hidden" name="_next" value="https://portafolio.geoavila.work/#contact">
-                    <input type="text" name="_honey" hidden tabindex="-1" autocomplete="off">
+                    <!-- Retorno a Contacto; solo se usa en el envío HTML sin JavaScript -->
+                    <input type="hidden" name="redirect" value="https://portafolio.geoavila.work/#contact">
+                    <input type="checkbox" name="botcheck" hidden tabindex="-1" autocomplete="off">
+                    <input type="hidden" name="version_politica" value="1.0 ([fecha de publicación pendiente])">
 
                     <div class="contact-field">
                         <label for="contact-name">Nombre</label>
@@ -786,6 +790,11 @@
                         ></textarea>
                     </div>
 
+                    <div class="contact-consent">
+                        <input type="checkbox" id="contact-consent" name="consentimiento" value="Aceptado" required>
+                        <label for="contact-consent">He leído y acepto la <a href="privacidad.html" target="_blank" rel="noopener">Política de privacidad y cookies</a> y autorizo el tratamiento de mis datos personales para atender mi consulta.</label>
+                    </div>
+
                     <p class="visually-hidden" id="service-subject-announcement" aria-live="polite"></p>
 
                     <button class="contact-submit" type="submit">
@@ -809,96 +818,102 @@
     <!-- Pie de página -->
     <footer class="site-footer">
         <div class="footer-container">
+            <div class="pie-identidad">
+                <a class="site-logo footer-logo" href="#inicio" aria-label="GEOAVILA, volver al inicio">
+                    <svg class="logotipo-geoavila" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 62.25">
+                      <g transform="translate(-23.75 -161.25) scale(0.25)">
+                        <g class="ga-logotipo">
+                          <g>
+                            <path d="M 220 677 H 317 Q 322 677 320 681 L 303 712 Q 302 715 298 715 H 221 C 192 715 170 739 170 769 C 170 799 192 819 221 819 H 259 Q 278 819 278 801 V 783 H 214 L 237 749 Q 239 746 242 746 H 317 Q 321 746 321 750 V 811 C 321 845 306 861 279 861 H 220 C 165 861 127 823 127 769 C 127 716 166 677 220 677 Z" />
+                          </g>
+                          <g>
+                            <path d="M 347 678 H 476 Q 481 678 478 682 L 462 712 Q 460 715 457 715 H 386 V 746 H 463 Q 467 746 467 750 V 779 Q 467 783 463 783 H 386 V 819 H 476 Q 480 819 480 823 V 857 Q 480 861 476 861 H 347 Q 343 861 343 857 V 682 Q 343 678 347 678 Z" />
+                          </g>
+                          <g>
+                            <path d="M 575 677 A 94 93 0 0 0 487 763 H 522 A 59 59 0 0 1 575 710 Z" />
+                            <path d="M 587 677 A 94 93 0 0 1 675 763 H 640 A 59 59 0 0 0 587 710 Z" />
+                            <path d="M 487 775 A 94 93 0 0 0 575 862 V 828 A 59 59 0 0 1 522 775 Z" />
+                            <path d="M 675 775 A 94 93 0 0 1 587 862 V 828 A 59 59 0 0 0 640 775 Z" />
+                            <path d="M 577 746 H 584 V 766 H 603 V 773 H 584 V 793 H 577 V 773 H 558 V 766 H 577 Z" class="ga-acento" />
+                          </g>
+                          <g>
+                            <path d="M 660 861 L 741 700 Q 768 657 795 700 L 875 861 H 828 L 768 736 L 708 861 Z" />
+                            <path d="M 731 861 L 768 786 L 806 861 Z" class="ga-acento" />
+                          </g>
+                          <g>
+                            <path d="M 816 679 H 862 L 910 789 L 961 679 H 1005 L 931 842 Q 923 861 910 861 Q 897 861 889 844 Z" />
+                          </g>
+                          <g>
+                            <path d="M 1022 679 H 1054 Q 1058 679 1058 683 V 857 Q 1058 861 1054 861 H 1022 Q 1018 861 1018 857 V 683 Q 1018 679 1022 679 Z" />
+                          </g>
+                          <g>
+                            <path d="M 1085 679 H 1117 Q 1121 679 1121 683 V 815 Q 1121 819 1125 819 H 1193 Q 1198 819 1196 823 L 1178 858 Q 1177 861 1173 861 H 1085 Q 1081 861 1081 857 V 683 Q 1081 679 1085 679 Z" />
+                          </g>
+                          <g>
+                            <path d="M 1195 861 L 1278 700 Q 1309 656 1338 700 L 1423 861 H 1373 L 1309 736 L 1245 861 Z" />
+                            <path d="M 1269 861 L 1309 786 L 1348 861 Z" class="ga-acento" />
+                          </g>
+                        </g>
+                      </g>
+                    </svg>
+                </a>
+                <p class="footer-copy">
+                    <span>© 2026 Angel Williams Avila Arauco.</span>
+                    <span>Especialista y desarrollador GIS.</span>
+                </p>
+            </div>
+            <div class="pie-enlaces">
+                <ul class="footer-socials" aria-label="Redes sociales">
+                    <li>
+                        <a
+                            href="https://www.linkedin.com/in/angelavilaarauco03/"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            <svg class="icono" aria-hidden="true" focusable="false" fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.1.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M100.28 448H7.4V148.9h92.88zM53.79 108.1C24.09 108.1 0 83.5 0 53.8a53.79 53.79 0 0 1 107.58 0c0 29.7-24.1 54.3-53.79 54.3zM447.9 448h-92.68V302.4c0-34.7-.7-79.2-48.29-79.2-48.29 0-55.69 37.7-55.69 76.7V448h-92.78V148.9h89.08v40.8h1.3c12.4-23.5 42.69-48.3 87.88-48.3 94 0 111.28 61.9 111.28 142.3V448z"/></svg>
+                            <span>LinkedIn</span>
+                        </a>
+                    </li>
 
-            <a class="site-logo footer-logo" href="#inicio" aria-label="GEOAVILA, volver al inicio">
-                <svg class="logotipo-geoavila" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 62.25">
-                  <g transform="translate(-23.75 -161.25) scale(0.25)">
-                    <g class="ga-logotipo">
-                      <g>
-                        <path d="M 220 677 H 317 Q 322 677 320 681 L 303 712 Q 302 715 298 715 H 221 C 192 715 170 739 170 769 C 170 799 192 819 221 819 H 259 Q 278 819 278 801 V 783 H 214 L 237 749 Q 239 746 242 746 H 317 Q 321 746 321 750 V 811 C 321 845 306 861 279 861 H 220 C 165 861 127 823 127 769 C 127 716 166 677 220 677 Z" />
-                      </g>
-                      <g>
-                        <path d="M 347 678 H 476 Q 481 678 478 682 L 462 712 Q 460 715 457 715 H 386 V 746 H 463 Q 467 746 467 750 V 779 Q 467 783 463 783 H 386 V 819 H 476 Q 480 819 480 823 V 857 Q 480 861 476 861 H 347 Q 343 861 343 857 V 682 Q 343 678 347 678 Z" />
-                      </g>
-                      <g>
-                        <path d="M 575 677 A 94 93 0 0 0 487 763 H 522 A 59 59 0 0 1 575 710 Z" />
-                        <path d="M 587 677 A 94 93 0 0 1 675 763 H 640 A 59 59 0 0 0 587 710 Z" />
-                        <path d="M 487 775 A 94 93 0 0 0 575 862 V 828 A 59 59 0 0 1 522 775 Z" />
-                        <path d="M 675 775 A 94 93 0 0 1 587 862 V 828 A 59 59 0 0 0 640 775 Z" />
-                        <path d="M 577 746 H 584 V 766 H 603 V 773 H 584 V 793 H 577 V 773 H 558 V 766 H 577 Z" class="ga-acento" />
-                      </g>
-                      <g>
-                        <path d="M 660 861 L 741 700 Q 768 657 795 700 L 875 861 H 828 L 768 736 L 708 861 Z" />
-                        <path d="M 731 861 L 768 786 L 806 861 Z" class="ga-acento" />
-                      </g>
-                      <g>
-                        <path d="M 816 679 H 862 L 910 789 L 961 679 H 1005 L 931 842 Q 923 861 910 861 Q 897 861 889 844 Z" />
-                      </g>
-                      <g>
-                        <path d="M 1022 679 H 1054 Q 1058 679 1058 683 V 857 Q 1058 861 1054 861 H 1022 Q 1018 861 1018 857 V 683 Q 1018 679 1022 679 Z" />
-                      </g>
-                      <g>
-                        <path d="M 1085 679 H 1117 Q 1121 679 1121 683 V 815 Q 1121 819 1125 819 H 1193 Q 1198 819 1196 823 L 1178 858 Q 1177 861 1173 861 H 1085 Q 1081 861 1081 857 V 683 Q 1081 679 1085 679 Z" />
-                      </g>
-                      <g>
-                        <path d="M 1195 861 L 1278 700 Q 1309 656 1338 700 L 1423 861 H 1373 L 1309 736 L 1245 861 Z" />
-                        <path d="M 1269 861 L 1309 786 L 1348 861 Z" class="ga-acento" />
-                      </g>
-                    </g>
-                  </g>
-                </svg>
-            </a>
+                    <li>
+                        <a
+                            href="https://github.com/awavila03"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            <svg class="icono" aria-hidden="true" focusable="false" fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><!--! Font Awesome Free 6.1.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg>
+                            <span>GitHub</span>
+                        </a>
+                    </li>
 
-            <p class="footer-copy">
-                © 2026 Angel Williams Avila Arauco. Especialista y desarrollador GIS.
-            </p>
+                    <li>
+                        <a
+                            href="https://www.youtube.com/@geoavila03"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            <svg class="icono" aria-hidden="true" focusable="false" fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.1.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M549.655 124.083c-6.281-23.65-24.787-42.276-48.284-48.597C458.781 64 288 64 288 64S117.22 64 74.629 75.486c-23.497 6.322-42.003 24.947-48.284 48.597-11.412 42.867-11.412 132.305-11.412 132.305s0 89.438 11.412 132.305c6.281 23.65 24.787 41.5 48.284 47.821C117.22 448 288 448 288 448s170.78 0 213.371-11.486c23.497-6.321 42.003-24.171 48.284-47.821 11.412-42.867 11.412-132.305 11.412-132.305s0-89.438-11.412-132.305zm-317.51 213.508V175.185l142.739 81.205-142.739 81.201z"/></svg>
+                            <span>YouTube</span>
+                        </a>
+                    </li>
 
-            <ul class="footer-socials" aria-label="Redes sociales">
-                <li>
-                    <a
-                        href="https://www.linkedin.com/in/angelavilaarauco03/"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                    >
-                        <svg class="icono" aria-hidden="true" focusable="false" fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.1.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M100.28 448H7.4V148.9h92.88zM53.79 108.1C24.09 108.1 0 83.5 0 53.8a53.79 53.79 0 0 1 107.58 0c0 29.7-24.1 54.3-53.79 54.3zM447.9 448h-92.68V302.4c0-34.7-.7-79.2-48.29-79.2-48.29 0-55.69 37.7-55.69 76.7V448h-92.78V148.9h89.08v40.8h1.3c12.4-23.5 42.69-48.3 87.88-48.3 94 0 111.28 61.9 111.28 142.3V448z"/></svg>
-                        <span>LinkedIn</span>
-                    </a>
-                </li>
-
-                <li>
-                    <a
-                        href="https://github.com/awavila03"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                    >
-                        <svg class="icono" aria-hidden="true" focusable="false" fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><!--! Font Awesome Free 6.1.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg>
-                        <span>GitHub</span>
-                    </a>
-                </li>
-
-                <li>
-                    <a
-                        href="https://www.youtube.com/@geoavila03"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                    >
-                        <svg class="icono" aria-hidden="true" focusable="false" fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.1.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M549.655 124.083c-6.281-23.65-24.787-42.276-48.284-48.597C458.781 64 288 64 288 64S117.22 64 74.629 75.486c-23.497 6.322-42.003 24.947-48.284 48.597-11.412 42.867-11.412 132.305-11.412 132.305s0 89.438 11.412 132.305c6.281 23.65 24.787 41.5 48.284 47.821C117.22 448 288 448 288 448s170.78 0 213.371-11.486c23.497-6.321 42.003-24.171 48.284-47.821 11.412-42.867 11.412-132.305 11.412-132.305s0-89.438-11.412-132.305zm-317.51 213.508V175.185l142.739 81.205-142.739 81.201z"/></svg>
-                        <span>YouTube</span>
-                    </a>
-                </li>
-
-                <li>
-                    <a
-                        href="https://www.tiktok.com/@geoavila92"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                    >
-                        <svg class="icono" aria-hidden="true" focusable="false" fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.1.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M448,209.91a210.06,210.06,0,0,1-122.77-39.25V349.38A162.55,162.55,0,1,1,185,188.31V278.2a74.62,74.62,0,1,0,52.23,71.18V0l88,0a121.18,121.18,0,0,0,1.86,22.17h0A122.18,122.18,0,0,0,381,102.39a121.43,121.43,0,0,0,67,20.14Z"/></svg>
-                        <span>TikTok</span>
-                    </a>
-                </li>
-            </ul>
-
+                    <li>
+                        <a
+                            href="https://www.tiktok.com/@geoavila92"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            <svg class="icono" aria-hidden="true" focusable="false" fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.1.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M448,209.91a210.06,210.06,0,0,1-122.77-39.25V349.38A162.55,162.55,0,1,1,185,188.31V278.2a74.62,74.62,0,1,0,52.23,71.18V0l88,0a121.18,121.18,0,0,0,1.86,22.17h0A122.18,122.18,0,0,0,381,102.39a121.43,121.43,0,0,0,67,20.14Z"/></svg>
+                            <span>TikTok</span>
+                        </a>
+                    </li>
+                </ul>
+                <nav class="footer-legal" aria-label="Información legal">
+                    <ul class="pie-legal-lista">
+                        <li><a href="privacidad.html">Privacidad y cookies</a></li>
+                    </ul>
+                </nav>
+            </div>
         </div>
     </footer>
 </body>

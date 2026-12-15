@@ -1186,16 +1186,33 @@ A1–A5 del diagnóstico.
   servicio que lo reemplace), conservación, derechos ARCO y cómo ejercerlos.
 - **Requiere de Ángel:** validar el texto, idealmente con asesoría local.
 - **Terminado cuando:** la página está enlazada desde el formulario y el pie.
+- **Formulario (cierre de 5.1–5.2, 15-12-2026):** FormSubmit se sustituye por
+  Web3Forms (`https://api.web3forms.com/submit`, `access_key` pública en el
+  HTML). Con JS: POST JSON en la misma página; éxito solo con `response.ok` y
+  `success === true`; rechazo con 2xx o 4xx y JSON del proveedor con
+  `success === false`; envío sin confirmar ante 5xx, redirecciones, cuerpos
+  ilegibles, fallo de red o tiempo agotado (15 s con `AbortController`, que
+  cubre la lectura de la respuesta). Guardia contra envíos simultáneos, sin
+  reintentos automáticos; los datos y la casilla solo se limpian con éxito
+  confirmado. Sin JS: POST HTML con `redirect` a `#contact`. Honeypot
+  `botcheck` (Web3Forms lo marca como obsoleto y recomienda un captcha).
+- **Antes de publicar el formulario:** sustituir la fecha provisional de la
+  política (hoy «[fecha de publicación pendiente]» en la política y en
+  `version_politica`) y aclarar el alcance de la retención de 30 días
+  configurada en Web3Forms. El retorno a Contacto sin JavaScript se comprueba
+  después de publicar el formulario en el dominio público (el plan gratuito
+  solo admite redirección al mismo dominio).
+- **5.3 (reservada):** gestor de consentimiento de analítica.
 
 ### Etapa 6 — Migración a Cloudflare (postergada)
 - **Objetivo:** servir el sitio desde Cloudflare (Workers con recursos
   estáticos) en el mismo dominio.
 - **Archivos:** `wrangler.jsonc` y configuración de despliegue; `CNAME` se
   retira solo cuando el dominio ya apunte a Cloudflare.
-- **Opcional:** reemplazar FormSubmit por un Worker propio de contacto en el
+- **Opcional:** reemplazar Web3Forms por un Worker propio de contacto en el
   dominio (p. ej. `api/contacto`).
-- **Ojo:** FormSubmit pide validar cada URL nueva desde la que se envía;
-  hacer un envío de prueba tras el cambio de alojamiento.
+- **Ojo:** la redirección de Web3Forms en el plan gratuito exige el mismo
+  dominio; hacer un envío de prueba tras el cambio de alojamiento.
 - **Terminado cuando:** el dominio carga desde Cloudflare, la vista previa de
   WhatsApp y Open Graph sigue funcionando y GitHub Pages queda desactivado.
 
@@ -1308,7 +1325,8 @@ A1–A5 del diagnóstico.
 | 4.3 (resto) | Pendiente | | | Contenido de las fichas de proyecto (descripciones, imágenes, galerías, tecnologías y enlaces reales) y CV. Ver CONTEXTO.md §8. |
 | SEO 1 | Completada y publicada | 2026-12-14 | «Añade robots.txt y sitemap.xml y completa los datos estructurados» | `robots.txt` (rastreo permitido y sitemap), `sitemap.xml` solo con la URL canónica y JSON-LD con `sameAs` (LinkedIn y GitHub) y `dateModified`. Open Graph y Twitter intactos. Pendiente de Ángel: Search Console y Bing Webmaster Tools. Siguientes opciones evaluadas sin aprobar: resumen estático de servicios y proyectos, `404.html`, precarga de fuentes según PageSpeed. |
 | SEO 2 | Completada y publicada | 2026-12-14 | «Corrige el contraste de «Ver detalle» en las tarjetas de proyectos del tema claro»; «Recomprime las imágenes de Tumbes desde el original como fotografía» | PageSpeed Insights del 14-12-2026 (referencia previa a Google Analytics), móvil y escritorio: rendimiento 100, accesibilidad 96, prácticas recomendadas 100, SEO 100, navegación agéntica 2/2; FCP 0,9 / 0,2 s, LCP 1,1 / 0,3 s, TBT 0 / 0 ms, CLS 0 / 0,005, Speed Index 0,9 / 0,3 s. Ajustes: «Ver detalle» de las tarjetas de proyecto en tema claro con `--color-primary-hover` (4,02 → 5,43:1; activo 3,80 → 5,14:1); tema oscuro (4,86 y 4,51) y Servicios (≥ 4,54) ya cumplían. `drenaje-tumbes` regenerada desde el original como «foto» a calidad 82: 794 px 221,2 → 143,8 KiB y 480 px 87,5 → 58,5 KiB. Descartada la variante de 640 px (20–50 KiB por tarjeta con rendimiento ya en 100). **Validación final (14-12-2026, commit 28484ee), referencia definitiva previa a Google Analytics:** 100 en rendimiento, accesibilidad, prácticas recomendadas y SEO, y navegación agéntica 2/2, en móvil y escritorio. Etapa de optimización y accesibilidad cerrada. |
-| 5 | Pendiente | | | |
+| 5.1–5.2 | Cerradas en local, pendientes de publicación | 2026-12-15 | — | Política de privacidad y cookies (`privacidad.html`), casilla de consentimiento con `consentimiento` y `version_politica`, enlace en el pie y `sitemap.xml`. Formulario migrado de FormSubmit a Web3Forms (Codex: formulario, manejador y política; Claude: correcciones tras la revisión de ChatGPT en la clasificación de respuestas, el mensaje de envío sin confirmar y los textos del proveedor). Verificado: 49 pruebas simuladas (`web3forms.mjs`: éxito, rechazos 400/429/200, 5xx, 4xx con HTML, redirección, cuerpo ilegible, fallo de red, tiempo agotado también durante la lectura, doble envío y POST nativo sin JS) y un envío real desde Live Server con entrega en Gmail, Reply-To correcto, registro en Submissions y ambos campos de consentimiento. El envío real usó el asunto general; el asunto por servicio se verificó solo en simulación. Tiempo de respuesta no medido. Antes de publicar el formulario: sustituir la fecha provisional de la política y aclarar el alcance de la retención configurada de 30 días; después de publicarlo, comprobar en el dominio público el retorno a Contacto sin JavaScript. |
+| 5.3 | Pendiente | | | Gestor de consentimiento de analítica. |
 | 9a | Pendiente | | | |
 | 3b.4.3–3b.4.5 | Postergadas | | | En el repositorio de identidad. |
 | 6 | Postergada | | | |
