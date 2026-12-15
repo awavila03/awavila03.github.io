@@ -1,20 +1,22 @@
 # CONTEXTO.md — Continuidad del portafolio GEOAVILA v3
 
 Resumen para retomar el trabajo en una conversación nueva. Actualizado el
-15-12-2026: **5.1–5.2 cerradas en local, pendientes de publicación**
-(política de privacidad, consentimiento y migración del formulario a
-Web3Forms). Sigue **preparar la migración de la versión estable de GitHub
-Pages a Cloudflare Workers con Static Assets**; la 5.3 (gestor de
-consentimiento de analítica) se retoma después de validar el cambio de
-alojamiento. El contenido de las demás fichas de proyecto (sección 8) sigue
-pendiente.
+15-12-2026, al **cerrar la migración del alojamiento a Cloudflare Workers
+con Static Assets** (etapa 6). 5.1–5.2 siguen cerradas en local, pendientes
+de publicación. Sigue **preparar `portafolio-v3` para incorporar la
+configuración de Cloudflare**, actualizar la referencia al alojamiento en
+`privacidad.html` y retomar la 5.3 (gestor de consentimiento de analítica).
+El contenido de las demás fichas de proyecto (sección 8) sigue pendiente.
 Para el detalle de las decisiones y el registro de etapas, ver
 [PLAN.md](PLAN.md); para las reglas de trabajo, [AGENTS.md](AGENTS.md).
 
 ## 1. Estado actual
 
 - **Rama de desarrollo:** `portafolio-v3`. Se publica integrando en `main`
-  por *fast-forward* cuando Ángel lo autoriza.
+  por *fast-forward* cuando Ángel lo autoriza. Desde el 15-12-2026 `main`
+  (f608817, configuración de Cloudflare sobre 28484ee) y `portafolio-v3`
+  (5.1–5.2 sobre 28484ee) divergen: antes del próximo *fast-forward* hay que
+  incorporar f608817 a `portafolio-v3`.
 - **Último trabajo publicado (14-12-2026):** ficha completa de Doctor del
   Agua (textos, portada, galería de 8 imágenes y enlaces) y textos del
   diálogo a todo el ancho disponible. Antes (04-12-2026): 4.3b y 4.3c.
@@ -23,9 +25,25 @@ Para el detalle de las decisiones y el registro de etapas, ver
   16:9 el 14-12-2026 (sin mejoras pendientes).
 - **Pendiente de Ángel:** la última comprobación de altura y distribución en
   su celular sobre la página publicada.
-- **Sitio publicado:** https://portafolio.geoavila.work (GitHub Pages con
-  `CNAME`). Desde el 14-12-2026 tiene `robots.txt`, `sitemap.xml` (solo la
-  URL canónica; con cada cambio significativo de contenido, actualizar
+- **Alojamiento (desde el 15-12-2026):** el Worker `geoavila-portafolio`
+  (Cloudflare Workers con Static Assets) sirve
+  https://portafolio.geoavila.work/. Configuración integrada en `main` con
+  f608817 sobre la versión estable 28484ee. Verificado: portada 200 por
+  HTTPS y redirección de HTTP a HTTPS; URL canónica, `robots.txt` y
+  `sitemap.xml`; `noindex` solo en la URL temporal de workers.dev, no en la
+  portada pública. Search Console confirmó en vivo que la portada se puede
+  indexar y detectó un elemento válido de Página de perfil; Bing confirmó
+  que sigue indexada y que Bingbot puede rastrearla en la prueba en vivo.
+  PageSpeed Insights igualó la referencia previa a GA4 (100 en las cuatro
+  categorías y 2/2 en navegación agéntica, móvil y escritorio).
+- **Reversión del alojamiento:** retirar la asociación del dominio al Worker
+  y restaurar el registro DNS CNAME `portafolio` → `awavila03.github.io`, en
+  Solo DNS y con TTL Automático. Ese registro se retiró al asociar el dominio
+  al Worker; estos son sus valores documentados. GitHub Pages queda como
+  respaldo.
+- **Sitio publicado:** https://portafolio.geoavila.work (Cloudflare; GitHub
+  Pages como respaldo, con el archivo `CNAME` del repositorio). Desde el 14-12-2026 tiene `robots.txt`,
+  `sitemap.xml` (solo la URL canónica; con cada cambio significativo de contenido, actualizar
   `lastmod` como `AAAA-MM-DD` y el `dateModified` del JSON-LD en ISO 8601
   con hora y zona, tomada de ese commit con `git log -1 --format=%cI`) y
   JSON-LD con `sameAs`. Ángel
@@ -59,13 +77,13 @@ Para el detalle de las decisiones y el registro de etapas, ver
   que sigue es contenido.
 - **Etapas completadas:** 0, 1a, 1b, 2a, 2b, 3 (3.1–3.4), 3b.1–3b.4.2 (en el
   repositorio de identidad), 3b.5, 4.1, 4.2, cierre de Inicio, Sobre mí y
-  Servicios, 4.3a, 4.3b-R, 4.3b y 4.3c; 5.1–5.2 cerradas en local,
-  pendientes de publicación. Ver PLAN.md.
-- **Siguiente:** preparar la migración de la versión estable de GitHub Pages
-  a Cloudflare Workers con Static Assets (etapa 6). La 5.3 (gestor de
-  consentimiento de analítica) sigue pendiente y se retoma después de
-  validar el cambio de alojamiento. Luego: contenido de las fichas de
-  proyecto (sección 8) → CV → 9a (validación y publicación final).
+  Servicios, 4.3a, 4.3b-R, 4.3b, 4.3c y 6 (Cloudflare, 15-12-2026);
+  5.1–5.2 cerradas en local, pendientes de publicación. Ver PLAN.md.
+- **Siguiente:** preparar `portafolio-v3` para incorporar la configuración
+  de Cloudflare (f608817), actualizar la referencia al alojamiento en
+  `privacidad.html` y retomar la 5.3 (gestor de consentimiento de
+  analítica). Luego: contenido de las fichas de proyecto (sección 8) → CV
+  → 9a (validación y publicación final).
 - **Postergadas, no canceladas:** 3b.4.3–3b.4.5, 7 (libro de
   reclamaciones), 8 (mapas con GeoJSON y COG) y 9b (auditoría definitiva).
 
@@ -96,8 +114,10 @@ Para el detalle de las decisiones y el registro de etapas, ver
   800 y 1200 px.
 - **Iconos:** Font Awesome Free 6.1.2 locales, en línea o en el sprite
   `images/iconos/servicios.svg`.
-- **Contratos que no se rompen:** `CNAME`, metadatos canónicos, Open Graph
-  y X, los seis IDs de proyecto, la ruta del CV
+- **Contratos que no se rompen:** el archivo `CNAME` del repositorio
+  (respaldo de GitHub Pages),
+  `wrangler.jsonc`, `.assetsignore` y `_headers` (Cloudflare), metadatos
+  canónicos, Open Graph y X, los seis IDs de proyecto, la ruta del CV
   (`documentos/CV-Angel-Avila-GIS.pdf`), la de `images/social-preview.jpg`
   y los favicons (ver PLAN.md).
 

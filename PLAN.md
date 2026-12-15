@@ -19,7 +19,8 @@ fuera de git) revisada por Claude Code.
 3. Integrar la identidad visual de GEOAVILA.
 4. Un único posicionamiento profesional (GIS + desarrollo), servicios
    profesionales y proyectos de infraestructura y de desarrollo.
-5. Publicar una política de privacidad y la nueva versión en GitHub Pages.
+5. Publicar una política de privacidad y la nueva versión. GitHub aloja el
+   repositorio y Cloudflare Workers con Static Assets sirve el portafolio.
 6. Después de publicar: identidad pendiente, Cloudflare, libro de
    reclamaciones y mapas por proyecto con GeoJSON y COG.
 
@@ -55,7 +56,7 @@ fuera de git) revisada por Claude Code.
 | Imágenes sin uso | Se borran `images/Proyectos/Imagen6.jpg` e `images/ubicacion.png`. |
 | Fuentes e iconos | Locales (WOFF2 propios y SVG); sin Google Fonts ni Font Awesome por CDN. |
 | `@layer` | Se introduce en una etapa propia (1b), separada de la división de archivos (1a). |
-| Alojamiento | Se publica la v3 en GitHub Pages (9a). La migración a Cloudflare (6) se pospone hasta después de publicar. |
+| Alojamiento | Se publica la v3 en GitHub Pages (9a). La migración a Cloudflare (6) se pospone hasta después de publicar. **Actualización 15-12-2026:** la versión estable (28484ee) pasa a Cloudflare Workers con Static Assets antes de publicar la v3; GitHub Pages queda como respaldo. |
 | Privacidad | Página de política de privacidad y aviso junto al formulario (Ley 29733). |
 | Libro de reclamaciones | Worker + D1 con numeración correlativa; constancia descargable/imprimible **y** copia al correo del consumidor (lo exige el reglamento vigente). |
 
@@ -63,7 +64,8 @@ fuera de git) revisada por Claude Code.
 
 ## Contratos que no se rompen
 
-- `CNAME` mientras el sitio siga en GitHub Pages.
+- El archivo `CNAME` del repositorio, mientras GitHub Pages sea el respaldo
+  del alojamiento.
 - URL canónica, Open Graph y metadatos de X (`index.html`, `<head>`).
 - IDs y clases que usan HTML, CSS y JS a la vez.
 - Los seis IDs de proyectos de `js/datos/proyectos.js`.
@@ -1204,7 +1206,7 @@ A1–A5 del diagnóstico.
   solo admite redirección al mismo dominio).
 - **5.3 (reservada):** gestor de consentimiento de analítica.
 
-### Etapa 6 — Migración a Cloudflare (postergada)
+### Etapa 6 — Migración a Cloudflare (completada el 15-12-2026)
 - **Objetivo:** servir el sitio desde Cloudflare (Workers con recursos
   estáticos) en el mismo dominio.
 - **Archivos:** `wrangler.jsonc` y configuración de despliegue; `CNAME` se
@@ -1215,6 +1217,28 @@ A1–A5 del diagnóstico.
   dominio; hacer un envío de prueba tras el cambio de alojamiento.
 - **Terminado cuando:** el dominio carga desde Cloudflare, la vista previa de
   WhatsApp y Open Graph sigue funcionando y GitHub Pages queda desactivado.
+- **Resultado (15-12-2026):** el Worker `geoavila-portafolio` sirve
+  https://portafolio.geoavila.work/. La configuración (`wrangler.jsonc`,
+  `.assetsignore` y `_headers`, solo con recursos estáticos, sin script ni
+  fallback de SPA) se integró en `main` con el commit f608817, sobre la
+  versión estable 28484ee. El archivo `CNAME` del repositorio se conserva
+  para el respaldo. El registro DNS CNAME anterior se retiró al asociar el
+  dominio al Worker; sus valores quedan documentados para restaurarlo.
+- **Verificado:** la portada responde 200 por HTTPS y HTTP redirige a HTTPS;
+  URL canónica, `robots.txt` y `sitemap.xml` correctos. El `noindex` se
+  aplica en la URL temporal de workers.dev y la portada pública se sirve sin
+  él. Google Search Console confirmó en vivo que la portada se puede indexar
+  y detectó un elemento válido de Página de perfil; Bing confirmó que la
+  portada sigue indexada y que Bingbot puede rastrearla en la prueba en vivo.
+  PageSpeed Insights igualó la referencia previa a GA4: 100 en rendimiento,
+  accesibilidad, buenas prácticas y SEO, y 2/2 en navegación agéntica, en
+  móvil y escritorio.
+- **Reversión:** retirar la asociación del dominio al Worker y restaurar el
+  registro DNS CNAME `portafolio` → `awavila03.github.io` en Solo DNS y con
+  TTL Automático. GitHub Pages queda como respaldo (no se desactiva).
+- **Pendiente:** incorporar la configuración de Cloudflare a `portafolio-v3`
+  (diverge de `main` desde 28484ee) y actualizar en `privacidad.html` la
+  referencia al alojamiento.
 
 ### Etapa 7 — Libro de reclamaciones virtual (postergada)
 - **Antes de ejecutarla:** verificar las obligaciones aplicables.
@@ -1247,9 +1271,9 @@ A1–A5 del diagnóstico.
   insertar datos no confiables como HTML. Detectado en la 2b, no se
   corrige ahí.
 
-### Etapa 9a — Validación y publicación en GitHub Pages
+### Etapa 9a — Validación y publicación en Cloudflare Workers
 - **Objetivo:** validar la v3 (semántica, accesibilidad, enlaces, metadatos,
-  vista previa social, formulario) y publicarla en GitHub Pages con el
+  vista previa social, formulario) y publicarla en Cloudflare Workers con el
   dominio actual; README actualizado.
 - **Requiere de Ángel:** autorización de merge a `main` y push.
 - **Terminado cuando:** el dominio sirve la v3 sin hallazgos altos.
@@ -1329,7 +1353,7 @@ A1–A5 del diagnóstico.
 | 5.3 | Pendiente | | | Gestor de consentimiento de analítica. |
 | 9a | Pendiente | | | |
 | 3b.4.3–3b.4.5 | Postergadas | | | En el repositorio de identidad. |
-| 6 | Postergada | | | |
+| 6 | Completada y publicada | 2026-12-15 | f608817 «Configura Cloudflare Workers con Static Assets» | El Worker `geoavila-portafolio` sirve https://portafolio.geoavila.work/ sobre la versión estable 28484ee. Verificado: portada 200 por HTTPS y redirección de HTTP a HTTPS; URL canónica, `robots.txt` y `sitemap.xml`; `noindex` solo en la URL temporal de workers.dev. Search Console: portada indexable en vivo y elemento válido de Página de perfil. Bing: portada indexada y rastreable por Bingbot en la prueba en vivo. PageSpeed Insights igual a la referencia previa a GA4: 100 en rendimiento, accesibilidad, buenas prácticas y SEO, y 2/2 en navegación agéntica, en móvil y escritorio. El archivo `CNAME` del repositorio se conserva; el registro DNS CNAME anterior se retiró al asociar el dominio al Worker. Reversión: retirar la asociación del dominio al Worker y restaurar el registro DNS CNAME `portafolio` → `awavila03.github.io` (Solo DNS, TTL Automático); GitHub Pages queda como respaldo. |
 | 7 | Postergada | | | |
 | 8 | Postergada | | | |
 | 9b | Postergada | | | |
