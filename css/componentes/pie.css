@@ -93,23 +93,43 @@
     color: var(--color-text-muted);
 }
 
-.footer-legal a {
+/* En pantallas muy estrechas los enlaces legales no caben en una línea. */
+@media (max-width: 359px) {
+    .pie-legal-lista {
+        flex-direction: column;
+    }
+
+    .pie-legal-lista li + li::before {
+        content: none;
+    }
+}
+
+.footer-legal a,
+.pie-preferencias-cookies {
     display: inline-flex;
     align-items: center;
     min-height: 24px;
+    padding: 0;
     color: var(--color-text-muted);
+    background: none;
+    border: 0;
+    font-family: var(--font-body);
     font-size: 0.85rem;
     line-height: 1.5;
     text-decoration: underline;
     text-underline-offset: 0.15em;
+    cursor: pointer;
 }
 
 .footer-legal a:hover,
-.footer-legal a:focus-visible {
+.footer-legal a:focus-visible,
+.pie-preferencias-cookies:hover,
+.pie-preferencias-cookies:focus-visible {
     color: var(--color-accent);
 }
 
-.footer-legal a:focus-visible {
+.footer-legal a:focus-visible,
+.pie-preferencias-cookies:focus-visible {
     outline: 2px solid var(--color-focus);
     outline-offset: 3px;
 }

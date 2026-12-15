@@ -27,6 +27,7 @@
     <link rel="stylesheet" href="css/base.css">
     <link rel="stylesheet" href="css/componentes/encabezado.css">
     <link rel="stylesheet" href="css/componentes/pie.css">
+    <link rel="stylesheet" href="css/componentes/aviso-analitica.css">
     <link rel="stylesheet" href="css/secciones/privacidad.css">
     <script type="module" src="js/privacidad.js"></script>
 </head>
@@ -145,7 +146,7 @@
             <p>Los servicios tecnológicos utilizados por GEOAVILA pueden implicar el tratamiento de datos personales fuera del Perú. Los datos del formulario se procesan para atender las consultas recibidas. El tratamiento de datos mediante Google Analytics requiere una autorización independiente y opcional.</p>
             <p>Cloudflare, que entrega el sitio, puede tratar datos técnicos de la conexión fuera del Perú; Google trata datos en servidores ubicados en distintos países; la OpenStreetMap Foundation guarda sus datos en el Reino Unido y los Países Bajos y sirve las teselas a través de una red de distribución de contenidos; Web3Forms, servicio de una empresa registrada en la India, y sus proveedores de filtrado antispam pueden tratar los datos del formulario fuera del Perú.</p>
 
-            <h2>8. Analítica web (Google Analytics 4)</h2>
+            <h2 id="analitica">8. Analítica web (Google Analytics 4)</h2>
             <p>La analítica está desactivada hasta que la autorizas: antes de tu decisión, el sitio no carga ningún script de Google Analytics ni le envía datos.</p>
             <p>Si la autorizas, se miden las páginas visitadas (sin parámetros de la URL), el dominio del sitio desde el que llegas, el desplazamiento por la página, los clics en enlaces externos, las descargas de archivos como el CV, la apertura del detalle de proyectos y servicios, la selección de un servicio para consultar y la confirmación de que una consulta se envió, sin su contenido. Google recibe además tu dirección IP y datos técnicos del navegador y del dispositivo.</p>
             <p>No se envían tu nombre, tu correo, tu mensaje ni ningún otro contenido del formulario.</p>
@@ -288,6 +289,7 @@
                 <nav class="footer-legal" aria-label="Información legal">
                     <ul class="pie-legal-lista">
                         <li><a href="privacidad.html">Privacidad y cookies</a></li>
+                        <li hidden><button type="button" class="pie-preferencias-cookies" data-preferencias-cookies>Preferencias de cookies</button></li>
                     </ul>
                 </nav>
             </div>

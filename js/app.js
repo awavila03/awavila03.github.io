@@ -5,6 +5,7 @@ import { initMenu } from "./ui/menu.js";
 import { initTema } from "./ui/tema.js";
 import { initContacto } from "./ui/contacto.js";
 import { initServicios } from "./ui/servicios.js";
+import { initAvisoAnalitica } from "./ui/aviso-analitica.js";
 
 const sortedProjects = initProyectos();
 initCarruselProyectos(sortedProjects);
@@ -12,6 +13,7 @@ initDialogoProyecto(sortedProjects);
 initMenu();
 initTema();
 initServicios();
+initAvisoAnalitica();
 
 /* ==================================================
    CURRENT YEAR
