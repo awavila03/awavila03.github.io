@@ -1,22 +1,19 @@
 # CONTEXTO.md — Continuidad del portafolio GEOAVILA v3
 
 Resumen para retomar el trabajo en una conversación nueva. Actualizado el
-15-12-2026, al **cerrar la migración del alojamiento a Cloudflare Workers
-con Static Assets** (etapa 6). 5.1–5.2 siguen cerradas en local, pendientes
-de publicación. Sigue **preparar `portafolio-v3` para incorporar la
-configuración de Cloudflare**, actualizar la referencia al alojamiento en
-`privacidad.html` y retomar la 5.3 (gestor de consentimiento de analítica).
-El contenido de las demás fichas de proyecto (sección 8) sigue pendiente.
+15-12-2026, al **cerrar en local la subetapa 5.3** (gestor de
+consentimiento de analítica), pendiente de publicación como 5.1–5.2. Sigue
+la **5.4**: conectar GA4 y sus eventos al consentimiento. El contenido de las
+demás fichas de proyecto (sección 8) sigue pendiente.
 Para el detalle de las decisiones y el registro de etapas, ver
 [PLAN.md](PLAN.md); para las reglas de trabajo, [AGENTS.md](AGENTS.md).
 
 ## 1. Estado actual
 
 - **Rama de desarrollo:** `portafolio-v3`. Se publica integrando en `main`
-  por *fast-forward* cuando Ángel lo autoriza. Desde el 15-12-2026 `main`
-  (f608817, configuración de Cloudflare sobre 28484ee) y `portafolio-v3`
-  (5.1–5.2 sobre 28484ee) divergen: antes del próximo *fast-forward* hay que
-  incorporar f608817 a `portafolio-v3`.
+  por *fast-forward* cuando Ángel lo autoriza. La configuración de
+  Cloudflare de `main` (f608817) se incorporó a `portafolio-v3` con el merge
+  5e0c162, así que `main` puede avanzar de nuevo por *fast-forward*.
 - **Último trabajo publicado (14-12-2026):** ficha completa de Doctor del
   Agua (textos, portada, galería de 8 imágenes y enlaces) y textos del
   diálogo a todo el ancho disponible. Antes (04-12-2026): 4.3b y 4.3c.
@@ -72,18 +69,25 @@ Para el detalle de las decisiones y el registro de etapas, ver
   configurada en Web3Forms (comentario pendiente en `privacidad.html`).
   Después de publicar el formulario, comprobar en el dominio público el
   retorno a Contacto sin JavaScript.
+- **5.3 (implementada y validada en local, pendiente de publicación;
+  commit 3655305):** aviso no modal «Analítica del sitio» y «Preferencias
+  de cookies» en ambas páginas. La decisión dura 180 días y es
+  independiente del tema y del formulario. Validación: 82 de 82 pruebas,
+  sin solicitudes a GA4. A 320 px los enlaces legales se apilan; mientras
+  el aviso está abierto se reserva espacio al final para que el pie siga
+  accesible.
 - **Secciones cerradas:** Inicio, Sobre mí, Servicios y Contacto. La sección
   Proyectos (catálogo y diálogo) queda cerrada en estructura y diseño; lo
   que sigue es contenido.
 - **Etapas completadas:** 0, 1a, 1b, 2a, 2b, 3 (3.1–3.4), 3b.1–3b.4.2 (en el
   repositorio de identidad), 3b.5, 4.1, 4.2, cierre de Inicio, Sobre mí y
   Servicios, 4.3a, 4.3b-R, 4.3b, 4.3c y 6 (Cloudflare, 15-12-2026);
-  5.1–5.2 cerradas en local, pendientes de publicación. Ver PLAN.md.
-- **Siguiente:** preparar `portafolio-v3` para incorporar la configuración
-  de Cloudflare (f608817), actualizar la referencia al alojamiento en
-  `privacidad.html` y retomar la 5.3 (gestor de consentimiento de
-  analítica). Luego: contenido de las fichas de proyecto (sección 8) → CV
-  → 9a (validación y publicación final).
+  5.1–5.2 y 5.3 cerradas en local, pendientes de publicación. Ver PLAN.md.
+- **Siguiente:** 5.4, conectar GA4 y sus eventos al consentimiento, y
+  validar el bloqueo de envíos, el borrado de las cookies propias y la
+  recarga cuando se retire el consentimiento. Luego: contenido de las
+  fichas de proyecto (sección 8) → CV → 9a (validación y publicación
+  final).
 - **Postergadas, no canceladas:** 3b.4.3–3b.4.5, 7 (libro de
   reclamaciones), 8 (mapas con GeoJSON y COG) y 9b (auditoría definitiva).
 
@@ -107,6 +111,12 @@ Para el detalle de las decisiones y el registro de etapas, ver
   (`geoavila-theme`), sin parpadeo al cargar.
 - **Movimiento:** animaciones sobrias; se respeta `prefers-reduced-motion`.
 - **Accesibilidad:** contraste mínimo WCAG AA y foco visible.
+- **Consentimiento de analítica:** `js/consentimiento/estado-analitica.js`
+  guarda y valida la decisión (`geoavila-consentimiento-analitica`, 180
+  días) y la expone con `obtenerEstadoAnalitica()`,
+  `alCambiarConsentimiento()` y el evento
+  `geoavila:consentimiento-analitica`; `js/ui/aviso-analitica.js` crea el
+  aviso y el botón «Preferencias de cookies».
 - **Formulario:** `js/ui/contacto.js` envía a Web3Forms con `fetch` (JSON,
   límite de 15 s, sin reintentos) y distingue éxito, rechazo y envío sin
   confirmar; sin JS queda el POST HTML del `action`.
@@ -351,8 +361,9 @@ calidad 92, fuera de `scripts/imagenes.py`.
   - **Generales:** `contraste.mjs`, `estados.mjs`, `responsive43bR.mjs`,
     `asunto43bR.mjs` (asunto del formulario, aún con FormSubmit) y
     `web3forms.mjs` (49 pruebas del envío con respuestas simuladas y POST
-    nativo sin JS). `cdp.mjs` → `cargar()` admite
-    `{ alto }`; para medir alturas, fijar siempre el alto.
+    nativo sin JS) y `consentimiento53.mjs` (82 pruebas del aviso y las
+    preferencias; pide la URL base y admite `CAPTURAS`). `cdp.mjs` →
+    `cargar()` admite `{ alto }`; para medir alturas, fijar siempre el alto.
   - **Obsoletas (historial):** `proyectos43a.mjs`, `proyectos43b.mjs`,
     `dialogo.mjs`, `leaflet.mjs`, `teclado.mjs`. Originales de las
     herramientas adaptadas en `herramientas/respaldo-43b/`.

@@ -1204,7 +1204,22 @@ A1–A5 del diagnóstico.
   configurada en Web3Forms. El retorno a Contacto sin JavaScript se comprueba
   después de publicar el formulario en el dominio público (el plan gratuito
   solo admite redirección al mismo dominio).
-- **5.3 (reservada):** gestor de consentimiento de analítica.
+- **5.3 (implementada y validada en local, pendiente de publicación;
+  commit 3655305):** aviso no modal «Analítica del sitio» y botón
+  «Preferencias de cookies» en el pie de `index.html` y `privacidad.html`.
+  La decisión se guarda en `geoavila-consentimiento-analitica`
+  (`version`, `decision`, `fecha`, `expira`) durante 180 días, tanto al
+  aceptar como al rechazar; un registro vencido o inválido vuelve a mostrar
+  el aviso y, si falla la escritura, la elección se aplica solo a la página
+  actual. Es independiente del tema y del formulario. Estado expuesto para
+  la 5.4 en `js/consentimiento/estado-analitica.js`
+  (`obtenerEstadoAnalitica`, `alCambiarConsentimiento` y el evento
+  `geoavila:consentimiento-analitica`). A 320 px los enlaces legales del
+  pie se apilan; mientras el aviso está abierto se reserva espacio al final
+  de la página para que el pie siga accesible.
+- **5.4 (siguiente):** conectar GA4 y sus eventos al consentimiento y
+  validar el bloqueo de envíos, el borrado de las cookies propias y la
+  recarga cuando se retire el consentimiento.
 
 ### Etapa 6 — Migración a Cloudflare (completada el 15-12-2026)
 - **Objetivo:** servir el sitio desde Cloudflare (Workers con recursos
@@ -1236,9 +1251,9 @@ A1–A5 del diagnóstico.
 - **Reversión:** retirar la asociación del dominio al Worker y restaurar el
   registro DNS CNAME `portafolio` → `awavila03.github.io` en Solo DNS y con
   TTL Automático. GitHub Pages queda como respaldo (no se desactiva).
-- **Pendiente:** incorporar la configuración de Cloudflare a `portafolio-v3`
-  (diverge de `main` desde 28484ee) y actualizar en `privacidad.html` la
-  referencia al alojamiento.
+- **Integración en `portafolio-v3`:** configuración de Cloudflare
+  incorporada con el merge 5e0c162 y referencia al alojamiento actualizada
+  en `privacidad.html` (80387df).
 
 ### Etapa 7 — Libro de reclamaciones virtual (postergada)
 - **Antes de ejecutarla:** verificar las obligaciones aplicables.
@@ -1350,7 +1365,8 @@ A1–A5 del diagnóstico.
 | SEO 1 | Completada y publicada | 2026-12-14 | «Añade robots.txt y sitemap.xml y completa los datos estructurados» | `robots.txt` (rastreo permitido y sitemap), `sitemap.xml` solo con la URL canónica y JSON-LD con `sameAs` (LinkedIn y GitHub) y `dateModified`. Open Graph y Twitter intactos. Pendiente de Ángel: Search Console y Bing Webmaster Tools. Siguientes opciones evaluadas sin aprobar: resumen estático de servicios y proyectos, `404.html`, precarga de fuentes según PageSpeed. |
 | SEO 2 | Completada y publicada | 2026-12-14 | «Corrige el contraste de «Ver detalle» en las tarjetas de proyectos del tema claro»; «Recomprime las imágenes de Tumbes desde el original como fotografía» | PageSpeed Insights del 14-12-2026 (referencia previa a Google Analytics), móvil y escritorio: rendimiento 100, accesibilidad 96, prácticas recomendadas 100, SEO 100, navegación agéntica 2/2; FCP 0,9 / 0,2 s, LCP 1,1 / 0,3 s, TBT 0 / 0 ms, CLS 0 / 0,005, Speed Index 0,9 / 0,3 s. Ajustes: «Ver detalle» de las tarjetas de proyecto en tema claro con `--color-primary-hover` (4,02 → 5,43:1; activo 3,80 → 5,14:1); tema oscuro (4,86 y 4,51) y Servicios (≥ 4,54) ya cumplían. `drenaje-tumbes` regenerada desde el original como «foto» a calidad 82: 794 px 221,2 → 143,8 KiB y 480 px 87,5 → 58,5 KiB. Descartada la variante de 640 px (20–50 KiB por tarjeta con rendimiento ya en 100). **Validación final (14-12-2026, commit 28484ee), referencia definitiva previa a Google Analytics:** 100 en rendimiento, accesibilidad, prácticas recomendadas y SEO, y navegación agéntica 2/2, en móvil y escritorio. Etapa de optimización y accesibilidad cerrada. |
 | 5.1–5.2 | Cerradas en local, pendientes de publicación | 2026-12-15 | — | Política de privacidad y cookies (`privacidad.html`), casilla de consentimiento con `consentimiento` y `version_politica`, enlace en el pie y `sitemap.xml`. Formulario migrado de FormSubmit a Web3Forms (Codex: formulario, manejador y política; Claude: correcciones tras la revisión de ChatGPT en la clasificación de respuestas, el mensaje de envío sin confirmar y los textos del proveedor). Verificado: 49 pruebas simuladas (`web3forms.mjs`: éxito, rechazos 400/429/200, 5xx, 4xx con HTML, redirección, cuerpo ilegible, fallo de red, tiempo agotado también durante la lectura, doble envío y POST nativo sin JS) y un envío real desde Live Server con entrega en Gmail, Reply-To correcto, registro en Submissions y ambos campos de consentimiento. El envío real usó el asunto general; el asunto por servicio se verificó solo en simulación. Tiempo de respuesta no medido. Antes de publicar el formulario: sustituir la fecha provisional de la política y aclarar el alcance de la retención configurada de 30 días; después de publicarlo, comprobar en el dominio público el retorno a Contacto sin JavaScript. |
-| 5.3 | Pendiente | | | Gestor de consentimiento de analítica. |
+| 5.3 | Implementada y validada en local, pendiente de publicación | 2026-12-15 | 3655305 «Añade el gestor de consentimiento de analítica» | Codex: estado, aviso, estilos y pie. Claude: espaciados compactos en móvil, apilado de los enlaces legales por debajo de 360 px y reserva de espacio al final mientras el aviso está abierto. Aviso no modal y «Preferencias de cookies» en ambas páginas; decisión de 180 días, independiente del tema y del formulario. Validación: 82 de 82 pruebas (`consentimiento53.mjs`: primera visita, persistencia entre páginas, cambio de decisión, vencimiento y registros inválidos, fallo de almacenamiento, teclado, 8 viewports con uso funcional a 320 × 568, contraste AA en ambos temas, tema y formulario); sin solicitudes a GA4. Altura del aviso a 320 × 568 (279 px, 49 %) aceptada por Ángel. |
+| 5.4 | Pendiente | | | Conectar GA4 y sus eventos al consentimiento; validar el bloqueo de envíos, el borrado de las cookies propias y la recarga al retirar el consentimiento. |
 | 9a | Pendiente | | | |
 | 3b.4.3–3b.4.5 | Postergadas | | | En el repositorio de identidad. |
 | 6 | Completada y publicada | 2026-12-15 | f608817 «Configura Cloudflare Workers con Static Assets» | El Worker `geoavila-portafolio` sirve https://portafolio.geoavila.work/ sobre la versión estable 28484ee. Verificado: portada 200 por HTTPS y redirección de HTTP a HTTPS; URL canónica, `robots.txt` y `sitemap.xml`; `noindex` solo en la URL temporal de workers.dev. Search Console: portada indexable en vivo y elemento válido de Página de perfil. Bing: portada indexada y rastreable por Bingbot en la prueba en vivo. PageSpeed Insights igual a la referencia previa a GA4: 100 en rendimiento, accesibilidad, buenas prácticas y SEO, y 2/2 en navegación agéntica, en móvil y escritorio. El archivo `CNAME` del repositorio se conserva; el registro DNS CNAME anterior se retiró al asociar el dominio al Worker. Reversión: retirar la asociación del dominio al Worker y restaurar el registro DNS CNAME `portafolio` → `awavila03.github.io` (Solo DNS, TTL Automático); GitHub Pages queda como respaldo. |
