@@ -1,0 +1,14 @@
+// Cloudflare Workers con Static Assets para GEOAVILA.
+// Solo recursos estáticos: sin script de Worker (sin "main") ni fallback de SPA.
+{
+  "name": "geoavila-portafolio",
+  "compatibility_date": "2026-12-15",
+  "assets": {
+    // Se sirve la raíz del repositorio; las exclusiones están en .assetsignore.
+    "directory": "./",
+    // Valores predeterminados, explícitos: «/» sirve index.html y una ruta
+    // inexistente devuelve 404.
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "none"
+  }
+}

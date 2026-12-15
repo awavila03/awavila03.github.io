@@ -1,0 +1,18 @@
+# Archivos que Wrangler no sube como recursos servidos (formato de .gitignore).
+# _headers no se lista: Wrangler debe procesar sus reglas.
+.git/
+.gitignore
+AGENTS.md
+CLAUDE.md
+CONTEXTO.md
+PLAN.md
+README.md
+CNAME
+scripts/
+wrangler.jsonc
+
+# Locales, fuera de git, que no deben publicarse.
+.assetsignore
+auditoria/
+.wrangler/
+node_modules/
