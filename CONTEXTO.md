@@ -1,10 +1,10 @@
 # CONTEXTO.md — Continuidad del portafolio GEOAVILA v3
 
 Resumen para retomar el trabajo en una conversación nueva. Actualizado el
-19-12-2026, al **cerrar y validar en producción la subetapa 5.5**: la v3 se
-publicó desde `main` en 2edd8ff, con la etapa 5 completa (política,
-formulario, consentimiento y GA4). La próxima tarea de contenido es
-**NaviFiber** (sección 8).
+20-12-2026, al **sustituir la imagen Open Graph** por el recurso definitivo
+de GEOAVILA Identidad (3b.6). La v3 se publicó el 19-12-2026 desde `main` en
+2edd8ff, con la etapa 5 completa (política, formulario, consentimiento y
+GA4). La próxima tarea de contenido es **NaviFiber** (sección 8).
 Para el detalle de las decisiones y el registro de etapas, ver
 [PLAN.md](PLAN.md); para las reglas de trabajo, [AGENTS.md](AGENTS.md).
 
@@ -87,11 +87,19 @@ Para el detalle de las decisiones y el registro de etapas, ver
   y devolvió a `/#contact`. GA4 respetó la aceptación y la retirada;
   DebugView mostró `page_view` y `ver_proyecto` con
   `id_proyecto=navifiber`.
+- **3b.6 (20-12-2026):** imagen Open Graph definitiva,
+  `images/social-preview-v4.png` (PNG, 1200 × 630, 46 010 bytes), copia
+  exacta de
+  `06-entregables/04-redes/open-graph/geoavila-open-graph-1200x630.png` de
+  `geoavila-identidad` (commit ac47107). SHA-256:
+  `d16e498ac1ebbbc86aca2528fefc9315cdfa01f4194071439434431cb22e8446`.
+  La usan Open Graph, X y el JSON-LD. `images/social-preview.jpg` se
+  conserva para las vistas previas ya compartidas.
 - **Secciones cerradas:** Inicio, Sobre mí, Servicios y Contacto. La sección
   Proyectos (catálogo y diálogo) queda cerrada en estructura y diseño; lo
   que sigue es contenido.
 - **Etapas completadas:** 0, 1a, 1b, 2a, 2b, 3 (3.1–3.4), 3b.1–3b.4.2 (en el
-  repositorio de identidad), 3b.5, 4.1, 4.2, cierre de Inicio, Sobre mí y
+  repositorio de identidad), 3b.5, 3b.6, 4.1, 4.2, cierre de Inicio, Sobre mí y
   Servicios, 4.3a, 4.3b-R, 4.3b, 4.3c, 5 (5.1–5.5, 19-12-2026), 6
   (Cloudflare, 15-12-2026) y 9a (v3 publicada y validada el 19-12-2026, hora
   de Lima, con 2edd8ff; evidencia en la 5.5). Ver PLAN.md.
@@ -141,13 +149,13 @@ Para el detalle de las decisiones y el registro de etapas, ver
   (respaldo de GitHub Pages),
   `wrangler.jsonc`, `.assetsignore` y `_headers` (Cloudflare), metadatos
   canónicos, Open Graph y X, los seis IDs de proyecto, la ruta del CV
-  (`documentos/CV-Angel-Avila-GIS.pdf`), la de `images/social-preview.jpg`
+  (`documentos/CV-Angel-Avila-GIS.pdf`), la de `images/social-preview-v4.png`
   y los favicons (ver PLAN.md).
 
 ## 3. Identidad visual y criterios de diseño aprobados
 
 - **Identidad:** logotipo, favicons e imagen Open Graph de GEOAVILA,
-  aprobados (3b.5). No se rediseñan.
+  aprobados (3b.5; imagen Open Graph vigente, 3b.6). No se rediseñan.
 - **Perfil:** «Especialista y desarrollador GIS».
 - **Paleta:**
   - Tema oscuro: #121212, #1A1C1B y #242726; borde decorativo #303030.

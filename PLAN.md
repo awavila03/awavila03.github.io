@@ -69,8 +69,12 @@ fuera de git) revisada por Claude Code.
 - URL canónica, Open Graph y metadatos de X (`index.html`, `<head>`).
 - IDs y clases que usan HTML, CSS y JS a la vez.
 - Los seis IDs de proyectos de `js/datos/proyectos.js`.
-- Rutas del CV y de `images/social-preview.jpg` (sus URL absolutas llevan
-  `?v=N` desde la 3b.5). El CV se sirve desde
+- Ruta de la imagen Open Graph vigente, `images/social-preview-v4.png`
+  (enmendado el 20-12-2026 con aprobación de Ángel). Si la imagen cambia, se
+  publica con un nombre nuevo (`-v5`, `-v6`…) en lugar de `?v=N`. Se conserva
+  `images/social-preview.jpg`, sin referencias en el HTML, para las vistas
+  previas ya compartidas.
+- Ruta del CV. El CV se sirve desde
   `documentos/CV-Angel-Avila-GIS.pdf` (enmendado en la 4.1 con aprobación de
   Ángel; antes `documentos/CV Angel Avila 2026.pdf`).
 - Favicon (enmendado en la 3b.5 con aprobación de Ángel): `favicon.ico`,
@@ -102,7 +106,7 @@ terminado. Una etapa = un commit.
 
 | Bloque | Etapas |
 |---|---|
-| Completadas | 0, 1a, 1b, 2a, 2b, 3 (3.1–3.4); 3b.1–3b.4.2 en el repositorio de identidad; 3b.5; 4.1; 4.2; cierre de Inicio, Sobre mí y Servicios; 5; 6; 9a |
+| Completadas | 0, 1a, 1b, 2a, 2b, 3 (3.1–3.4); 3b.1–3b.4.2 en el repositorio de identidad; 3b.5; 4.1; 4.2; cierre de Inicio, Sobre mí y Servicios; 5; 6; 9a; 3b.6 |
 | **Prioritario** | 4.3 (contenido de las fichas, empezando por NaviFiber, y CV) |
 | Posterior | 3b.4.3, 3b.4.4, 3b.4.5 (identidad), 7, 8, 9b |
 
@@ -754,6 +758,25 @@ cambios en todo el bloque.
 - **Terminado cuando:** trazados idénticos al SVG oficial, colores por tema
   correctos, sin desbordamiento de 320 a 1280 px, favicons servidos,
   imagen Open Graph de 1200×630 y < 300 KB, sin regresiones.
+
+#### 3b.6 — Imagen Open Graph definitiva (20-12-2026)
+- **Objetivo:** sustituir la imagen Open Graph de la 3b.5 por el recurso
+  definitivo de GEOAVILA Identidad (Carbón · masa, imagotipo, subtítulo
+  «GIS, automatización y desarrollo» y dominio portafolio.geoavila.work).
+- **Transferencia desde `geoavila-identidad` (commit ac47107):** copia exacta,
+  sin modificar el proyecto de origen.
+  - Origen: `06-entregables/04-redes/open-graph/geoavila-open-graph-1200x630.png`
+  - Destino: `images/social-preview-v4.png`
+  - PNG, 1200 × 630 px, 46 010 bytes. SHA-256:
+    `d16e498ac1ebbbc86aca2528fefc9315cdfa01f4194071439434431cb22e8446`
+- **Archivos:** `images/social-preview-v4.png`, `index.html` (`og:image`,
+  `og:image:secure_url`, `og:image:type`, `og:image:alt`, `twitter:image`,
+  `twitter:image:alt` e `image` del JSON-LD), PLAN.md y CONTEXTO.md.
+- **Sin cambios:** título, descripción, canónicas, `robots.txt`,
+  `sitemap.xml`, `dateModified` (no cambia el contenido visible), formulario,
+  analítica y configuración de Cloudflare.
+- `scripts/social-preview.py` genera solo la imagen anterior (JPEG); no
+  produce la vigente.
 
 ### Etapa 4 — Posicionamiento, servicios y proyectos
 
@@ -1408,6 +1431,7 @@ A1–A5 del diagnóstico.
 | 5.4 | Completada y publicada | 2026-12-19 | cce798f «Integra Google Analytics con el consentimiento del portafolio» | Codex: módulo de GA4, eventos propios y retirada. Claude: parámetros con `set` antes de `js` (la etiqueta ignoraba los del `config`), pruebas interceptadas y textos de la política. Consent Mode básico; cookies `portafolio_ga*` solo en el host, 180 días; URLs sin consulta ni fragmento y referente limitado al origen. Retirada: sin eventos nuevos, cookies borradas y recarga solo si se guarda el rechazo o se elimina la aceptación; un lote ya en cola puede salir (criterio aceptado). Etiqueta del 19-12-2026 sin vistas por historial ni datos proporcionados por usuarios. Validación: 51/51 (`ga4-54.mjs`), 82/82 de consentimiento y 49/49 de Web3Forms; nada salió hacia Google. |
 | 5.5 | Cerrada y validada en producción | 2026-12-19 | 0298d5e «Prepara la publicación del portafolio v3»; 2edd8ff «Actualiza la fecha de modificación del portafolio» | v3 publicada desde `main` en 2edd8ff (fecha en hora de Lima). Retención de Web3Forms (apartados 5 y 10) y canónica `/privacidad` en la política y el sitemap. En el dominio público: `/privacidad` 200 y `/privacidad.html` redirige a `/privacidad`; Web3Forms entregó el envío sin JavaScript con el consentimiento y la versión vigente de la política, y devolvió a `/#contact`; GA4 respetó la aceptación y la retirada, y DebugView mostró `page_view` y `ver_proyecto` con `id_proyecto=navifiber`. |
 | 9a | Cerrada: publicada y validada en producción | 2026-12-19 | 2edd8ff | v3 publicada y validada (fecha en hora de Lima). Evidencia en la fila 5.5. Sigue pendiente la validación legal de privacidad. |
+| 3b.6 | Implementada; publicación autorizada | 2026-12-20 | «Actualiza la imagen Open Graph con la identidad visual GEOAVILA» | Implementada por Claude Code a petición directa de Ángel. `images/social-preview-v4.png`, copia exacta del recurso aprobado (SHA-256 en la 3b.6). Verificado en local: PNG de 1200 × 630, JSON-LD válido y cambios en `index.html` limitados a los metadatos de imagen. |
 | 3b.4.3–3b.4.5 | Postergadas | | | En el repositorio de identidad. |
 | 6 | Completada y publicada | 2026-12-15 | f608817 «Configura Cloudflare Workers con Static Assets» | El Worker `geoavila-portafolio` sirve https://portafolio.geoavila.work/ sobre la versión estable 28484ee. Verificado: portada 200 por HTTPS y redirección de HTTP a HTTPS; URL canónica, `robots.txt` y `sitemap.xml`; `noindex` solo en la URL temporal de workers.dev. Search Console: portada indexable en vivo y elemento válido de Página de perfil. Bing: portada indexada y rastreable por Bingbot en la prueba en vivo. PageSpeed Insights igual a la referencia previa a GA4: 100 en rendimiento, accesibilidad, buenas prácticas y SEO, y 2/2 en navegación agéntica, en móvil y escritorio. El archivo `CNAME` del repositorio se conserva; el registro DNS CNAME anterior se retiró al asociar el dominio al Worker. Reversión: retirar la asociación del dominio al Worker y restaurar el registro DNS CNAME `portafolio` → `awavila03.github.io` (Solo DNS, TTL Automático); GitHub Pages queda como respaldo. |
 | 7 | Postergada | | | |
