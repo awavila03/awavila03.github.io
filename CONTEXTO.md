@@ -92,10 +92,13 @@ Para el detalle de las decisiones y el registro de etapas, ver
   que sigue es contenido.
 - **Etapas completadas:** 0, 1a, 1b, 2a, 2b, 3 (3.1–3.4), 3b.1–3b.4.2 (en el
   repositorio de identidad), 3b.5, 4.1, 4.2, cierre de Inicio, Sobre mí y
-  Servicios, 4.3a, 4.3b-R, 4.3b, 4.3c, 5 (5.1–5.5, 19-12-2026) y 6
-  (Cloudflare, 15-12-2026). Ver PLAN.md.
+  Servicios, 4.3a, 4.3b-R, 4.3b, 4.3c, 5 (5.1–5.5, 19-12-2026), 6
+  (Cloudflare, 15-12-2026) y 9a (v3 publicada y validada el 19-12-2026, hora
+  de Lima, con 2edd8ff; evidencia en la 5.5). Ver PLAN.md.
 - **Siguiente:** contenido de NaviFiber (sección 8). Luego: las demás fichas
-  de proyecto → CV → 9a (validación y publicación final).
+  de proyecto → CV.
+- **Pendientes tras publicar:** validación legal de privacidad y
+  actualización del README (aún cita GitHub Pages y FormSubmit).
 - **Propuesta pendiente de aprobación:** animaciones (propuesta visual); no
   se implementa hasta que Ángel la apruebe.
 - **Postergadas, no canceladas:** 3b.4.3–3b.4.5, 7 (libro de
