@@ -97,8 +97,7 @@ Para el detalle de las decisiones y el registro de etapas, ver
   de Lima, con 2edd8ff; evidencia en la 5.5). Ver PLAN.md.
 - **Siguiente:** contenido de NaviFiber (sección 8). Luego: las demás fichas
   de proyecto → CV.
-- **Pendientes tras publicar:** validación legal de privacidad y
-  actualización del README (aún cita GitHub Pages y FormSubmit).
+- **Pendiente tras publicar:** validación legal de privacidad.
 - **Propuesta pendiente de aprobación:** animaciones (propuesta visual); no
   se implementa hasta que Ángel la apruebe.
 - **Postergadas, no canceladas:** 3b.4.3–3b.4.5, 7 (libro de

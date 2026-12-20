@@ -1328,8 +1328,7 @@ A1–A5 del diagnóstico.
 - **Terminado cuando:** el dominio sirve la v3 sin hallazgos altos.
 - **Cierre (19-12-2026, hora de Lima):** v3 publicada y validada en
   producción con 2edd8ff. La evidencia está en la 5.5 (etapa 5 y registro
-  de etapas). Siguen pendientes la validación legal de privacidad y la
-  actualización del README, que aún cita GitHub Pages y FormSubmit.
+  de etapas). Sigue pendiente la validación legal de privacidad.
 
 ### Etapa 9b — Auditoría definitiva (postergada)
 - **Objetivo:** auditoría completa tras las etapas posteriores (6, 7, 8 e
@@ -1344,7 +1343,6 @@ A1–A5 del diagnóstico.
   primera versión incorporada en la 4.3a). Doctor del Agua quedó completa el
   14-12-2026, incluida su portada 4:3 definitiva.
 - Validación legal de privacidad y libro de reclamaciones (etapas 5 y 7).
-- README: actualizar el alojamiento (Cloudflare) y el formulario (Web3Forms).
 - ~~Adecuación legal del formulario (aviso de privacidad y consentimiento)~~:
   implementada en la etapa 5 y publicada el 19-12-2026.
 - Servicio de correo para el libro (etapa 7).
@@ -1409,7 +1407,7 @@ A1–A5 del diagnóstico.
 | 5.3 | Completada y publicada | 2026-12-19 | 3655305 «Añade el gestor de consentimiento de analítica» | Codex: estado, aviso, estilos y pie. Claude: espaciados compactos en móvil, apilado de los enlaces legales por debajo de 360 px y reserva de espacio al final mientras el aviso está abierto. Aviso no modal y «Preferencias de cookies» en ambas páginas; decisión de 180 días, independiente del tema y del formulario. Validación: 82 de 82 pruebas (`consentimiento53.mjs`: primera visita, persistencia entre páginas, cambio de decisión, vencimiento y registros inválidos, fallo de almacenamiento, teclado, 8 viewports con uso funcional a 320 × 568, contraste AA en ambos temas, tema y formulario); sin solicitudes a GA4. Altura del aviso a 320 × 568 (279 px, 49 %) aceptada por Ángel. |
 | 5.4 | Completada y publicada | 2026-12-19 | cce798f «Integra Google Analytics con el consentimiento del portafolio» | Codex: módulo de GA4, eventos propios y retirada. Claude: parámetros con `set` antes de `js` (la etiqueta ignoraba los del `config`), pruebas interceptadas y textos de la política. Consent Mode básico; cookies `portafolio_ga*` solo en el host, 180 días; URLs sin consulta ni fragmento y referente limitado al origen. Retirada: sin eventos nuevos, cookies borradas y recarga solo si se guarda el rechazo o se elimina la aceptación; un lote ya en cola puede salir (criterio aceptado). Etiqueta del 19-12-2026 sin vistas por historial ni datos proporcionados por usuarios. Validación: 51/51 (`ga4-54.mjs`), 82/82 de consentimiento y 49/49 de Web3Forms; nada salió hacia Google. |
 | 5.5 | Cerrada y validada en producción | 2026-12-19 | 0298d5e «Prepara la publicación del portafolio v3»; 2edd8ff «Actualiza la fecha de modificación del portafolio» | v3 publicada desde `main` en 2edd8ff (fecha en hora de Lima). Retención de Web3Forms (apartados 5 y 10) y canónica `/privacidad` en la política y el sitemap. En el dominio público: `/privacidad` 200 y `/privacidad.html` redirige a `/privacidad`; Web3Forms entregó el envío sin JavaScript con el consentimiento y la versión vigente de la política, y devolvió a `/#contact`; GA4 respetó la aceptación y la retirada, y DebugView mostró `page_view` y `ver_proyecto` con `id_proyecto=navifiber`. |
-| 9a | Cerrada: publicada y validada en producción | 2026-12-19 | 2edd8ff | v3 publicada y validada (fecha en hora de Lima). Evidencia en la fila 5.5. Siguen pendientes la validación legal de privacidad y la actualización del README. |
+| 9a | Cerrada: publicada y validada en producción | 2026-12-19 | 2edd8ff | v3 publicada y validada (fecha en hora de Lima). Evidencia en la fila 5.5. Sigue pendiente la validación legal de privacidad. |
 | 3b.4.3–3b.4.5 | Postergadas | | | En el repositorio de identidad. |
 | 6 | Completada y publicada | 2026-12-15 | f608817 «Configura Cloudflare Workers con Static Assets» | El Worker `geoavila-portafolio` sirve https://portafolio.geoavila.work/ sobre la versión estable 28484ee. Verificado: portada 200 por HTTPS y redirección de HTTP a HTTPS; URL canónica, `robots.txt` y `sitemap.xml`; `noindex` solo en la URL temporal de workers.dev. Search Console: portada indexable en vivo y elemento válido de Página de perfil. Bing: portada indexada y rastreable por Bingbot en la prueba en vivo. PageSpeed Insights igual a la referencia previa a GA4: 100 en rendimiento, accesibilidad, buenas prácticas y SEO, y 2/2 en navegación agéntica, en móvil y escritorio. El archivo `CNAME` del repositorio se conserva; el registro DNS CNAME anterior se retiró al asociar el dominio al Worker. Reversión: retirar la asociación del dominio al Worker y restaurar el registro DNS CNAME `portafolio` → `awavila03.github.io` (Solo DNS, TTL Automático); GitHub Pages queda como respaldo. |
 | 7 | Postergada | | | |
