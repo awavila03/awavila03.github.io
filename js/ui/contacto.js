@@ -26,8 +26,10 @@ function clasificarRespuesta(response, datosRespuesta) {
     return "sin_confirmar";
 }
 
-export function fijarAsunto(texto) {
-    document.querySelector("#contact-subject").value = texto;
+export function fijarAsunto(texto, idServicio = "general") {
+    const asunto = document.querySelector("#contact-subject");
+    asunto.value = texto;
+    asunto.dataset.servicio = idServicio;
 }
 
 export function restablecerAsunto() {
@@ -93,10 +95,12 @@ export function initContacto() {
 
             const resultado = clasificarRespuesta(response, datosRespuesta);
             if (resultado === "exito") {
+                const idServicio = document.querySelector("#contact-subject").dataset.servicio || "general";
                 form.reset();
                 restablecerAsunto();
                 status.textContent = MENSAJE_EXITO;
                 status.classList.add("is-success");
+                document.dispatchEvent(new CustomEvent("geoavila:consulta-enviada", { detail: { idServicio } }));
             } else {
                 status.textContent = resultado === "rechazo" ? MENSAJE_RECHAZO : MENSAJE_SIN_CONFIRMAR;
                 status.classList.add("is-error");

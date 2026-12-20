@@ -46,10 +46,14 @@ function leerRegistro() {
     return null;
 }
 
-function emitirCambio(estado, origen) {
+function emitirCambio(estado, origen, aceptacionPersistente) {
     document.dispatchEvent(new CustomEvent(EVENTO_CONSENTIMIENTO, {
-        detail: { estado, origen }
+        detail: { estado, origen, aceptacionPersistente }
     }));
+}
+
+export function hayAceptacionAlmacenada() {
+    return leerRegistro()?.decision === "aceptado";
 }
 
 export function obtenerEstadoAnalitica() {
@@ -75,12 +79,20 @@ export function guardarDecisionAnalitica(decision) {
         guardado = true;
     } catch {
         // La elección permanece vigente en esta página si no se puede guardar.
+        if (decision === "rechazado") {
+            try {
+                localStorage.removeItem(CLAVE_CONSENTIMIENTO);
+            } catch {
+                // Si no se puede borrar, la aceptación anterior puede seguir almacenada.
+            }
+        }
     }
 
+    const aceptacionPersistente = hayAceptacionAlmacenada();
     decisionEnMemoria = decision;
-    emitirCambio(decision, "decision");
+    emitirCambio(decision, "decision", aceptacionPersistente);
 
-    return guardado;
+    return { guardado, aceptacionPersistente };
 }
 
 export function alCambiarConsentimiento(funcion) {
@@ -94,5 +106,5 @@ window.addEventListener("storage", (evento) => {
     }
 
     decisionEnMemoria = null;
-    emitirCambio(obtenerEstadoAnalitica(), "almacenamiento");
+    emitirCambio(obtenerEstadoAnalitica(), "almacenamiento", hayAceptacionAlmacenada());
 });

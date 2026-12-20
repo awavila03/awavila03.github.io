@@ -70,6 +70,18 @@ body::after {
     margin-top: 1rem;
 }
 
+.aviso-analitica-error {
+    margin-top: 0.75rem;
+    color: var(--color-error);
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+.aviso-analitica-error[hidden] {
+    display: none;
+}
+
 .aviso-analitica-boton {
     min-height: 44px;
     padding: 0.5rem 0.75rem;

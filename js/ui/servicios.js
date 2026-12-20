@@ -128,6 +128,7 @@ export function initServicios() {
         proceso.hidden = servicio.id !== "integral";
 
         dialog.showModal();
+        document.dispatchEvent(new CustomEvent("geoavila:servicio-abierto", { detail: { id: servicio.id } }));
         document.body.classList.add("dialog-open");
         cuerpo.scrollTop = 0;
         cierre.focus({ preventScroll: true });
@@ -157,7 +158,8 @@ export function initServicios() {
         if (!servicioActual) return;
         devolverFoco = false;
         dialog.close();
-        fijarAsunto(servicioActual.asunto);
+        fijarAsunto(servicioActual.asunto, servicioActual.id);
+        document.dispatchEvent(new CustomEvent("geoavila:servicio-seleccionado", { detail: { id: servicioActual.id } }));
         anuncio.textContent = `Asunto seleccionado: ${servicioActual.asunto}`;
         formulario.scrollIntoView({
             block: "start",

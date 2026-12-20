@@ -197,6 +197,7 @@ export function initDialogoProyecto(sortedProjects) {
         projectDialog.scrollTop = 0;
         container.scrollTop = 0;
         projectDialog.showModal();
+        document.dispatchEvent(new CustomEvent("geoavila:proyecto-abierto", { detail: { id: project.id } }));
         document.body.classList.add("dialog-open");
         requestAnimationFrame(() => {
             projectDialog.scrollTop = 0;

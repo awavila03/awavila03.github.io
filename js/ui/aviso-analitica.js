@@ -64,7 +64,11 @@ export function initAvisoAnalitica() {
         acciones.append(boton);
     }
 
-    aviso.append(titulo, texto, enlace, acciones);
+    const error = crearElemento("p", "aviso-analitica-error", "");
+    error.setAttribute("role", "alert");
+    error.hidden = true;
+
+    aviso.append(titulo, texto, enlace, acciones, error);
     document.body.prepend(aviso);
 
     // Mientras la tarjeta está visible, reserva su altura al final de la página
@@ -99,6 +103,8 @@ export function initAvisoAnalitica() {
 
     botonPreferencias?.addEventListener("click", () => {
         abiertoDesdePie = true;
+        error.hidden = true;
+        error.textContent = "";
         aviso.hidden = false;
         titulo.focus();
     });
@@ -109,7 +115,16 @@ export function initAvisoAnalitica() {
             return;
         }
 
-        guardarDecisionAnalitica(boton.dataset.decision);
+        const decision = boton.dataset.decision;
+        const resultado = guardarDecisionAnalitica(decision);
+        if (decision === "rechazado" && resultado.aceptacionPersistente) {
+            error.textContent = "No se pudo guardar el rechazo. La analítica está detenida en esta página, pero podría volver a activarse si la recargas.";
+            error.hidden = false;
+            return;
+        }
+
+        error.hidden = true;
+        error.textContent = "";
         cerrarAviso(abiertoDesdePie);
     });
 
