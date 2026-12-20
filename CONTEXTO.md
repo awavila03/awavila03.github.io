@@ -1,10 +1,11 @@
 # CONTEXTO.md — Continuidad del portafolio GEOAVILA v3
 
 Resumen para retomar el trabajo en una conversación nueva. Actualizado el
-15-12-2026, al **cerrar en local la subetapa 5.3** (gestor de
-consentimiento de analítica), pendiente de publicación como 5.1–5.2. Sigue
-la **5.4**: conectar GA4 y sus eventos al consentimiento. El contenido de las
-demás fichas de proyecto (sección 8) sigue pendiente.
+19-12-2026, al **cerrar en local la subetapa 5.4** (GA4 conectado al
+consentimiento, cce798f), pendiente de publicación como 5.1–5.3. Sigue la
+**5.5**: revisión final, publicación y validación de la etapa 5 en el
+dominio público. El contenido de las demás fichas de proyecto (sección 8)
+sigue pendiente.
 Para el detalle de las decisiones y el registro de etapas, ver
 [PLAN.md](PLAN.md); para las reglas de trabajo, [AGENTS.md](AGENTS.md).
 
@@ -65,9 +66,9 @@ Para el detalle de las decisiones y el registro de etapas, ver
   en simulación. El tiempo de respuesta no se midió.
 - **Antes de publicar el formulario:** sustituir la fecha provisional de
   la política («[fecha de publicación pendiente]», también en
-  `version_politica`) y aclarar el alcance de la retención de 30 días
-  configurada en Web3Forms (comentario pendiente en `privacidad.html`).
-  Después de publicar el formulario, comprobar en el dominio público el
+  `version_politica`; inventario en PLAN.md). La retención de Web3Forms
+  quedó aclarada con su soporte (30 días en sistemas activos y hasta tres
+  meses más en copias de seguridad). Después de publicar el formulario, comprobar en el dominio público el
   retorno a Contacto sin JavaScript.
 - **5.3 (implementada y validada en local, pendiente de publicación;
   commit 3655305):** aviso no modal «Analítica del sitio» y «Preferencias
@@ -76,16 +77,30 @@ Para el detalle de las decisiones y el registro de etapas, ver
   sin solicitudes a GA4. A 320 px los enlaces legales se apilan; mientras
   el aviso está abierto se reserva espacio al final para que el pie siga
   accesible.
+- **5.4 (cerrada en local, pendiente de publicación; commit cce798f):**
+  GA4 (`G-N1JC3LLYE8`) conectado al consentimiento con Consent Mode básico,
+  cookies `portafolio_ga*` solo en el host (180 días), URLs limpias y
+  eventos propios. Al retirar: sin eventos nuevos, cookies borradas y
+  recarga solo si se guarda el rechazo o se elimina la aceptación; un lote
+  ya en cola puede salir. Etiqueta del 19-12-2026 sin vistas por historial
+  ni datos proporcionados por usuarios. Validación: 51 de 51 pruebas
+  interceptadas, 82/82 de consentimiento y 49/49 de Web3Forms.
+- **5.5 (en preparación):** retención de Web3Forms en los apartados 5 y 10
+  y canónica `https://portafolio.geoavila.work/privacidad` en la política y
+  el sitemap, tomadas de `publicar-portafolio-v3` (rama local de
+  publicación sin analítica, de referencia). Pendiente de publicar y
+  validar en el dominio público.
 - **Secciones cerradas:** Inicio, Sobre mí, Servicios y Contacto. La sección
   Proyectos (catálogo y diálogo) queda cerrada en estructura y diseño; lo
   que sigue es contenido.
 - **Etapas completadas:** 0, 1a, 1b, 2a, 2b, 3 (3.1–3.4), 3b.1–3b.4.2 (en el
   repositorio de identidad), 3b.5, 4.1, 4.2, cierre de Inicio, Sobre mí y
   Servicios, 4.3a, 4.3b-R, 4.3b, 4.3c y 6 (Cloudflare, 15-12-2026);
-  5.1–5.2 y 5.3 cerradas en local, pendientes de publicación. Ver PLAN.md.
-- **Siguiente:** 5.4, conectar GA4 y sus eventos al consentimiento, y
-  validar el bloqueo de envíos, el borrado de las cookies propias y la
-  recarga cuando se retire el consentimiento. Luego: contenido de las
+  5.1–5.2, 5.3 y 5.4 cerradas en local, pendientes de publicación. Ver
+  PLAN.md.
+- **Siguiente:** 5.5, sustituir la fecha provisional, publicar la etapa 5 y
+  validarla en el dominio público (enlace a la política, GA4 en Network y
+  DebugView, retorno a Contacto sin JavaScript). Luego: contenido de las
   fichas de proyecto (sección 8) → CV → 9a (validación y publicación
   final).
 - **Postergadas, no canceladas:** 3b.4.3–3b.4.5, 7 (libro de
@@ -116,7 +131,8 @@ Para el detalle de las decisiones y el registro de etapas, ver
   días) y la expone con `obtenerEstadoAnalitica()`,
   `alCambiarConsentimiento()` y el evento
   `geoavila:consentimiento-analitica`; `js/ui/aviso-analitica.js` crea el
-  aviso y el botón «Preferencias de cookies».
+  aviso y el botón «Preferencias de cookies»; `js/consentimiento/analitica-ga4.js`
+  carga GA4 solo tras aceptar y lo detiene al retirar el consentimiento.
 - **Formulario:** `js/ui/contacto.js` envía a Web3Forms con `fetch` (JSON,
   límite de 15 s, sin reintentos) y distingue éxito, rechazo y envío sin
   confirmar; sin JS queda el POST HTML del `action`.
@@ -362,7 +378,9 @@ calidad 92, fuera de `scripts/imagenes.py`.
     `asunto43bR.mjs` (asunto del formulario, aún con FormSubmit) y
     `web3forms.mjs` (49 pruebas del envío con respuestas simuladas y POST
     nativo sin JS) y `consentimiento53.mjs` (82 pruebas del aviso y las
-    preferencias; pide la URL base y admite `CAPTURAS`). `cdp.mjs` →
+    preferencias; pide la URL base y admite `CAPTURAS`) y `ga4-54.mjs` (51
+    pruebas de GA4 con la etiqueta y la recogida interceptadas; uso
+    `node ga4-54.mjs <puerto> <ruta-gtag.js>`). `cdp.mjs` →
     `cargar()` admite `{ alto }`; para medir alturas, fijar siempre el alto.
   - **Obsoletas (historial):** `proyectos43a.mjs`, `proyectos43b.mjs`,
     `dialogo.mjs`, `leaflet.mjs`, `teclado.mjs`. Originales de las

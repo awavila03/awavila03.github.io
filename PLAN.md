@@ -1200,8 +1200,18 @@ A1–A5 del diagnóstico.
   `botcheck` (Web3Forms lo marca como obsoleto y recomienda un captcha).
 - **Antes de publicar el formulario:** sustituir la fecha provisional de la
   política (hoy «[fecha de publicación pendiente]» en la política y en
-  `version_politica`) y aclarar el alcance de la retención de 30 días
-  configurada en Web3Forms. El retorno a Contacto sin JavaScript se comprueba
+  `version_politica`).
+- **Retención en Web3Forms (aclarada con su soporte, 19-12-2026):** los
+  envíos se conservan 30 días en los sistemas activos; tras eliminarse de
+  ellos, las copias de seguridad pueden conservarse hasta tres meses más y se
+  sobrescriben en el ciclo habitual de respaldo. Recogido en los apartados 5
+  y 10 de la política. Sin confirmar: el plazo de conservación y el contenido
+  de los registros técnicos de cada envío (IP, navegador).
+- **Fecha de publicación:**
+  Inventario de la fecha, que debe coincidir en todos los puntos: en
+  `privacidad.html`, «Vigente desde el…» y la línea de «Historial»; en
+  `index.html`, el campo oculto `version_politica`; en `sitemap.xml`, los
+  `lastmod` provisionales. El retorno a Contacto sin JavaScript se comprueba
   después de publicar el formulario en el dominio público (el plan gratuito
   solo admite redirección al mismo dominio).
 - **5.3 (implementada y validada en local, pendiente de publicación;
@@ -1217,9 +1227,37 @@ A1–A5 del diagnóstico.
   `geoavila:consentimiento-analitica`). A 320 px los enlaces legales del
   pie se apilan; mientras el aviso está abierto se reserva espacio al final
   de la página para que el pie siga accesible.
-- **5.4 (siguiente):** conectar GA4 y sus eventos al consentimiento y
-  validar el bloqueo de envíos, el borrado de las cookies propias y la
-  recarga cuando se retire el consentimiento.
+- **5.4 (cerrada en local, pendiente de publicación; commit cce798f):**
+  GA4 (`G-N1JC3LLYE8`, `js/consentimiento/analitica-ga4.js`) se carga solo
+  en el host de producción y después de aceptar, con Consent Mode básico:
+  los cuatro permisos en `denied` por defecto y solo `analytics_storage` en
+  `granted` al aceptar. Los parámetros van con `gtag("set")` antes de `js` y
+  `config`, porque la etiqueta ignora los de un `config` en la página:
+  cookies `portafolio_ga*` solo en el host durante 180 días, `page_location`
+  sin consulta ni fragmento, `page_referrer` limitado al origen, Google
+  Signals y personalización de anuncios desactivados. Eventos propios:
+  `ver_proyecto`, `ver_servicio`, `seleccionar_servicio` y `generate_lead`
+  (solo con éxito confirmado del formulario). Al retirar el consentimiento:
+  `ga-disable`, `analytics_storage` en `denied`, borrado de las cookies y
+  recarga si el navegador permite guardar el rechazo o eliminar la
+  aceptación anterior; si no, aviso y analítica detenida en esa página.
+  Criterio aceptado: GA4 puede terminar de enviar un lote que ya tenía en
+  cola; las acciones posteriores a la retirada no generan eventos. Ajustes
+  del panel confirmados en la etiqueta descargada el 19-12-2026: sin vistas
+  por cambios del historial ni datos proporcionados por usuarios;
+  formularios, vídeo y búsqueda en el sitio desactivados. Validación: 51 de
+  51 pruebas con la etiqueta y la recogida interceptadas (`ga4-54.mjs`),
+  más las regresiones de consentimiento (82/82) y Web3Forms (49/49).
+- **5.5 (en preparación, pendiente de publicar y validar en el dominio
+  público):** revisión final para publicar la etapa 5. Incorporados desde
+  `publicar-portafolio-v3`: retención de Web3Forms en los apartados 5 y 10
+  de la política, y `https://portafolio.geoavila.work/privacidad` como
+  canónica y URL del `sitemap.xml` (los enlaces internos siguen relativos a
+  `privacidad.html` para Live Server; Cloudflare redirige `/privacidad.html`
+  a `/privacidad`). Pendiente: sustituir la fecha provisional, publicar y
+  validar en el dominio público el enlace a la política, GA4 en Network y
+  DebugView (aceptación, rechazo y retirada) y el retorno a Contacto sin
+  JavaScript.
 
 ### Etapa 6 — Migración a Cloudflare (completada el 15-12-2026)
 - **Objetivo:** servir el sitio desde Cloudflare (Workers con recursos
@@ -1366,7 +1404,8 @@ A1–A5 del diagnóstico.
 | SEO 2 | Completada y publicada | 2026-12-14 | «Corrige el contraste de «Ver detalle» en las tarjetas de proyectos del tema claro»; «Recomprime las imágenes de Tumbes desde el original como fotografía» | PageSpeed Insights del 14-12-2026 (referencia previa a Google Analytics), móvil y escritorio: rendimiento 100, accesibilidad 96, prácticas recomendadas 100, SEO 100, navegación agéntica 2/2; FCP 0,9 / 0,2 s, LCP 1,1 / 0,3 s, TBT 0 / 0 ms, CLS 0 / 0,005, Speed Index 0,9 / 0,3 s. Ajustes: «Ver detalle» de las tarjetas de proyecto en tema claro con `--color-primary-hover` (4,02 → 5,43:1; activo 3,80 → 5,14:1); tema oscuro (4,86 y 4,51) y Servicios (≥ 4,54) ya cumplían. `drenaje-tumbes` regenerada desde el original como «foto» a calidad 82: 794 px 221,2 → 143,8 KiB y 480 px 87,5 → 58,5 KiB. Descartada la variante de 640 px (20–50 KiB por tarjeta con rendimiento ya en 100). **Validación final (14-12-2026, commit 28484ee), referencia definitiva previa a Google Analytics:** 100 en rendimiento, accesibilidad, prácticas recomendadas y SEO, y navegación agéntica 2/2, en móvil y escritorio. Etapa de optimización y accesibilidad cerrada. |
 | 5.1–5.2 | Cerradas en local, pendientes de publicación | 2026-12-15 | — | Política de privacidad y cookies (`privacidad.html`), casilla de consentimiento con `consentimiento` y `version_politica`, enlace en el pie y `sitemap.xml`. Formulario migrado de FormSubmit a Web3Forms (Codex: formulario, manejador y política; Claude: correcciones tras la revisión de ChatGPT en la clasificación de respuestas, el mensaje de envío sin confirmar y los textos del proveedor). Verificado: 49 pruebas simuladas (`web3forms.mjs`: éxito, rechazos 400/429/200, 5xx, 4xx con HTML, redirección, cuerpo ilegible, fallo de red, tiempo agotado también durante la lectura, doble envío y POST nativo sin JS) y un envío real desde Live Server con entrega en Gmail, Reply-To correcto, registro en Submissions y ambos campos de consentimiento. El envío real usó el asunto general; el asunto por servicio se verificó solo en simulación. Tiempo de respuesta no medido. Antes de publicar el formulario: sustituir la fecha provisional de la política y aclarar el alcance de la retención configurada de 30 días; después de publicarlo, comprobar en el dominio público el retorno a Contacto sin JavaScript. |
 | 5.3 | Implementada y validada en local, pendiente de publicación | 2026-12-15 | 3655305 «Añade el gestor de consentimiento de analítica» | Codex: estado, aviso, estilos y pie. Claude: espaciados compactos en móvil, apilado de los enlaces legales por debajo de 360 px y reserva de espacio al final mientras el aviso está abierto. Aviso no modal y «Preferencias de cookies» en ambas páginas; decisión de 180 días, independiente del tema y del formulario. Validación: 82 de 82 pruebas (`consentimiento53.mjs`: primera visita, persistencia entre páginas, cambio de decisión, vencimiento y registros inválidos, fallo de almacenamiento, teclado, 8 viewports con uso funcional a 320 × 568, contraste AA en ambos temas, tema y formulario); sin solicitudes a GA4. Altura del aviso a 320 × 568 (279 px, 49 %) aceptada por Ángel. |
-| 5.4 | Pendiente | | | Conectar GA4 y sus eventos al consentimiento; validar el bloqueo de envíos, el borrado de las cookies propias y la recarga al retirar el consentimiento. |
+| 5.4 | Cerrada en local, pendiente de publicación | 2026-12-19 | cce798f «Integra Google Analytics con el consentimiento del portafolio» | Codex: módulo de GA4, eventos propios y retirada. Claude: parámetros con `set` antes de `js` (la etiqueta ignoraba los del `config`), pruebas interceptadas y textos de la política. Consent Mode básico; cookies `portafolio_ga*` solo en el host, 180 días; URLs sin consulta ni fragmento y referente limitado al origen. Retirada: sin eventos nuevos, cookies borradas y recarga solo si se guarda el rechazo o se elimina la aceptación; un lote ya en cola puede salir (criterio aceptado). Etiqueta del 19-12-2026 sin vistas por historial ni datos proporcionados por usuarios. Validación: 51/51 (`ga4-54.mjs`), 82/82 de consentimiento y 49/49 de Web3Forms; nada salió hacia Google. |
+| 5.5 | En preparación | | | Revisión final para publicar la etapa 5: retención de Web3Forms (apartados 5 y 10) y canónica `/privacidad` en la política y el sitemap. Pendiente: fecha de publicación, publicación y validación en el dominio público (enlace a la política, GA4 en Network y DebugView, retorno a Contacto sin JavaScript). |
 | 9a | Pendiente | | | |
 | 3b.4.3–3b.4.5 | Postergadas | | | En el repositorio de identidad. |
 | 6 | Completada y publicada | 2026-12-15 | f608817 «Configura Cloudflare Workers con Static Assets» | El Worker `geoavila-portafolio` sirve https://portafolio.geoavila.work/ sobre la versión estable 28484ee. Verificado: portada 200 por HTTPS y redirección de HTTP a HTTPS; URL canónica, `robots.txt` y `sitemap.xml`; `noindex` solo en la URL temporal de workers.dev. Search Console: portada indexable en vivo y elemento válido de Página de perfil. Bing: portada indexada y rastreable por Bingbot en la prueba en vivo. PageSpeed Insights igual a la referencia previa a GA4: 100 en rendimiento, accesibilidad, buenas prácticas y SEO, y 2/2 en navegación agéntica, en móvil y escritorio. El archivo `CNAME` del repositorio se conserva; el registro DNS CNAME anterior se retiró al asociar el dominio al Worker. Reversión: retirar la asociación del dominio al Worker y restaurar el registro DNS CNAME `portafolio` → `awavila03.github.io` (Solo DNS, TTL Automático); GitHub Pages queda como respaldo. |
