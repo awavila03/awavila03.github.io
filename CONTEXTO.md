@@ -1,11 +1,10 @@
 # CONTEXTO.md — Continuidad del portafolio GEOAVILA v3
 
 Resumen para retomar el trabajo en una conversación nueva. Actualizado el
-19-12-2026, al **cerrar en local la subetapa 5.4** (GA4 conectado al
-consentimiento, cce798f), pendiente de publicación como 5.1–5.3. Sigue la
-**5.5**: revisión final, publicación y validación de la etapa 5 en el
-dominio público. El contenido de las demás fichas de proyecto (sección 8)
-sigue pendiente.
+19-12-2026, al **cerrar y validar en producción la subetapa 5.5**: la v3 se
+publicó desde `main` en 2edd8ff, con la etapa 5 completa (política,
+formulario, consentimiento y GA4). La próxima tarea de contenido es
+**NaviFiber** (sección 8).
 Para el detalle de las decisiones y el registro de etapas, ver
 [PLAN.md](PLAN.md); para las reglas de trabajo, [AGENTS.md](AGENTS.md).
 
@@ -15,10 +14,10 @@ Para el detalle de las decisiones y el registro de etapas, ver
   por *fast-forward* cuando Ángel lo autoriza. La configuración de
   Cloudflare de `main` (f608817) se incorporó a `portafolio-v3` con el merge
   5e0c162, así que `main` puede avanzar de nuevo por *fast-forward*.
-- **Último trabajo publicado (14-12-2026):** ficha completa de Doctor del
-  Agua (textos, portada, galería de 8 imágenes y enlaces) y textos del
-  diálogo a todo el ancho disponible. Antes (04-12-2026): 4.3b y 4.3c.
-  `main`, `portafolio-v3` y sus remotas sincronizadas.
+- **Último trabajo publicado (19-12-2026, hora de Lima):** portafolio v3
+  desde `main` en 2edd8ff, con la etapa 5 completa. Antes (14-12-2026):
+  ficha completa de Doctor del Agua y textos del diálogo a todo el ancho
+  disponible; (04-12-2026): 4.3b y 4.3c.
 - **Doctor del Agua:** completa. La portada 4:3 definitiva sustituyó a la
   16:9 el 14-12-2026 (sin mejoras pendientes).
 - **Pendiente de Ángel:** la última comprobación de altura y distribución en
@@ -55,7 +54,7 @@ Para el detalle de las decisiones y el registro de etapas, ver
   28484ee):** 100/100 en rendimiento, accesibilidad, prácticas
   recomendadas y SEO, y navegación agéntica 2/2, en móvil y escritorio.
   Etapa de optimización y accesibilidad cerrada.
-- **Etapa 5: 5.1–5.2 cerradas en local, pendientes de publicación,** con
+- **Etapa 5: 5.1–5.2 completadas y publicadas el 19-12-2026,** con
   `privacidad.html`, casilla de consentimiento obligatoria y desmarcada,
   evidencia `consentimiento=Aceptado` y `version_politica`, y enlace en el
   pie. El formulario usa Web3Forms (`api.web3forms.com/submit`, `access_key`
@@ -64,20 +63,16 @@ Para el detalle de las decisiones y el registro de etapas, ver
   correcto, registro en Submissions y ambos campos de consentimiento. El
   envío real usó el asunto general; el asunto por servicio solo se verificó
   en simulación. El tiempo de respuesta no se midió.
-- **Antes de publicar el formulario:** sustituir la fecha provisional de
-  la política («[fecha de publicación pendiente]», también en
-  `version_politica`; inventario en PLAN.md). La retención de Web3Forms
-  quedó aclarada con su soporte (30 días en sistemas activos y hasta tres
-  meses más en copias de seguridad). Después de publicar el formulario, comprobar en el dominio público el
-  retorno a Contacto sin JavaScript.
-- **5.3 (implementada y validada en local, pendiente de publicación;
-  commit 3655305):** aviso no modal «Analítica del sitio» y «Preferencias
+- **Retención de Web3Forms:** aclarada con su soporte (30 días en sistemas
+  activos y hasta tres meses más en copias de seguridad). El inventario de
+  los puntos donde debe coincidir la fecha de la política está en PLAN.md.
+- **5.3 (completada y publicada el 19-12-2026; commit 3655305):** aviso no modal «Analítica del sitio» y «Preferencias
   de cookies» en ambas páginas. La decisión dura 180 días y es
   independiente del tema y del formulario. Validación: 82 de 82 pruebas,
   sin solicitudes a GA4. A 320 px los enlaces legales se apilan; mientras
   el aviso está abierto se reserva espacio al final para que el pie siga
   accesible.
-- **5.4 (cerrada en local, pendiente de publicación; commit cce798f):**
+- **5.4 (completada y publicada el 19-12-2026; commit cce798f):**
   GA4 (`G-N1JC3LLYE8`) conectado al consentimiento con Consent Mode básico,
   cookies `portafolio_ga*` solo en el host (180 días), URLs limpias y
   eventos propios. Al retirar: sin eventos nuevos, cookies borradas y
@@ -85,24 +80,24 @@ Para el detalle de las decisiones y el registro de etapas, ver
   ya en cola puede salir. Etiqueta del 19-12-2026 sin vistas por historial
   ni datos proporcionados por usuarios. Validación: 51 de 51 pruebas
   interceptadas, 82/82 de consentimiento y 49/49 de Web3Forms.
-- **5.5 (en preparación):** retención de Web3Forms en los apartados 5 y 10
-  y canónica `https://portafolio.geoavila.work/privacidad` en la política y
-  el sitemap, tomadas de `publicar-portafolio-v3` (rama local de
-  publicación sin analítica, de referencia). Pendiente de publicar y
-  validar en el dominio público.
+- **5.5 (cerrada y validada en producción el 19-12-2026, hora de Lima):**
+  v3 publicada desde `main` en 2edd8ff. `/privacidad` respondió 200 y
+  `/privacidad.html` redirigió a `/privacidad`. Web3Forms entregó el envío
+  sin JavaScript con el consentimiento y la versión vigente de la política,
+  y devolvió a `/#contact`. GA4 respetó la aceptación y la retirada;
+  DebugView mostró `page_view` y `ver_proyecto` con
+  `id_proyecto=navifiber`.
 - **Secciones cerradas:** Inicio, Sobre mí, Servicios y Contacto. La sección
   Proyectos (catálogo y diálogo) queda cerrada en estructura y diseño; lo
   que sigue es contenido.
 - **Etapas completadas:** 0, 1a, 1b, 2a, 2b, 3 (3.1–3.4), 3b.1–3b.4.2 (en el
   repositorio de identidad), 3b.5, 4.1, 4.2, cierre de Inicio, Sobre mí y
-  Servicios, 4.3a, 4.3b-R, 4.3b, 4.3c y 6 (Cloudflare, 15-12-2026);
-  5.1–5.2, 5.3 y 5.4 cerradas en local, pendientes de publicación. Ver
-  PLAN.md.
-- **Siguiente:** 5.5, sustituir la fecha provisional, publicar la etapa 5 y
-  validarla en el dominio público (enlace a la política, GA4 en Network y
-  DebugView, retorno a Contacto sin JavaScript). Luego: contenido de las
-  fichas de proyecto (sección 8) → CV → 9a (validación y publicación
-  final).
+  Servicios, 4.3a, 4.3b-R, 4.3b, 4.3c, 5 (5.1–5.5, 19-12-2026) y 6
+  (Cloudflare, 15-12-2026). Ver PLAN.md.
+- **Siguiente:** contenido de NaviFiber (sección 8). Luego: las demás fichas
+  de proyecto → CV → 9a (validación y publicación final).
+- **Propuesta pendiente de aprobación:** animaciones (propuesta visual); no
+  se implementa hasta que Ángel la apruebe.
 - **Postergadas, no canceladas:** 3b.4.3–3b.4.5, 7 (libro de
   reclamaciones), 8 (mapas con GeoJSON y COG) y 9b (auditoría definitiva).
 
@@ -408,6 +403,8 @@ calidad 92, fuera de `scripts/imagenes.py`.
 
 ## 8. Siguiente conversación: contenido de las fichas de proyecto
 
+**Próxima tarea:** NaviFiber.
+
 **Alcance:** solo contenido de los ocho proyectos (y, si Ángel lo decide,
 alta del geoportal académico del Rímac). La estructura, el diseño del
 carrusel y del diálogo y el código no se reabren salvo error.
@@ -437,8 +434,8 @@ carrusel y del diálogo y el código no se reabren salvo error.
 - NaviFiber: no presentar como terminadas funciones pendientes; Penpot solo
   se usó al inicio.
 - No hay enlaces ficticios ni recursos temporales en producción.
-- Inicio, Sobre mí, Servicios y Contacto cerrados. Política de privacidad:
-  5.1–5.2 cerradas en local, pendientes de publicación.
+- Inicio, Sobre mí, Servicios y Contacto cerrados. Política de privacidad
+  publicada el 19-12-2026 (versión 1.0).
 - Flujo de AGENTS.md: plan → OK de Ángel → Codex → revisión → commit solo
   cuando Ángel lo pida.
 
