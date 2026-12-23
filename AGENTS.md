@@ -2,36 +2,37 @@
 
 ## Proyecto
 Portafolio estático de Ángel Ávila Arauco (GIS y desarrollo web), publicado
-con GitHub Pages en dominio propio (https://portafolio.geoavila.work, ver
-CNAME). HTML, CSS y JavaScript vanilla, sin frameworks ni proceso de build.
-Idioma del sitio y de toda comunicación: español.
+en https://portafolio.geoavila.work mediante Cloudflare Workers con Static
+Assets desde `main`. GitHub Pages queda como respaldo y se conserva `CNAME`.
+HTML, CSS y JavaScript vanilla, sin frameworks ni proceso de build.
+El sitio, la comunicación, la documentación y los comentarios se escriben en español.
 
 Documentos de seguimiento: [PLAN.md](PLAN.md) (qué se hace, decisiones y
 registro de etapas) y [CONTEXTO.md](CONTEXTO.md) (estado actual para retomar
 el trabajo en una conversación nueva). Se actualizan al cerrar cada etapa.
 
 ## Reparto de roles
-- **Claude Code**: audita, planifica, divide en etapas, redacta las tareas
-  para Codex y revisa cada resultado. No escribe el código de implementación,
-  salvo correcciones menores tras la revisión.
-- **Codex**: implementa una etapa a la vez según PLAN.md y genera imágenes
-  cuando se le pida.
-- **ChatGPT**: arquitecto, asesor de diseño y revisor técnico independiente;
-  sus dictámenes los trae Ángel y no sustituyen su aprobación.
-- **Ángel**: aprueba el plan, cada etapa y hace todos los commits.
+- **Ángel** es el propietario del proyecto. Toma las decisiones, aprueba el
+  alcance de cada etapa y valida el resultado final.
+- **ChatGPT** se encarga de la arquitectura, la asesoría de diseño, la
+  planificación estratégica y la revisión técnica independiente.
+- **Codex** inspecciona el repositorio, prepara el plan técnico detallado,
+  implementa, prueba y mantiene la documentación. Genera imágenes a petición
+  de Ángel.
 
 ## Flujo obligatorio
-1. Antes de editar o ejecutar algo, presentar el plan y esperar el OK de Ángel.
-2. Trabajar por etapas pequeñas, indicando los archivos que se tocarán.
-3. Delegar a Codex así (con un timeout amplio, hasta 10 minutos):
-   `codex exec -s workspace-write -c model_reasoning_effort="medium" "<tarea>" < /dev/null`
-   (sin `< /dev/null` puede quedarse esperando entrada). La tarea empieza
-   con la línea «APROBACIÓN: Ángel ya aprobó…» (si no, Codex se detiene a
-   pedir OK por este archivo) y cita la etapa de PLAN.md, los archivos
-   permitidos, los textos exactos si los hay y el criterio de terminado.
-4. Al terminar Codex, Claude Code revisa `git diff`, verifica el resultado y
-   lo presenta a Ángel con un resumen.
-5. Se trabaja en la rama `portafolio-v3`; nunca en `main`.
+1. Antes de ejecutar o editar, presentar un plan breve y esperar la aprobación
+   de Ángel. Trabajar por etapas pequeñas con objetivo, archivos permitidos,
+   textos exactos cuando corresponda y criterios de aceptación verificables.
+2. Codex trabaja directamente en la etapa aprobada y usa las skills
+   especializadas pertinentes. Puede resolver detalles menores, reversibles
+   y de bajo riesgo dentro de ese alcance sin pedir otra aprobación.
+3. Ampliar el alcance, añadir dependencias, cambiar la arquitectura o realizar
+   operaciones destructivas requiere autorización expresa de Ángel.
+4. Antes del cierre, Codex revisa `git diff`, prueba los cambios según los
+   criterios acordados y presenta resultados, limitaciones y pendientes para
+   la revisión independiente de ChatGPT y la validación final de Ángel.
+5. Desarrollar en `portafolio-v3`. Reservar `main` para producción.
 6. Commits y push: solo cuando Ángel lo pida explícitamente en ese momento.
    Antes de hacer el commit, mostrar los archivos incluidos y el mensaje
    propuesto. Nunca hacer merge a `main` sin que Ángel lo pida.
@@ -54,10 +55,11 @@ el trabajo en una conversación nueva). Se actualizan al cerrar cada etapa.
 - Redacción humana, profesional y técnicamente precisa; actividades
   concretas; sin eslóganes, promesas exageradas ni fórmulas genéricas.
 - Los textos que aprueba Ángel se copian literalmente, con su puntuación.
-- Inicio, Sobre mí y Servicios están cerrados: no se modifican salvo
+- Inicio, Sobre mí, Servicios y Contacto están cerrados: no se modifican salvo
   petición expresa de Ángel.
 
 ## Commits
+- No incluir coautorías de asistentes de IA en los commits.
 - Mensajes en español, en presente y descriptivos
   (ej.: "Separa el CSS en capas base, tema y componentes").
 - Un commit por etapa aprobada; no mezclar cambios de etapas distintas.

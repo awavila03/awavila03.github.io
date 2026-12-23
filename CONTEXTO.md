@@ -1,8 +1,9 @@
 # CONTEXTO.md — Continuidad del portafolio GEOAVILA v3
 
 Resumen para retomar el trabajo en una conversación nueva. Actualizado el
-20-12-2026, al **sustituir la imagen Open Graph** por el recurso definitivo
-de GEOAVILA Identidad (3b.6). La v3 se publicó el 19-12-2026 desde `main` en
+22-12-2026 para reflejar el nuevo reparto de responsabilidades. La etapa
+3b.6 se incorporó al repositorio el 20-12-2026 en `d3c49bc`. Se cerró el
+22-12 tras verificar su despliegue público. La v3 se publicó el 19-12-2026 desde `main` en
 2edd8ff, con la etapa 5 completa (política, formulario, consentimiento y
 GA4). La próxima tarea de contenido es **NaviFiber** (sección 8).
 Para el detalle de las decisiones y el registro de etapas, ver
@@ -14,7 +15,7 @@ Para el detalle de las decisiones y el registro de etapas, ver
   por *fast-forward* cuando Ángel lo autoriza. La configuración de
   Cloudflare de `main` (f608817) se incorporó a `portafolio-v3` con el merge
   5e0c162, así que `main` puede avanzar de nuevo por *fast-forward*.
-- **Último trabajo publicado (19-12-2026, hora de Lima):** portafolio v3
+- **Publicación inicial de la v3 validada en producción (19-12-2026, hora de Lima):** portafolio v3
   desde `main` en 2edd8ff, con la etapa 5 completa. Antes (14-12-2026):
   ficha completa de Doctor del Agua y textos del diálogo a todo el ancho
   disponible; (04-12-2026): 4.3b y 4.3c.
@@ -87,7 +88,7 @@ Para el detalle de las decisiones y el registro de etapas, ver
   y devolvió a `/#contact`. GA4 respetó la aceptación y la retirada;
   DebugView mostró `page_view` y `ver_proyecto` con
   `id_proyecto=navifiber`.
-- **3b.6 (20-12-2026):** imagen Open Graph definitiva,
+- **3b.6 (20-12-2026, commit d3c49bc):** imagen Open Graph definitiva,
   `images/social-preview-v4.png` (PNG, 1200 × 630, 46 010 bytes), copia
   exacta de
   `06-entregables/04-redes/open-graph/geoavila-open-graph-1200x630.png` de
@@ -95,6 +96,12 @@ Para el detalle de las decisiones y el registro de etapas, ver
   `d16e498ac1ebbbc86aca2528fefc9315cdfa01f4194071439434431cb22e8446`.
   La usan Open Graph, X y el JSON-LD. `images/social-preview.jpg` se
   conserva para las vistas previas ya compartidas.
+  - Según confirmó Ángel, Claude Code comprobó la publicación y Ángel
+    validó personalmente la vista previa en WhatsApp móvil.
+  - El 22-12-2026 Codex verificó por separado la portada y el PNG en
+    producción (HTTP 200), los metadatos Open Graph y X, la imagen del
+    JSON-LD y la coincidencia exacta del PNG con el repositorio. Se cierra
+    la 3b.6 sin repetir la prueba en WhatsApp.
 - **Secciones cerradas:** Inicio, Sobre mí, Servicios y Contacto. La sección
   Proyectos (catálogo y diálogo) queda cerrada en estructura y diseño; lo
   que sigue es contenido.
@@ -148,7 +155,7 @@ Para el detalle de las decisiones y el registro de etapas, ver
 - **Contratos que no se rompen:** el archivo `CNAME` del repositorio
   (respaldo de GitHub Pages),
   `wrangler.jsonc`, `.assetsignore` y `_headers` (Cloudflare), metadatos
-  canónicos, Open Graph y X, los seis IDs de proyecto, la ruta del CV
+  canónicos, Open Graph y X, los seis IDs originales de Interferencias, la ruta del CV
   (`documentos/CV-Angel-Avila-GIS.pdf`), la de `images/social-preview-v4.png`
   y los favicons (ver PLAN.md).
 
@@ -311,7 +318,7 @@ calidad 92, fuera de `scripts/imagenes.py`.
   - Caso de estudio con tecnologías, arquitectura, capturas y enlaces
     autorizados.
   - No se presentan como terminadas funciones que están pendientes.
-- **Proyectos actuales:** se conservan los seis.
+- **Proyectos de Interferencias:** se conservan los seis originales.
 - **CV:** se actualiza (falta Doctor del Agua y NaviFiber, y hay un hueco
   desde mayo de 2026) y conserva la ruta
   `documentos/CV-Angel-Avila-GIS.pdf`.
@@ -322,9 +329,6 @@ calidad 92, fuera de `scripts/imagenes.py`.
   8). Doctor del Agua está completa.
 - **Actualización del CV:** falta Doctor del Agua y NaviFiber y hay un hueco
   desde mayo de 2026; conserva la ruta `documentos/CV-Angel-Avila-GIS.pdf`.
-- **Adecuación legal (etapa 5):** 5.1–5.2 cerradas en local, pendientes de
-  publicación (ver sección 1); el aviso y la casilla ocupan el espacio entre Mensaje y
-  «Enviar mensaje».
 - **Trabajos futuros documentados (no se implementan aún):**
   - Doctor del Agua: demo frontend independiente con datos simulados;
     reconstrucción de interfaces en Penpot para su presentación pública;
@@ -341,23 +345,22 @@ calidad 92, fuera de `scripts/imagenes.py`.
 
 ## 7. Metodología y restricciones
 
-- **Roles:**
-  - Claude Code planifica, coordina, redacta tareas para Codex, revisa el
-    diff y verifica en el navegador. Solo hace correcciones menores.
-  - Codex implementa lo autorizado.
-  - ChatGPT asesora; sus dictámenes los trae Ángel.
-  - Ángel aprueba cada paso y cada commit.
-- **Flujo:**
-  1. Plan breve.
-  2. Aprobación de Ángel.
-  3. Tarea a Codex: con la línea de aprobación, los archivos permitidos, los
-     textos exactos y el criterio de terminado, lanzada con `< /dev/null`.
-  4. Revisión del diff.
-  5. Validación acotada a lo cambiado, en ambos temas y en los 8 viewports
+Rige [AGENTS.md](AGENTS.md). Ángel es el propietario, decide, aprueba el
+alcance y valida el resultado. ChatGPT se ocupa de la arquitectura, la
+asesoría de diseño, la planificación estratégica y la revisión técnica
+independiente. Codex inspecciona el repositorio, detalla el plan técnico,
+implementa, prueba y actualiza la documentación.
+
+- **Flujo por etapa**
+  1. Presentar objetivo, archivos, textos aprobados y criterios verificables.
+  2. Esperar la aprobación de Ángel.
+  3. Codex ejecuta directamente lo aprobado con las skills pertinentes.
+  4. Revisar el diff y comprobar los criterios de aceptación.
+  5. Para cambios en la interfaz, validar lo cambiado en ambos temas y en los 8 viewports
      de referencia (ancho × alto): 1440 × 900, 1366 × 768, 1280 × 720,
      768 × 1024, 390 × 844, 375 × 812, **360 × 688** (prioritario) y
      320 × 568.
-  6. Informe breve.
+  6. Presentar resultados y pendientes para revisión de ChatGPT y validación de Ángel.
   7. Commit, push y *fast-forward* a `main`, solo con autorización expresa.
 - **Sin ampliar el alcance:** no se repiten auditorías completas, no se
   lanzan agentes adicionales ni se proponen variantes salvo que Ángel lo

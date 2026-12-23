@@ -1,11 +1,10 @@
 # PLAN.md — Portafolio GeoAvila v3
 
-Plan de reestructuración del portafolio. Lo mantiene Claude Code (planificación,
-coordinación y auditoría), lo implementa Codex etapa por etapa, ChatGPT aporta
-asesoría de arquitectura y diseño y revisión técnica independiente, y lo aprueba
-Ángel. Las reglas de trabajo
-están en [AGENTS.md](AGENTS.md); este archivo solo define **qué** se hace y en
-**qué orden**.
+Ángel, propietario del proyecto, decide, aprueba cada etapa y valida su
+resultado. ChatGPT se encarga de la arquitectura, la asesoría de diseño,
+la planificación estratégica y la revisión técnica independiente. Codex
+inspecciona el repositorio, detalla el plan técnico, implementa, prueba y
+mantiene la documentación. El flujo vigente se define en [AGENTS.md](AGENTS.md).
 
 Origen: auditoría de noviembre de 2026 (`auditoria/informe-codex.md`, local y
 fuera de git) revisada por Claude Code.
@@ -21,8 +20,24 @@ fuera de git) revisada por Claude Code.
    profesionales y proyectos de infraestructura y de desarrollo.
 5. Publicar una política de privacidad y la nueva versión. GitHub aloja el
    repositorio y Cloudflare Workers con Static Assets sirve el portafolio.
-6. Después de publicar: identidad pendiente, Cloudflare, libro de
+6. Después de publicar: identidad pendiente, libro de
    reclamaciones y mapas por proyecto con GeoJSON y COG.
+
+## Estado vigente al 22-12-2026
+
+- Desarrollo en `portafolio-v3` y producción desde `main`. Cloudflare Workers
+  con Static Assets sirve el sitio desde la etapa 6. GitHub Pages queda como
+  respaldo y se conserva el archivo `CNAME`.
+- 4.3b y 4.3c cerradas y publicadas el 04-12. La etapa 5 completa, incluidas
+  5.1 y 5.2, se publicó el 19-12. Se cerraron 5.5 y 9a con la validación
+  en producción de `2edd8ff`. Sigue pendiente la validación legal de privacidad.
+- 3b.6 publicada en `d3c49bc` el 20-12 y cerrada el 22-12 tras comprobar
+  la imagen y sus metadatos en producción.
+- Sigue la 4.3 de contenido. Primero NaviFiber, después las demás fichas
+  pendientes y el CV. Doctor del Agua y el diseño del catálogo y los
+  diálogos están cerrados. Ver [CONTEXTO.md](CONTEXTO.md).
+
+### Antecedentes históricos
 
 > **Estado del repositorio (03-12-2026):** rama de desarrollo
 > `portafolio-v3`; último commit funcional publicado: 4.3b-R; `main`,
@@ -50,7 +65,7 @@ fuera de git) revisada por Claude Code.
 | Perfiles | ~~Selector de dos perfiles con `?perfil=`~~ **Descartado (30-11-2026):** un único posicionamiento que integra GIS y desarrollo. Sin selector, sin `?perfil=`, sin persistencia ni contenidos duplicados. Título: «Especialista y desarrollador GIS» (4.1). |
 | Servicios | Sección de servicios en lugar de Workflow: seis servicios más «Soluciones GIS integrales» destacada (etapa 4.2, cerrada). |
 | Anchos y alturas | Se mantiene el ancho máximo de los contenedores (`--content-width: 1200px`); otro ancho para Proyectos solo si su diseño lo justifica. No se fuerza que una sección quepa en una pantalla móvil a costa de la legibilidad. |
-| Proyectos | Una sección con al menos dos tipos (infraestructura GIS; desarrollo web y aplicaciones GIS) y campos opcionales por tipo (etapa 4.3). Desde la 4.3a: proyecto destacado con miniaturas y filtros independientes (Interferencias, Desarrollo GIS, Desarrollo web) que solo aparecen si tienen proyectos; `filtro` opcional en el catálogo, `interferencias` por defecto (el trabajo en infraestructura fue la identificación, el inventario y el diagnóstico de interferencias). Orden cronológico automático: en desarrollo primero (por inicio), luego terminados (por fin; empate, por inicio) y sin fechas al final. |
+| Proyectos | Una sección con al menos dos tipos (infraestructura GIS; desarrollo web y aplicaciones GIS) y campos opcionales por tipo (etapa 4.3). La 4.3c sustituyó el proyecto destacado con miniaturas de la 4.3a por el carrusel de tarjetas con puntos. Se mantienen los filtros independientes (Interferencias, Desarrollo GIS, Desarrollo web) que solo aparecen si tienen proyectos; `filtro` opcional en el catálogo, `interferencias` por defecto (el trabajo en infraestructura fue la identificación, el inventario y el diagnóstico de interferencias). Orden cronológico automático: en desarrollo primero (por inicio), luego terminados (por fin; empate, por inicio) y sin fechas al final. |
 | Identidad | Recursos aprobados en `geoavila-identidad/06-entregables/`; no se rediseñan. Solo se copian los necesarios, con procedencia y SHA-256 (etapa 3b.5). |
 | Leaflet | Se conserva; se carga solo al abrir un proyecto (después de modularizar). |
 | Imágenes sin uso | Se borran `images/Proyectos/Imagen6.jpg` e `images/ubicacion.png`. |
@@ -68,7 +83,7 @@ fuera de git) revisada por Claude Code.
   del alojamiento.
 - URL canónica, Open Graph y metadatos de X (`index.html`, `<head>`).
 - IDs y clases que usan HTML, CSS y JS a la vez.
-- Los seis IDs de proyectos de `js/datos/proyectos.js`.
+- Los seis IDs originales de Interferencias de `js/datos/proyectos.js`.
 - Ruta de la imagen Open Graph vigente, `images/social-preview-v4.png`
   (enmendado el 20-12-2026 con aprobación de Ángel). Si la imagen cambia, se
   publica con un nombre nuevo (`-v5`, `-v6`…) en lugar de `?v=N`. Se conserva
@@ -83,15 +98,17 @@ fuera de git) revisada por Claude Code.
 
 ---
 
-## Verificación manual (en cada etapa)
+## Verificación manual de la interfaz (según el alcance)
 
-En tema claro y oscuro, a 375, 768, 1024 y 1280 px:
+Aplicar las comprobaciones pertinentes en ambos temas y en los ocho tamaños
+de referencia de [CONTEXTO.md](CONTEXTO.md) §7. La lista original usaba
+anchos de 375, 768, 1024 y 1280 px.
 
 - [ ] Menú móvil: abrir, cerrar, Escape, clic fuera, paso a escritorio.
 - [ ] Tema: cambiar, recargar y comprobar que se recuerda.
-- [ ] Carrusel: seis tarjetas, flechas, puntos, arrastre, redimensionado.
+- [ ] Carrusel: ocho tarjetas en el catálogo completo, flechas, puntos, arrastre, redimensionado.
 - [ ] Diálogo de proyecto: abrir, cerrar, foco que vuelve a la tarjeta.
-- [ ] Mapa de cada proyecto: mapa base y capas.
+- [ ] Mapa de los proyectos que lo incluyen: mapa base y capas.
 - [ ] Formulario de contacto: envío correcto y mensaje de estado.
 - [ ] Consola del navegador sin errores.
 
@@ -99,14 +116,18 @@ En tema claro y oscuro, a 375, 768, 1024 y 1280 px:
 
 ## Etapas
 
-Cada etapa se delega a Codex con su objetivo, archivos y criterio de
-terminado. Una etapa = un commit.
+Codex desarrolla una etapa aprobada a la vez, con archivos delimitados y
+criterios verificables. Un commit por etapa con autorización expresa de Ángel.
+
+Las fichas de etapas cerradas conservan los responsables, instrucciones y
+criterios originales como registro histórico. Para retomar el trabajo se
+aplican el estado vigente y las reglas de AGENTS.md.
 
 ### Orden de trabajo (desde el 30-11-2026)
 
 | Bloque | Etapas |
 |---|---|
-| Completadas | 0, 1a, 1b, 2a, 2b, 3 (3.1–3.4); 3b.1–3b.4.2 en el repositorio de identidad; 3b.5; 4.1; 4.2; cierre de Inicio, Sobre mí y Servicios; 5; 6; 9a; 3b.6 |
+| Completadas | 0, 1a, 1b, 2a, 2b, 3 (3.1–3.4); 3b.1–3b.4.2 en el repositorio de identidad; 3b.5; 4.1; 4.2; cierre de Inicio, Sobre mí y Servicios; 4.3a, 4.3b-R, 4.3b, 4.3c y Doctor del Agua; 5; 6; 9a; 3b.6 |
 | **Prioritario** | 4.3 (contenido de las fichas, empezando por NaviFiber, y CV) |
 | Posterior | 3b.4.3, 3b.4.4, 3b.4.5 (identidad), 7, 8, 9b |
 
@@ -760,6 +781,14 @@ cambios en todo el bloque.
   imagen Open Graph de 1200×630 y < 300 KB, sin regresiones.
 
 #### 3b.6 — Imagen Open Graph definitiva (20-12-2026)
+- **Evidencia histórica comunicada por Ángel.** Claude Code comprobó la
+  publicación de `d3c49bc` y Ángel validó personalmente la vista previa
+  en WhatsApp móvil.
+- **Cierre del 22-12-2026.** Codex comprobó de forma independiente la
+  portada y el PNG públicos por HTTPS con un agente de navegador (HTTP 200
+  en ambos casos). Las etiquetas Open Graph y X y la imagen del JSON-LD
+  coinciden con `index.html`. El PNG servido es idéntico al del repositorio
+  en dimensiones, tamaño y SHA-256. Esta prueba no incluyó WhatsApp.
 - **Objetivo:** sustituir la imagen Open Graph de la 3b.5 por el recurso
   definitivo de GEOAVILA Identidad (Carbón · masa, imagotipo, subtítulo
   «GIS, automatización y desarrollo» y dominio portafolio.geoavila.work).
@@ -1279,6 +1308,10 @@ A1–A5 del diagnóstico.
     `ver_proyecto` con `id_proyecto=navifiber`.
 
 ### Etapa 6 — Migración a Cloudflare (completada el 15-12-2026)
+
+El planteamiento original que sigue se conserva por historial. La decisión
+final sobre GitHub Pages y `CNAME` figura en «Resultado».
+
 - **Objetivo:** servir el sitio desde Cloudflare (Workers con recursos
   estáticos) en el mismo dominio.
 - **Archivos:** `wrangler.jsonc` y configuración de despliegue; `CNAME` se
@@ -1378,13 +1411,19 @@ A1–A5 del diagnóstico.
 - ~~Prueba 8 intermitente de `teclado.mjs` (`inert` del carrusel)~~: deja de
   aplicar; el carrusel se eliminó en la 4.3a. `teclado.mjs` queda obsoleto y
   su cobertura de Proyectos pasa a `proyectos43a.mjs` (88 pruebas).
+- Herramientas de auditoría (`auditoria/herramientas/`, fuera de git): se
+  conservan para las siguientes etapas; posibilidad de versionarlas más
+  adelante en un repositorio privado (sin ampliar el alcance actual).
+
+### Consultas históricas resueltas en 4.3b y 4.3c
+
+Ambas etapas se cerraron el 04-12-2026. Se conservan las preguntas de
+planificación originales para documentar el proceso de los prototipos.
+
 - Aprobación del prototipo 4.3b-1. Hay que decidir el tratamiento de las
   capturas verticales en móvil y reevaluar D5 a la luz de la 4.3c.
 - Plan de la 4.3c (carrusel de tarjetas con puntos) y orden respecto del
   traslado de la 4.3b-2.
-- Herramientas de auditoría (`auditoria/herramientas/`, fuera de git): se
-  conservan para las siguientes etapas; posibilidad de versionarlas más
-  adelante en un repositorio privado (sin ampliar el alcance actual).
 
 ### Pendientes de diseño (fuera de la etapa 2a)
 
@@ -1399,6 +1438,10 @@ A1–A5 del diagnóstico.
 ---
 
 ## Registro de etapas
+
+Las entradas conservan las atribuciones históricas. La validación de la
+v3 en `2edd8ff` y el cierre posterior de la imagen en `d3c49bc` se
+documentan por separado.
 
 | Etapa | Estado | Fecha | Commit | Notas de revisión |
 |---|---|---|---|---|
@@ -1431,7 +1474,7 @@ A1–A5 del diagnóstico.
 | 5.4 | Completada y publicada | 2026-12-19 | cce798f «Integra Google Analytics con el consentimiento del portafolio» | Codex: módulo de GA4, eventos propios y retirada. Claude: parámetros con `set` antes de `js` (la etiqueta ignoraba los del `config`), pruebas interceptadas y textos de la política. Consent Mode básico; cookies `portafolio_ga*` solo en el host, 180 días; URLs sin consulta ni fragmento y referente limitado al origen. Retirada: sin eventos nuevos, cookies borradas y recarga solo si se guarda el rechazo o se elimina la aceptación; un lote ya en cola puede salir (criterio aceptado). Etiqueta del 19-12-2026 sin vistas por historial ni datos proporcionados por usuarios. Validación: 51/51 (`ga4-54.mjs`), 82/82 de consentimiento y 49/49 de Web3Forms; nada salió hacia Google. |
 | 5.5 | Cerrada y validada en producción | 2026-12-19 | 0298d5e «Prepara la publicación del portafolio v3»; 2edd8ff «Actualiza la fecha de modificación del portafolio» | v3 publicada desde `main` en 2edd8ff (fecha en hora de Lima). Retención de Web3Forms (apartados 5 y 10) y canónica `/privacidad` en la política y el sitemap. En el dominio público: `/privacidad` 200 y `/privacidad.html` redirige a `/privacidad`; Web3Forms entregó el envío sin JavaScript con el consentimiento y la versión vigente de la política, y devolvió a `/#contact`; GA4 respetó la aceptación y la retirada, y DebugView mostró `page_view` y `ver_proyecto` con `id_proyecto=navifiber`. |
 | 9a | Cerrada: publicada y validada en producción | 2026-12-19 | 2edd8ff | v3 publicada y validada (fecha en hora de Lima). Evidencia en la fila 5.5. Sigue pendiente la validación legal de privacidad. |
-| 3b.6 | Implementada; publicación autorizada | 2026-12-20 | «Actualiza la imagen Open Graph con la identidad visual GEOAVILA» | Implementada por Claude Code a petición directa de Ángel. `images/social-preview-v4.png`, copia exacta del recurso aprobado (SHA-256 en la 3b.6). Verificado en local: PNG de 1200 × 630, JSON-LD válido y cambios en `index.html` limitados a los metadatos de imagen. |
+| 3b.6 | Publicada y cerrada el 22-12-2026 | 2026-12-20 | d3c49bc «Actualiza la imagen Open Graph con la identidad visual GEOAVILA» | Implementada por Claude Code a petición directa de Ángel. `images/social-preview-v4.png`, copia exacta del recurso aprobado (SHA-256 en la 3b.6). Verificado en local: PNG de 1200 × 630, JSON-LD válido y cambios en `index.html` limitados a los metadatos de imagen. |
 | 3b.4.3–3b.4.5 | Postergadas | | | En el repositorio de identidad. |
 | 6 | Completada y publicada | 2026-12-15 | f608817 «Configura Cloudflare Workers con Static Assets» | El Worker `geoavila-portafolio` sirve https://portafolio.geoavila.work/ sobre la versión estable 28484ee. Verificado: portada 200 por HTTPS y redirección de HTTP a HTTPS; URL canónica, `robots.txt` y `sitemap.xml`; `noindex` solo en la URL temporal de workers.dev. Search Console: portada indexable en vivo y elemento válido de Página de perfil. Bing: portada indexada y rastreable por Bingbot en la prueba en vivo. PageSpeed Insights igual a la referencia previa a GA4: 100 en rendimiento, accesibilidad, buenas prácticas y SEO, y 2/2 en navegación agéntica, en móvil y escritorio. El archivo `CNAME` del repositorio se conserva; el registro DNS CNAME anterior se retiró al asociar el dominio al Worker. Reversión: retirar la asociación del dominio al Worker y restaurar el registro DNS CNAME `portafolio` → `awavila03.github.io` (Solo DNS, TTL Automático); GitHub Pages queda como respaldo. |
 | 7 | Postergada | | | |
